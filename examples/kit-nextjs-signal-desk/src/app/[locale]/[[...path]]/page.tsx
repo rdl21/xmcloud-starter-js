@@ -21,7 +21,6 @@ import { availableStock } from '../../../lib/demo-inventory';
 import { getShopPage, localizeProduct, productPath, products, productSku, resolveProduct } from '../../../lib/products';
 import { getCmsPage, getCmsPreview, getGuideKind, getGuideTree, getHeroFields, getResourceEditingFields, getResourcePage, readEditableText, readText } from '../../../lib/sitecore';
 import { findMatches } from '../../../lib/search';
-import { segments } from '../../../lib/segments';
 import { storefrontComponents } from '../../../lib/storefront-renderings';
 import { editCart, requestQuote } from '../actions';
 
@@ -100,14 +99,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Page({ params, searchParams }: PageProps) {
   const { locale, slug, fields, preview, page, product, guide, commercePage } = await route(params);
   const t = copy[locale];
-  const [query, { audience, segment, visitorId }, { items: cart, revision }] =
+  const [query, { audience, traits, visitorId }, { items: cart, revision }] =
     await Promise.all([searchParams, getVisitor(), getCart()]);
   const link = (path: string) => `/${locale}/${path}`;
   if (product && !preview && slug !== product.path) {
     permanentRedirect(link(product.path) + (query.stock === '1' ? '?stock=1' : ''));
   }
-  const marketDemoEnabled = process.env.ENABLE_DEMO_MARKET_SWITCH === 'true';
-  const market = marketDemoEnabled && query.market === 'ny';
   const search = typeof query.q === 'string' ? query.q.trim().slice(0, 100) : '';
   const isCartPage = slug === 'cart' || slug === 'checkout';
   const cartLines = await Promise.all((isCartPage ? Object.entries(cart) : []).map(async ([sku, count]) => ({
@@ -145,14 +142,6 @@ export default async function Page({ params, searchParams }: PageProps) {
   const quantity = Object.values(cart).reduce((sum, count) => sum + count, 0);
   const total = cartLines.reduce((sum, line) => sum + (line.product?.price ?? 0) * line.count, 0);
   const heading = readText(fields, 'Title', t.title);
-  const promoteBusiness = audience === 'business_buyer' || (audience === 'guest' && market);
-  const targeted = segment ? segments[segment] : undefined;
-  const eyebrowField = targeted?.field ?? (audience === 'business_buyer' ? 'BusinessPromotion'
-    : audience === 'consumer' ? 'ConsumerPromotion' : market ? 'NewYorkPromotion' : 'HeroEyebrow');
-  const promo = targeted?.[locale].message ?? (audience === 'business_buyer' ? t.businessOffer
-    : audience === 'consumer' ? t.consumerOffer : market ? t.regionOffer : t.visitor);
-  const promoPath = targeted?.path ?? (promoteBusiness ? 'business' : 'shop');
-  const promoCta = targeted?.[locale].cta ?? (promoteBusiness ? t.business : t.feature);
   const origin = process.env.NEXT_PUBLIC_SITE_URL;
   const productImage = product?.image?.src ?? (product?.asset && origin && new URL(`/images/${product.asset}.webp`, origin).href);
   const productSchema = product && {
@@ -162,6 +151,8 @@ export default async function Page({ params, searchParams }: PageProps) {
   };
 
   const signal = product ? 'PRODUCT_VIEW'
+    : guide?.kind === 'article' ? 'ARTICLE_VIEW'
+    : guide?.kind === 'category' ? 'RESOURCE_CATEGORY_VIEW'
     : slug === 'checkout' && query.complete === '1' ? 'DEMO_CHECKOUT_COMPLETE'
     : slug === 'business' && audience === 'business_buyer' && query.complete === '1' ? 'DEMO_QUOTE_COMPLETE'
     : slug === 'search' && search ? 'SEARCH' : undefined;
@@ -179,8 +170,8 @@ export default async function Page({ params, searchParams }: PageProps) {
     : guideCards;
   const resourceListing = { locale, cards: resourceCards, pageFields: fields };
   const heroDefaults = {
-    eyebrow: promo, eyebrowField, title: heading, summary: readText(fields, 'Summary', t.intro),
-    cta: promoCta, href: link(promoPath),
+    eyebrow: t.visitor, title: heading, summary: readText(fields, 'Summary', t.intro),
+    cta: t.feature, href: link('shop'),
   };
   const layoutRoute = page?.layout.sitecore.route;
   const renderPlaceholder = (region: 'header' | 'main' | 'footer') => {
@@ -204,10 +195,6 @@ export default async function Page({ params, searchParams }: PageProps) {
       {commercePage && primaryContent}
       {slug === '' && <>
         {primaryContent ?? <StorefrontHero fields={heroFields} heroDefaults={heroDefaults} />}
-        {marketDemoEnabled && <nav className="markets" aria-label={t.market}><span>{t.market}</span>
-          <NavigationLink href={`/${locale}`} aria-current={!market ? 'true' : undefined}>{t.national}</NavigationLink>
-          <NavigationLink href={`/${locale}?market=ny`} aria-current={market ? 'true' : undefined}>{t.ny}</NavigationLink>
-        </nav>}
         <section className="collection"><h2>{t.shortlist}</h2>
           <div className="cards">{bottomContent ?? renderCards(productCards)}</div>
         </section>
@@ -297,7 +284,8 @@ export default async function Page({ params, searchParams }: PageProps) {
         </div>
       </section>{primaryContent}</>}
       {slug !== '' && bottomContent}
-      {!preview && <DemoAnalytics locale={locale} page={slug || 'home'} visitorId={visitorId} segment={segment} signal={signal} />}
+      {!preview && <DemoAnalytics locale={locale} page={slug || 'home'} visitorId={visitorId}
+        traits={traits} signal={signal} sku={product?.sku} />}
     </Storefront>
   );
   return preview ? <EditingPreview page={preview}>{storefront}</EditingPreview> : storefront;

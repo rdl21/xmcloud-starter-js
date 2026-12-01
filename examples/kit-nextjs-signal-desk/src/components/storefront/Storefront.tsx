@@ -6,6 +6,7 @@ import { auth, authLink, type getAudience } from '../../lib/auth';
 import { copy, formatPrice, type AssetName, type Locale } from '../../lib/content';
 import { readEditableText, readImage, type CmsFields } from '../../lib/sitecore';
 import { SearchDialog } from './SearchDialog';
+import { AccountMenu } from './AccountMenu';
 
 type Audience = Awaited<ReturnType<typeof getAudience>>;
 
@@ -68,7 +69,6 @@ export function Storefront({ locale, path, audience, quantity, children }: {
           <SearchDialog locale={locale} />
           <NavigationLink className="header-language" href={`/${alternate}${path ? '/' + path : ''}`} hrefLang={alternate} lang={alternate}
             aria-label={alternate === 'es' ? 'Español' : 'English'}>{alternate.toUpperCase()}</NavigationLink>
-          {auth && <a className="header-account" href={authLink(locale, audience !== 'guest')}>{audience === 'guest' ? t.signIn : t.signOut}</a>}
           <NavigationLink href={`/${locale}/cart`} className="header-cart"
             aria-current={path === 'cart' ? 'page' : undefined}
             aria-label={quantity > 0 ? `${t.cart} (${quantity})` : t.cart}>
@@ -76,6 +76,9 @@ export function Storefront({ locale, path, audience, quantity, children }: {
             <span className="cart-label">{t.cart}</span>
             {quantity > 0 && <span className="count" aria-hidden="true">{quantity}</span>}
           </NavigationLink>
+          {auth && <AccountMenu key={`${locale}:${path}:${audience}`} locale={locale}
+            authHref={audience === 'guest' ? authLink(locale, false, 'account') : authLink(locale, true)}
+            signedIn={audience !== 'guest'} onProfile={path === 'account'} />}
         </div>
       </header>
       <main className="shell">

@@ -49,9 +49,7 @@ const guideCategoryTemplate = '29caa6820bfd46edb1b51cea03380fde';
 const resourcesRoot = '/sitecore/content/signal-desk/signal-desk/Home/resources';
 const heroItem = '/sitecore/content/signal-desk/signal-desk/Data/Storefront Hero';
 
-const heroFieldNames = ['Title', 'Summary', 'Image', 'HeroEyebrow', 'CtaText',
-  'NewYorkPromotion', 'BusinessPromotion', 'ConsumerPromotion', 'HomeOfficePromotion',
-  'HybridWorkerPromotion', 'MeetingRoomPromotion', 'ProcurementPromotion'];
+const heroFieldNames = ['Title', 'Summary', 'Image', 'HeroEyebrow', 'CtaText'];
 
 export const getHeroFields = cache(async (locale: Locale) => {
   if (!client) return undefined;

@@ -1,22 +1,58 @@
 [
   {
-    "emailAlias": "signal-desk-home-office",
+    "emailAlias": "maya-home-office",
+    "displayName": "Maya",
     "role": "consumer",
-    "app_metadata": { "demo_segment": "home_office" }
+    "user_metadata": {
+      "birth_date": "1993-03-18",
+      "city": "Brooklyn",
+      "country": "US",
+      "preferred_language": "en",
+      "workspace": "home_office",
+      "interests": ["audio", "ergonomics"]
+    }
   },
   {
-    "emailAlias": "signal-desk-hybrid-worker",
+    "emailAlias": "sofia-hybrid-worker",
+    "displayName": "Sofia",
     "role": "consumer",
-    "app_metadata": { "demo_segment": "hybrid_worker" }
+    "user_metadata": {
+      "birth_date": "1986-09-24",
+      "city": "Madrid",
+      "country": "ES",
+      "preferred_language": "es",
+      "workspace": "hybrid",
+      "interests": ["connectivity", "lighting"]
+    }
   },
   {
-    "emailAlias": "signal-desk-meeting-rooms",
+    "emailAlias": "john-meeting-rooms",
+    "displayName": "John",
     "role": "business_buyer",
-    "app_metadata": { "demo_segment": "meeting_room_buyer" }
+    "user_metadata": {
+      "birth_date": "1979-05-12",
+      "city": "Chicago",
+      "country": "US",
+      "preferred_language": "en",
+      "workspace": "office",
+      "interests": ["video_meetings", "audio"],
+      "company": "Westbridge Studio",
+      "team_size": 24
+    }
   },
   {
-    "emailAlias": "signal-desk-procurement",
+    "emailAlias": "alex-procurement",
+    "displayName": "Alex",
     "role": "business_buyer",
-    "app_metadata": { "demo_segment": "multi_site_procurement" }
+    "user_metadata": {
+      "birth_date": "1971-11-05",
+      "city": "Barcelona",
+      "country": "ES",
+      "preferred_language": "es",
+      "workspace": "multi_site",
+      "interests": ["video_meetings", "connectivity", "ergonomics"],
+      "company": "Meridian Workspaces",
+      "team_size": 160
+    }
   }
 ]

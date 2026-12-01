@@ -6,7 +6,6 @@ export type StorefrontHeroProps = {
   fields?: CmsFields;
   heroDefaults: {
     eyebrow: string;
-    eyebrowField: string;
     title: string;
     summary: string;
     cta: string;

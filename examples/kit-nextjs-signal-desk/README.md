@@ -25,20 +25,7 @@ Each rendering process has its own inventory. Vercel instances can show differen
 
 Create a Regular Web Application in the demo Auth0 tenant and enable English and Spanish in Universal Login. Add `<app origin>/auth/callback` to Allowed Callback URLs and the English and Spanish storefront home URLs to Allowed Logout URLs. Use the [demo account guide](demo/DEMO-ACCOUNTS.md) to create two consumers and two business buyers in the tenant database connection. Disable public sign-ups for the seeded demo.
 
-Attach this Auth0 Post Login Action:
-
-```js
-exports.onExecutePostLogin = async (event, api) => {
-  api.idToken.setCustomClaim(
-    'https://signal-desk.example/roles',
-    event.authorization?.roles ?? [],
-  );
-  const segment = event.user.app_metadata?.demo_segment;
-  if (typeof segment === 'string') {
-    api.idToken.setCustomClaim('https://signal-desk.example/demo_segment', segment);
-  }
-};
-```
+Create a Post Login Action from [auth0-post-login.cjs](demo/auth0-post-login.cjs). Set `SIGNAL_DESK_CLIENT_ID` to the Regular Web Application's Client ID and `SIGNAL_DESK_CONNECTION` to the demo database connection name in the Action's **Secrets** panel. Deploy and attach the Action to the Login flow. On a fresh sign-in, open **My account** to verify the profile and account type. [Auth0 custom claims](https://auth0.com/docs/secure/tokens/json-web-tokens/create-custom-claims)
 
 Use the Auth0 settings in [.env.remote.example](.env.remote.example). Save the client secret and a randomly generated 32-byte session secret in local environment configuration and the deployment's secret store. Use distinct browser profiles for the accounts when recording the CDP journeys.
 
@@ -48,7 +35,7 @@ The [structure module](../../authoring/items/signal-desk/SignalDesk.Structure.mo
 
 From the repo root, validate with `dotnet sitecore ser validate -i SignalDesk.Structure`. After confirming the dedicated demo environment, preview the template push with `dotnet sitecore ser push -n <environment> -i SignalDesk.Structure --what-if`.
 
-The demo tenant has a dedicated `signal-desk` site in the Signal Desk collection. The serialized content includes Home, Shop, Resources, For business, Search, Cart, and Product Details. The app reads page titles, summaries, SEO and image fields, article body copy, and homepage promotions for the market, roles, and [demo segments](demo/DEMO-ACCOUNTS.md). Public `/es` URLs request `es-ES` in Sitecore.
+The demo tenant has a dedicated `signal-desk` site in the Signal Desk collection. The serialized content includes Home, Shop, Resources, For business, Search, Cart, and Product Details. The app reads page titles, summaries, SEO and image fields, article body copy, and the authored homepage hero. Public `/es` URLs request `es-ES` in Sitecore.
 
 In Content Editor, add a **Resource Category** under **Home → Resources**, then add **Buying Guide** items under the category. Set the title, summary, body, image, and SEO fields, add the Spanish version, and publish the relevant items. The storefront discovers these items for the resource listing, article routes, search, and sitemap. An article URL uses the Sitecore category and article slugs, for example `/en/resources/desk-setup/one-cable-workspace`. Use the same slugs for the English and Spanish versions. Keep the Sitecore category item ID as the identifier if you use the category for personalization or analytics.
 
@@ -86,8 +73,8 @@ The [demo content module](../../authoring/items/signal-desk/SignalDesk.DemoConte
 ## Search, personalization, analytics, and AI visibility
 
 - **Sitecore Search.** Configure a locale-aware content widget with the product and guide URLs. Supply its Search REST endpoint, widget ID, and server-side API key. The demo uses local matching if Search is unavailable. The current filters separate products from guides in the results.
-- **Personalization.** The market selector previews a regional promotion for guests. The Auth0 role and segment claims drive signed-in promotions. Tenant-managed personalization and a component A/B/n test still need a Page Builder integration and Marketer MCP access.
-- **Analytics and CDP.** Configure the public Edge context and enable demo analytics. Click the analytics opt-in button to send views and demo conversion events. The storefront passes an opaque Auth0-derived identifier for signed-in analytics. It sends no account email addresses or quote details.
+- **Personalization.** Define audiences and variants in SitecoreAI. Start with a resource or product browsing journey, then verify which traits and events the sandbox exposes before authoring a condition. [SitecoreAI custom conditions](https://doc.sitecore.com/sai/en/users/sitecoreai/personalize-and-test/personalize/create-a-custom-condition.html)
+- **Analytics and CDP.** Configure the public Edge context and enable demo analytics. Click the opt-in button to send page views, resource and product events, and demo conversions. The signed-in identity includes an opaque Auth0-derived identifier and broad profile traits. Birth dates, email addresses, and company names stay in the account profile.
 - **Scrunch.** Set the public site origin to generate canonical URLs, language alternates, and a sitemap. Connect the corresponding Scrunch brand to the SitecoreAI tenant when the public hostname is available. A starter prompt is “What equipment do I need for a six-person hybrid meeting room?”
 - **Send.** Configure a demo contact list and localized welcome automation in the demo tenant. Add the cart reminder after connecting Send's subscriber identity and cart tracking.
 

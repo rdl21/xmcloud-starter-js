@@ -22,6 +22,12 @@ Use the [product public link batch](demo/SETUP.md#create-public-product-previews
 
 Use [demo/SETUP.md](demo/SETUP.md) as the entry point for a new environment. Update it when adding a demo integration or changing the restore sequence. Record the seed data or script, tenant-specific configuration, and a verification step. For DAM imagery, seed English and Spanish descriptions and alt text, retain the localized titles in the manifest, and reuse the controlled tag vocabulary. Verify one image in both locales and check its linked tags before running a full seed against a new sandbox.
 
+Start a new setup with the [accounts and MCP servers checklist](demo/SETUP.md#accounts-and-mcp-servers). Tell the user which account or tenant access is needed before setup, including the Auth0 administrator account. Verify each connection against the intended demo environment before creating resources.
+
+## Demo accounts
+
+Keep demo account facts in [Auth0 user metadata](demo/DEMO-ACCOUNTS.md). Verify the read-only account page after a fresh sign-in. Buyer roles control access to business quoting. Configure promotional audiences in SitecoreAI from tracked behavior and approved profile traits.
+
 ## Demo inventory
 
 Keep [demo/stock-seed.json](demo/stock-seed.json) keyed by Content Hub `ProductNumber` when changing the product seed. Reuse the server-side inventory helper for availability and checkout. Verify that completed checkout deducts stock and restarting the process restores it.

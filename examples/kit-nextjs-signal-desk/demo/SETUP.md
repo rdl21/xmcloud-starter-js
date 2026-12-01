@@ -2,6 +2,42 @@
 
 Use this guide from a fresh checkout. Signal & Desk is one bilingual storefront with consumer and business journeys. The repo supplies the Next.js app, Sitecore serialized items, DAM imagery and metadata, and the import scripts. Each demo environment supplies its own service accounts, credentials, and delivery hostnames.
 
+## Accounts and MCP servers
+
+Before provisioning, identify the user's demo accounts and target environments. If access is missing, tell the user which account or invitation they need and let them complete browser sign-in and consent. For Auth0, the person setting up the demo creates a [Free Auth0 account](https://auth0.com/signup) and development tenant or provides access to an existing demo tenant. This is the administrator account used to configure the app and seed the four storefront users later. The setup also uses an assigned SitecoreAI authoring environment, a Vercel team and project, and a Scrunch workspace for AEO reporting. Content Hub needs its own sandbox and connector credentials.
+
+Check the tools already available in the current session and run `codex mcp list` for local registrations. Register any missing server when its integration is needed, then verify it with a read-only call.
+
+| Server | Register in Codex | Verify |
+| --- | --- | --- |
+| SitecoreAI Developer | `codex mcp add sc-developer --url https://edge-platform.sitecorecloud.io/mcp/developer` | Sign in and call `list_sites` for the selected authoring environment. [Sitecore Developer MCP](https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-developer-mcp-server.html) |
+| Sitecore documentation | `codex mcp add sitecore-docs --url https://sitecore.mcp.kapa.ai/` | Search for the Sitecore feature being configured. |
+| Vercel | `codex mcp add vercel --url https://mcp.vercel.com` | Sign in and call `list_teams`, then confirm the target team and project. [Vercel MCP](https://vercel.com/docs/agent-resources/vercel-mcp) |
+| Scrunch | `codex mcp add scrunch --url https://app.scrunchai.com/api/mcp` | Sign in and verify access to the intended brand or workspace. [Scrunch MCP](https://helpcenter.scrunchai.com/en/articles/15459657-how-to-connect-the-scrunch-mcp-to-your-ai-assistant) |
+| Scrunch documentation | `codex mcp add scrunch-docs --url https://developers.scrunch.com/mcp` | Search for the Scrunch feature being configured. |
+| Auth0 | Follow [Register the Auth0 MCP server](#register-the-auth0-mcp-server). | Verify the tenant and list its applications. |
+
+For SitecoreAI and Vercel, use the [operations runbook](../../../docs/sitecoreai-operations.md) for browser authorization and for local MCP access from a chat that lacks the tool.
+
+### Register the Auth0 MCP server
+
+Auth0 MCP is an optional setup tool for managing the demo tenant from Codex. From PowerShell on Windows, register the server and check its configuration:
+
+```powershell
+codex mcp add auth0 -- npx.cmd -y '@auth0/auth0-mcp-server' run
+codex mcp get auth0
+```
+
+On macOS or Linux, use `npx` in place of `npx.cmd`. Authorize the demo tenant with Auth0's own CLI:
+
+```powershell
+npx -y '@auth0/auth0-mcp-server' init
+```
+
+Select the demo tenant in the browser and grant the permissions needed for the setup. Auth0 stores its MCP credentials in the local system keychain. Restart Codex, then list Auth0 applications to verify access to the intended tenant. The storefront uses its own application credentials. [Auth0 MCP setup for Codex](https://github.com/auth0/auth0-mcp-server#install-the-auth0-mcp-server)
+
+For a fresh tenant, use the MCP onboarding tool with the Next.js framework and the `Signal & Desk` application name. Check for an existing application before using onboarding, which creates a new one. Use the actual local origin for the quickstart. For both the local and stable Vercel production origins, register `/auth/callback` and the `/en` and `/es` logout URLs. In Vercel Production, set `APP_BASE_URL` to the stable production origin, set `AUTH0_DOMAIN` and `AUTH0_CLIENT_ID`, and save `AUTH0_CLIENT_SECRET` and a production-specific `AUTH0_SECRET` as sensitive variables. Redeploy and verify Universal Login on the production domain. The existing storefront already provides the SDK client, authentication routes, and locale-aware sign-in links. Complete the dashboard wizard by signing in from the storefront with a seeded demo account.
+
 ## 1. Run the storefront locally
 
 Use Node.js 24 to match the Vercel project. From the repo root, run:
@@ -32,7 +68,7 @@ The [serialization modules](../../../authoring/items/signal-desk) restore the te
 
 In Page Builder, open Shop, Search, Cart, and Product Details under Home in both languages. Check the component areas above and below the fixed storefront UI. Product Details uses a sample product in Page Builder. Open the Featured Product from Home or a product from Shop to verify its public URL and structured data. The [commerce authoring instructions](../README.md#page-builder-demo-component-catalog) describe the shared page.
 
-On Home, verify the Featured Product and Featured Article datasources in the Content tab in English and Spanish. Enable `ENABLE_DEMO_MARKET_SWITCH` on presentation hosts that need the simulated New York guest scenario. The switch is off by default.
+On Home, verify the Featured Product and Featured Article datasources in the Content tab in English and Spanish.
 
 Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and provide the environment's Live Context ID. For Page Builder also provide the Preview Context ID and editing secret, then select **Local host** with the exact port from Next.js. Verify Home, Shop, Resources, and For business in both languages. Select **Storefront Hero** and confirm the datasource fields can be edited.
 
@@ -128,7 +164,7 @@ The [demo stock seed](stock-seed.json) provides initial quantities by SKU for th
 | Integration | Setup and verification |
 | --- | --- |
 | Vercel | Link the Git repo, set `examples/kit-nextjs-signal-desk` as the project root and `main` as the production branch. Configure environment variables, including the three `CONTENT_HUB_*` values for the live catalog. Verify the commit and both languages on the production URL. See the [Vercel runbook](../../../docs/sitecoreai-operations.md#vercel-production-deployment). |
-| Auth0 | Configure the app and seed the four [demo accounts](DEMO-ACCOUNTS.md). Verify consumer and business promotions plus simulated checkout and quoting. Follow the [Auth0 setup](../README.md#connect-auth0). |
+| Auth0 | Configure the app and seed the four [demo accounts](DEMO-ACCOUNTS.md). Verify the read-only account page, simulated checkout, and business quoting. Follow the [Auth0 setup](../README.md#connect-auth0) and optionally [register Auth0 MCP](#register-the-auth0-mcp-server) for tenant administration. |
 | Search, analytics, personalization, Scrunch, and Send | Follow the [integration notes](../README.md#search-personalization-analytics-and-ai-visibility) for current wiring and remaining tenant setup. DAM tags support asset discovery. Each storefront search, analytics, or AI visibility demo has its own configuration. |
 
 When adding a demo capability, update this guide with the repo seed or script, the tenant setup still required, and a check that shows the capability is ready. Pull and commit changes to serialized Sitecore items after authoring updates. Keep credentials in the service configuration or local prompts.

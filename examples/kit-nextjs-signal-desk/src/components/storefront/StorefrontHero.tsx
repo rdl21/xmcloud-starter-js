@@ -11,11 +11,9 @@ export function StorefrontHero({ page, fields, heroDefaults: defaults }: Storefr
     return field ? <Text field={field} tag={Tag} className={className} />
       : <Tag className={className}>{readText(fields, key, fallback)}</Tag>;
   };
-  const eyebrowField = editing ? 'HeroEyebrow' : defaults.eyebrowField;
-
   return <section className="hero">
     <div className="hero-copy">
-      {text(eyebrowField, defaults.eyebrow, 'p', 'eyebrow')}
+      {text('HeroEyebrow', defaults.eyebrow, 'p', 'eyebrow')}
       {text('Title', defaults.title, 'h1')}
       {text('Summary', defaults.summary, 'p')}
       {editing ? <span className="button">{text('CtaText', defaults.cta, 'span')}</span>
