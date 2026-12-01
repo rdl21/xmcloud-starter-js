@@ -6,7 +6,7 @@ const sandbox = 'https://signal-desk-dam.sitecoresandbox.cloud';
 const [origin, manifestFile, checkpointFile, mode, value, ...flags] = process.argv.slice(2);
 const existingOnly = flags.includes('--existing-only');
 const host = new URL(origin);
-const types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' };
+const types = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.pdf': 'application/pdf' };
 const requiredFields = ['Title', 'Description', 'SC.Asset.AltText'];
 const locales = ['en-US', 'es-ES'];
 const tagNamePattern = /^[a-z0-9]+(?:[ -][a-z0-9]+)*$/i;
@@ -28,7 +28,7 @@ async function request(path, options = {}) {
       headers: { Authorization: 'Bearer ' + accessToken, Accept: 'application/json', ...options.headers },
       signal: AbortSignal.timeout(60_000),
     });
-    if (response.status !== 429 || attempt >= 5 || !['products', 'public-links'].includes(mode)) break;
+    if (response.status !== 429 || attempt >= 5 || !['products', 'public-links', 'article-assets'].includes(mode)) break;
     const wait = Number(response.headers.get('retry-after')) * 1000 || 5000 * (attempt + 1);
     await response.body?.cancel();
     await delay(Math.min(wait, 60_000));
@@ -200,36 +200,36 @@ async function inspectAsset(id) {
   }, null, 2));
 }
 
-async function importPhotos(selectedFiles) {
+async function importAssets(selectedFiles) {
   const root = await realpath(dirname(manifestFile));
   const recorded = JSON.parse(await readFile(manifestFile, 'utf8'));
   if (!Array.isArray(recorded)) throw new Error('Expected a list of assets in the manifest.');
   const spanishLabels = JSON.parse(await readFile(resolve(root, 'dam-tag-labels.es-ES.json'), 'utf8'));
-  const photos = recorded.filter((asset) => asset.altText &&
+  const assets = recorded.filter((asset) => asset.altText &&
     (selectedFiles ? selectedFiles.has(asset.file) : mode !== 'file' || asset.file === value));
-  if (photos.length === 0) throw new Error('No photo records matched the manifest selection.');
+  if (assets.length === 0) throw new Error('No asset records matched the manifest selection.');
 
-  const queue = await Promise.all(photos.map(async (asset) => {
+  const queue = await Promise.all(assets.map(async (asset) => {
     const path = await realpath(resolve(root, asset.file));
     const child = relative(root, path);
     const type = types[extname(path).toLowerCase()];
     const info = await stat(path);
     if (!child || child === '..' || child.startsWith('..' + sep) || isAbsolute(child) || !type || !info.isFile()) {
-      throw new Error('Expected a PNG, JPEG, or WebP reference copy inside the manifest folder.');
+      throw new Error('Expected a PNG, JPEG, WebP, or PDF reference copy inside the manifest folder.');
     }
     if (!asset.title || !asset.titleEs || !asset.description || !asset.descriptionEs ||
         !asset.altText.en || !asset.altText['es-ES'] || !asset.category || !Array.isArray(asset.tags) ||
         !Array.isArray(asset.damTags) || !asset.damTags.length ||
         !asset.damTags.every((name) => typeof name === 'string' && tagNamePattern.test(name) &&
           typeof spanishLabels[name.toLowerCase()] === 'string' && spanishLabels[name.toLowerCase()].trim())) {
-      throw new Error('Incomplete photo metadata for ' + asset.file);
+      throw new Error('Incomplete metadata for ' + asset.file);
     }
     return { asset, path, type, size: info.size };
   }));
 
-  if (new Set(photos.map((asset) => asset.file)).size !== photos.length ||
-      new Set(queue.map(({ path }) => basename(path).toLowerCase())).size !== photos.length) {
-    throw new Error('Photo records must have unique filenames.');
+  if (new Set(assets.map((asset) => asset.file)).size !== assets.length ||
+      new Set(queue.map(({ path }) => basename(path).toLowerCase())).size !== assets.length) {
+    throw new Error('Asset records must have unique filenames.');
   }
   const lockPath = checkpointFile + '.lock';
   const lock = await open(lockPath, 'wx').catch((error) => {
@@ -282,17 +282,18 @@ async function importPhotos(selectedFiles) {
       }
     }
     // Let Content Hub process the files while the rest of the batch uploads.
-    for (const asset of photos) {
+    for (const asset of assets) {
       const { id } = state.assets[asset.file];
       try {
-        await saveMetadata(asset, id, definitions, loadTag);
-        console.log('Verified metadata and tags:', asset.file, '#' + id);
+        await saveMetadata(asset, id, definitions, loadTag, spanishLabels);
+        console.log(asset.file.endsWith('.pdf') ? 'Verified document metadata:' : 'Verified metadata and tags:',
+          asset.file, '#' + id);
       } catch (error) {
         throw new Error(asset.file + ': ' + error.message);
       }
     }
     console.log('Checkpoint:', checkpointFile);
-    return new Map(photos.map(({ file }) => [file, state.assets[file].id]));
+    return new Map(assets.map(({ file }) => [file, state.assets[file].id]));
   } finally {
     await lock.close();
     await unlink(lockPath);
@@ -328,7 +329,7 @@ async function upload(item, entry, checkpoint) {
   await checkpoint();
 }
 
-async function saveMetadata(asset, id, definitions, loadTag) {
+async function saveMetadata(asset, id, definitions, loadTag, spanishLabels) {
   const route = '/api/entities/' + id;
   let entity;
   for (let attempt = 0; !entity; attempt += 1) {
@@ -354,11 +355,13 @@ async function saveMetadata(asset, id, definitions, loadTag) {
   if (cultures.some((culture) => !culture)) {
     throw new Error('Enable the en-US and es-ES content cultures in this Content Hub instance.');
   }
+  const document = asset.file.endsWith('.pdf');
   const values = {
     Title: [asset.title, asset.titleEs],
     Description: [
       asset.description + ' Category: ' + asset.category + '. Keywords: ' + asset.tags.join(', ') + '.',
-      asset.descriptionEs,
+      document ? asset.descriptionEs + ' Palabras clave: ' +
+        asset.damTags.map((name) => spanishLabels[name.toLowerCase()]).join(', ') + '.' : asset.descriptionEs,
     ],
     'SC.Asset.AltText': [asset.altText.en, asset.altText['es-ES']],
   };
@@ -378,7 +381,10 @@ async function saveMetadata(asset, id, definitions, loadTag) {
     const current = { ...oldValue, ...englishEntity.properties?.[name], ...spanishEntity.properties?.[name] };
     const missing = Object.fromEntries(cultures
       .map((culture, index) => [culture, translations[index]])
-      .filter(([culture]) => !cultureValue(current, culture)?.trim()));
+      .filter(([culture, value]) => {
+        const saved = cultureValue(current, culture)?.trim();
+        return !saved || (document && name === 'Description' && saved === asset.descriptionEs && saved !== value);
+      }));
     expected[name] = Object.fromEntries(cultures.map((culture) => [
       culture, missing[culture] ?? cultureValue(current, culture),
     ]));
@@ -400,7 +406,7 @@ async function saveMetadata(asset, id, definitions, loadTag) {
       : actual === expectedValue;
     if (!matches) throw new Error('Could not verify ' + name + ' on asset ' + id);
   }
-  await saveTagLinks(route, asset.damTags, loadTag);
+  if (!document) await saveTagLinks(route, asset.damTags, loadTag);
 }
 
 function cultureValue(values, culture) {
@@ -417,7 +423,7 @@ try {
     const { seedDamProducts } = await import('./seed-dam-products.mjs');
     const { brandId, catalogId } = await seedDamProducts({
       get, query: queryEntities, host: host.origin,
-      importImages: importPhotos,
+      importImages: importAssets,
       api: seedApi,
       onProduct: ({ sku, id, assetId }) => console.log('Verified product:', sku, '#' + id, 'DAM image #' + assetId),
       onCover: ({ entityId, assetId }) => console.log('Verified cover: #' + entityId, 'DAM image #' + assetId),
@@ -435,7 +441,15 @@ try {
     const { seedDamCollections } = await import('./seed-dam-collections.mjs');
     await seedDamCollections({ get, findEntity, query: queryEntities, host: host.origin, api: seedApi, assetManifest: manifestFile });
   } else {
-    await importPhotos();
+    const records = JSON.parse(await readFile(manifestFile, 'utf8'));
+    const articleAssets = records.filter((asset) => asset.articlePublicLink &&
+      (mode !== 'file' || asset.file === value));
+    const ids = await importAssets(mode === 'article-assets' ? new Set(articleAssets.map(({ file }) => file)) : undefined);
+    if (articleAssets.length) {
+      const { seedArticlePublicLinks } = await import('./seed-dam-public-links.mjs');
+      const pending = await seedArticlePublicLinks({ records: articleAssets, ids, get, query: queryEntities, api: seedApi, host: host.origin });
+      if (pending && mode === 'article-assets') process.exitCode = 1;
+    }
   }
 } catch (error) {
   console.error(error.message);

@@ -9,9 +9,15 @@ export const sitecoreLanguages: Record<Locale, string> = { en: 'en', es: 'es-ES'
 
 export const copy = {
   en: {
+    about: 'About', support: 'Support',
+    contact: 'Contact', locations: 'Locations', help: 'Help', helpAndAbout: 'Help & about',
+    contactIntro: 'Get in touch about partnerships, product questions, or plans for a new workspace.',
+    locationsIntro: 'Explore the demo locations for our workspace and meeting room services.',
+    aboutIntro: 'Workspace gear and practical guides for individual desks and shared meeting rooms.',
+    supportIntro: 'Get help choosing, connecting, and using your workspace gear.',
     loading: 'Loading…',
     shop: 'Shop', guides: 'Guides', resources: 'Resources', business: 'For business', cart: 'Cart', signIn: 'Sign in',
-    signOut: 'Sign out', search: 'Search', searchPlaceholder: 'Search products and guides',
+    signOut: 'Sign out', account: 'My account', profile: 'Profile', search: 'Search', searchPlaceholder: 'Search products and guides',
     title: 'Better gear. Better work.', intro: 'Considered audio and workspace essentials for wherever work happens.',
     visitor: 'Workspace essentials', shortlist: 'Featured gear', feature: 'Explore the collection',
     noGuides: 'No guides are available yet.',
@@ -28,14 +34,19 @@ export const copy = {
     businessTitle: 'Better meetings start here.', businessIntro: 'Outfit a six-person room with a wide-angle camera, tabletop microphone, and shared display.',
     quote: 'Request a demo quote', company: 'Company', rooms: 'Rooms', quoteDone: 'Demo quote request complete.',
     businessAccess: 'Sign in with your business buyer account to request a quote.',
-    businessOffer: 'Build your next meeting room.', consumerOffer: 'Find your focus.', regionOffer: 'Workspace installation in New York.',
-    market: 'Market', national: 'All markets', ny: 'New York', total: 'Total',
+    total: 'Total',
     authUnavailable: 'Storefront sign-in is awaiting Auth0 setup.',
   },
   es: {
+    about: 'Nosotros', support: 'Soporte',
+    contact: 'Contacto', locations: 'Ubicaciones', help: 'Ayuda', helpAndAbout: 'Ayuda y empresa',
+    contactIntro: 'Escríbenos sobre colaboraciones, dudas de producto o planes para un nuevo espacio de trabajo.',
+    locationsIntro: 'Explora las ubicaciones de demostración de nuestros servicios para oficinas y salas de reuniones.',
+    aboutIntro: 'Equipamiento y guías prácticas para puestos individuales y salas de reuniones compartidas.',
+    supportIntro: 'Encuentra ayuda para elegir, conectar y usar tu equipo de oficina.',
     loading: 'Cargando…',
     shop: 'Tienda', guides: 'Guías', resources: 'Recursos', business: 'Para empresas', cart: 'Carrito', signIn: 'Iniciar sesión',
-    signOut: 'Cerrar sesión', search: 'Buscar', searchPlaceholder: 'Busca productos y guías',
+    signOut: 'Cerrar sesión', account: 'Mi cuenta', profile: 'Perfil', search: 'Buscar', searchPlaceholder: 'Busca productos y guías',
     title: 'Mejor equipo. Mejor trabajo.', intro: 'Audio y accesorios de oficina para trabajar desde cualquier lugar.',
     visitor: 'Accesorios de oficina', shortlist: 'Equipo destacado', feature: 'Explorar la colección',
     noGuides: 'Todavía no hay guías disponibles.',
@@ -52,14 +63,13 @@ export const copy = {
     businessTitle: 'Las mejores reuniones empiezan aquí.', businessIntro: 'Equipa una sala de seis personas con una cámara gran angular, un micrófono de mesa y una pantalla compartida.',
     quote: 'Solicitar una cotización de demostración', company: 'Empresa', rooms: 'Salas', quoteDone: 'Solicitud de cotización de demostración completada.',
     businessAccess: 'Inicia sesión con tu cuenta de empresa para solicitar una cotización.',
-    businessOffer: 'Equipa tu próxima sala de reuniones.', consumerOffer: 'Encuentra tu concentración.', regionOffer: 'Instalación de oficinas en Nueva York.',
-    market: 'Mercado', national: 'Todos los mercados', ny: 'Nueva York', total: 'Total',
+    total: 'Total',
     authUnavailable: 'El inicio de sesión está pendiente de la configuración de Auth0.',
   },
 };
 
 export type AssetName = 'workspace' | 'relay' | 'anchor';
-export const storefrontPaths = ['', 'shop', 'resources', 'business'];
+export const storefrontPaths = ['', 'shop', 'resources', 'business', 'about', 'support', 'contact', 'locations'];
 export const productDetailsPage = 'product-details';
 export const commercePages: readonly string[] = ['shop', 'search', 'cart', productDetailsPage];
 

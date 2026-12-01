@@ -1,0 +1,32 @@
+---
+ID: "56b2beb2-7bea-4e12-9121-d7862a4d6fb0"
+Parent: "a36ba8eb-2dbb-44ba-a388-d911d280bc83"
+Template: "0efb5993-09fb-4614-883d-f335e84b874a"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Article Sections/About Signal and Desk"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T200000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "From one desk to shared rooms"
+    - ID: "2ee41810-2d3e-4457-aab3-a6239c5d7e4f"
+      Hint: SectionBody
+      Value: "<p>Signal & Desk started with a familiar problem: setting up a laptop for work meant checking a pile of cables, adapters, and ports. In our demo brand story, the first collection brought those decisions together around a simple desk that someone could reconnect to in the morning and pack up at night.</p><p>As hybrid work made it common to switch between home, the office, and meeting rooms, the catalog grew to cover the equipment people use in all three places. The same questions kept coming up: what connects, what fits, and what will the next person need to get started? Those questions became the basis for our product descriptions and setup guides.</p>"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T200000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "De un escritorio a salas compartidas"
+    - ID: "2ee41810-2d3e-4457-aab3-a6239c5d7e4f"
+      Hint: SectionBody
+      Value: "<p>Signal & Desk nació de un problema conocido: preparar un portátil para trabajar suponía revisar un montón de cables, adaptadores y puertos. En la historia de nuestra marca de demostración, la primera colección reunió esas decisiones para montar un escritorio sencillo que se pudiera conectar por la mañana y recoger al terminar el día.</p><p>Cuando el trabajo híbrido hizo habitual alternar entre casa, la oficina y las salas de reuniones, el catálogo empezó a cubrir el equipo que se utiliza en los tres lugares. Volvían a surgir las mismas preguntas: qué se puede conectar, qué cabe y qué necesita saber la siguiente persona para empezar. Esas preguntas dieron forma a nuestras fichas de producto y guías de instalación.</p>"

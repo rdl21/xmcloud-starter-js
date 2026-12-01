@@ -1,0 +1,83 @@
+---
+ID: 1e709b84-854f-4b7c-986c-ef172efa48fc
+Parent: 4b38edb7-9f28-4828-8b1d-1e543e998797
+Template: a0886284-50e2-4612-aa41-1048547d18ef
+Path: /sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/choose-a-monitor-connection
+SharedFields:
+- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Choose the right connection for your monitor
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-one-cable-desk
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Choose the right connection for your monitor
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Match the video capabilities of your laptop, dock, cable, and monitor.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Choose the right connection for your monitor
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Match the video capabilities of your laptop, dock, cable, and monitor.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Write down the resolution and refresh rate you want before buying an adapter. Then check what the laptop port can output and what the monitor input accepts. A USB-C connector can look identical on two laptops even when only one port carries video.</p>
+        <p>For a baseline test, connect the monitor straight to the laptop with a known video-capable cable. Set the intended resolution and refresh rate in display settings. Add the dock only after the direct setup works so you can isolate the part that limits the connection.</p>
+        <p>If the monitor works directly but loses resolution through the dock, change one part of the connection at a time. Check the dock’s specifications with all monitors attached, since its maximum output may depend on how many displays you use. Record the combination that works so you can replace a cable later without repeating the whole test.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Tidy desk with laptop, monitor and one neatly routed USB-C cable
+- Language: es-ES
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Elige la conexión adecuada para tu monitor
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-one-cable-desk
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Elige la conexión adecuada para tu monitor
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Empareja el modo de vídeo del portátil, la base, el cable y el monitor.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Elige la conexión adecuada para tu monitor
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Empareja el modo de vídeo del portátil, la base, el cable y el monitor.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Anota la resolución y la frecuencia de actualización que quieres antes de comprar un adaptador. Comprueba qué señal entrega el puerto del portátil y cuál admite la entrada del monitor. Dos puertos USB-C pueden parecer iguales y solo uno transmitir vídeo.</p>
+        <p>Para probar la conexión, conecta el monitor directamente al portátil con un cable compatible con vídeo. Configura la resolución y la frecuencia deseadas. Añade la base cuando funcione la conexión directa para localizar qué elemento limita la señal.</p>
+        <p>Si el monitor funciona conectado directamente pero pierde resolución al pasar por la base, cambia un solo elemento cada vez. Consulta las especificaciones de la base con todos los monitores conectados, porque su resolución máxima puede depender del número de pantallas. Anota la combinación que funciona para no tener que repetir toda la prueba cuando cambies un cable.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Escritorio ordenado con portátil, monitor y un único cable USB-C bien guiado

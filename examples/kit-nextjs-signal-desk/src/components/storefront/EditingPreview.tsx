@@ -13,9 +13,9 @@ const api = {
   local: { apiHost: '', apiKey: '', path: '' },
 };
 
-export function EditingPreview({ page, children }: { page: Page; children: ReactNode }) {
+export function SitecorePageContext({ page, editing, children }: { page: Page; editing: boolean; children: ReactNode }) {
   return <SitecoreProvider api={api} page={page} componentMap={components}>
-    <EditingScripts />
+    {editing && <EditingScripts />}
     {children}
   </SitecoreProvider>;
 }

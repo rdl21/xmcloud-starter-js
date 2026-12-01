@@ -12,9 +12,9 @@ async function relation(entity, name, get) {
   return value?.href ? get(value.href) : value;
 }
 
-function usablePreview(link) {
+function usableLink(link, resource) {
   const { Resource, IsDisabled, ExpirationDate, ActivationDate } = link.properties ?? {};
-  return Resource === rendition && !IsDisabled &&
+  return Resource === resource && !IsDisabled &&
     (!ExpirationDate || Date.parse(ExpirationDate) > Date.now()) &&
     (!ActivationDate || Date.parse(ActivationDate) <= Date.now());
 }
@@ -23,7 +23,7 @@ async function verifyDelivery(get, href, host) {
   for (let attempt = 0; attempt < 8; attempt++) {
     const link = await get(href);
     const path = link.properties?.RelativeUrl;
-    if (usablePreview(link) && typeof path === 'string' && /^[\w.-]+(?:\/[\w.-]+)*$/.test(path) &&
+    if (usableLink(link, rendition) && typeof path === 'string' && /^[\w.-]+(?:\/[\w.-]+)*$/.test(path) &&
         path.split('/').every(segment => segment !== '.' && segment !== '..')) {
       const url = new URL('/api/public/content/' + path, host);
       const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(15000) });
@@ -77,7 +77,7 @@ export async function seedDamPublicLinks({ get, query, api, host, sku }) {
     const links = await relation(asset, 'AssetToPublicLink', get);
     let existing;
     for (const child of links?.children ?? []) {
-      if (child.href && usablePreview(await get(child.href))) {
+      if (child.href && usableLink(await get(child.href), rendition)) {
         existing = child.href;
         break;
       }
@@ -109,4 +109,72 @@ export async function seedDamPublicLinks({ get, query, api, host, sku }) {
   }
   console.log('Product public links:', counts.ready, 'ready,', counts.pending, 'waiting for approval or rendition,', counts.missing, 'products missing');
   return counts;
+}
+
+export async function seedArticlePublicLinks({ records, ids, get, query, api, host }) {
+  let pending = 0;
+  for (const { file, articlePublicLink: path } of records) {
+    const pdf = file.endsWith('.pdf');
+    const resource = pdf ? 'downloadOriginal' : rendition;
+    if (!/^signal-desk-[a-z0-9]+(?:-[a-z0-9]+)*(?:\.pdf)?$/.test(path) || pdf !== path.endsWith('.pdf')) {
+      throw new Error('Invalid article public link path for ' + file);
+    }
+    const assetHref = new URL('/api/entities/' + ids.get(file), host).href;
+    const asset = await get(assetHref);
+    const status = asset.relations?.FinalLifeCycleStatusToAsset?.parent ??
+      (await relation(asset, 'FinalLifeCycleStatusToAsset', get))?.parent;
+    if (!status?.href || (await get(status.href)).identifier !== approvedIdentifier ||
+        (!pdf && !asset.renditions?.preview)) {
+      console.log('Waiting for approval or rendition:', file, '#' + asset.id);
+      pending++;
+      continue;
+    }
+    const findLink = async () => {
+      const { items } = await query(`Definition.Name == "${definition}" AND String("RelativeUrl") == "${path}"`, 2);
+      if (items.length > 1) throw new Error('Duplicate Content Hub public path ' + path);
+      return items[0];
+    };
+    let link = await findLink();
+    if (!link) {
+      try {
+        const created = await api('/api/entities', 'POST', {
+          id: 0,
+          identifier: 'SignalDesk.Demo.ArticleLink.' + path,
+          entitydefinition: { href: new URL('/api/entitydefinitions/' + definition, host).href },
+          properties: { Resource: resource, RelativeUrl: path },
+          relations: { AssetToPublicLink: { parents: [{ href: assetHref }] } },
+        });
+        if (!created.location) throw new Error('Content Hub did not return a public link for ' + file);
+        link = await get(created.location);
+      } catch (error) {
+        if (error.http !== 400 && error.http !== 409) throw error;
+        link = await findLink();
+        if (!link) throw error;
+      }
+    } else {
+      link = await get('/api/entities/' + link.id);
+    }
+    const assetLinks = link.relations?.AssetToPublicLink;
+    const parents = assetLinks?.parents ?? (await relation(link, 'AssetToPublicLink', get))?.parents;
+    if (!parents?.some(({ href }) => new URL(href, host).pathname === new URL(assetHref).pathname) ||
+        !usableLink(link, resource) || link.properties?.RelativeUrl !== path) {
+      throw new Error('Content Hub public path does not match its expected asset and rendition: ' + path);
+    }
+    const url = new URL('/api/public/content/' + path, host);
+    let delivered = false;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const response = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(15000) });
+      const type = response.headers.get('content-type')?.split(';')[0];
+      delivered = response.ok && (pdf ? type === 'application/pdf' : Boolean(type?.startsWith('image/')));
+      if (delivered) break;
+      if (attempt < 7) await delay(2000);
+    }
+    if (!delivered) {
+      console.log('Waiting for anonymous public delivery:', file, '#' + asset.id);
+      pending++;
+      continue;
+    }
+    console.log('Verified public article asset:', url.href);
+  }
+  return pending;
 }

@@ -1,0 +1,83 @@
+---
+ID: 2d298ece-d573-49ee-bf0c-28ac25ffa556
+Parent: 4b38edb7-9f28-4828-8b1d-1e543e998797
+Template: a0886284-50e2-4612-aa41-1048547d18ef
+Path: /sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/set-up-a-monitor-and-laptop
+SharedFields:
+- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Set up a monitor and laptop side by side
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-monitor-eye-level
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Set up a monitor and laptop side by side
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Place the screen you use most where you can read it comfortably.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Set up a monitor and laptop side by side
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Place the screen you use most where you can read it comfortably.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Center the screen you use most in front of your chair. If you mainly use an external monitor, put the laptop to one side for occasional tasks. Set the monitor height and scaling while sitting in your usual position, then work for a few minutes to check whether you lean toward it.</p>
+        <p>A stand such as the Folio can raise a laptop used as a second display. Test the new height with a separate keyboard and mouse, and leave enough desk depth so the laptop does not crowd the main screen.</p>
+        <p>Set the display order in your operating system to match the physical arrangement. Drag a window across both screens to check that the pointer crosses where you expect. If you do most of your reading on one screen, move notifications and chat to the other one and keep the larger display clear for the work you are focused on.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Side view of a seated worker at a monitor positioned at eye level
+- Language: es-ES
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Organiza el monitor y el portátil en el escritorio
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-monitor-eye-level
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Organiza el monitor y el portátil en el escritorio
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Coloca la pantalla que más usas donde puedas leerla con comodidad.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Organiza el monitor y el portátil en el escritorio
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Coloca la pantalla que más usas donde puedas leerla con comodidad.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Centra la pantalla que más utilizas frente a la silla. Si trabajas principalmente con un monitor externo, sitúa el portátil a un lado para tareas ocasionales. Ajusta la altura y el tamaño del texto en tu posición habitual y trabaja unos minutos para ver si tienes que inclinarte.</p>
+        <p>Un soporte como el Folio permite elevar el portátil si lo utilizas como segunda pantalla. Prueba la altura con un teclado y un ratón independientes y deja espacio para que el portátil no invada la zona del monitor principal.</p>
+        <p>Configura el orden de las pantallas en el sistema operativo para que coincida con su posición real. Arrastra una ventana de una a otra y comprueba que el puntero pasa por el borde esperado. Si lees principalmente en una pantalla, lleva el chat y las notificaciones a la otra y reserva la pantalla principal para la tarea en la que te quieres concentrar.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Vista lateral de una persona sentada frente a un monitor a la altura de los ojos

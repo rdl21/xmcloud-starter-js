@@ -5,7 +5,6 @@ import { initContentSdk } from '@sitecore-content-sdk/nextjs';
 import { analyticsBrowserAdapter, analyticsPlugin } from '@sitecore-content-sdk/analytics-core';
 import { event, eventsPlugin, identity, pageView } from '@sitecore-content-sdk/events';
 import type { Locale } from '../../lib/content';
-import type { DemoSegment } from '../../lib/segments';
 
 const contextId = process.env.NEXT_PUBLIC_SITECORE_EDGE_CONTEXT_ID;
 const siteName = process.env.NEXT_PUBLIC_DEFAULT_SITE_NAME;
@@ -14,11 +13,16 @@ const consentKey = 'signal-desk-demo-analytics';
 const identityKey = 'signal-desk-reported-identity';
 let boot: Promise<unknown> | undefined;
 
-export function DemoAnalytics({ locale, page, visitorId, segment, signal }: {
-  locale: Locale; page: string; visitorId?: string; segment?: DemoSegment; signal?: string;
+export function DemoAnalytics({ locale, page, visitorId, traits, signal, sku }: {
+  locale: Locale;
+  page: string;
+  visitorId?: string;
+  traits?: Record<string, string>;
+  signal?: string;
+  sku?: string;
 }) {
   const lastPage = useRef('');
-  const identitySignature = visitorId ? `${visitorId}:${segment ?? ''}` : undefined;
+  const identitySignature = visitorId ? `${visitorId}:${JSON.stringify(traits ?? {})}` : undefined;
   const signature = `${locale}:${page}:${signal ?? ''}:${identitySignature ?? ''}`;
 
   async function report() {
@@ -39,12 +43,16 @@ export function DemoAnalytics({ locale, page, visitorId, segment, signal }: {
         await identity({
           ...context,
           identifiers: [{ provider: 'SignalDeskAuth0', id: visitorId }],
-          ...(segment && { extensionData: { demo_segment: segment } }),
+          ...(traits && { extensionData: traits }),
         });
         sessionStorage.setItem(identityKey, identitySignature);
       }
       await pageView(context);
-      if (signal) await event({ ...context, type: `SIGNAL_DESK:${signal}` });
+      if (signal) await event({
+        ...context,
+        type: `SIGNAL_DESK:${signal}`,
+        ...(sku && { extensionData: { sku } }),
+      });
     } catch (error) {
       boot = undefined;
       console.debug('Signal & Desk demo analytics could not send an event', error);

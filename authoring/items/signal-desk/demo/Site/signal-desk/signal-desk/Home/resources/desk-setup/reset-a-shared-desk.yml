@@ -1,0 +1,83 @@
+---
+ID: 2da44459-1839-4326-89f3-4872a44d4cfd
+Parent: 4b38edb7-9f28-4828-8b1d-1e543e998797
+Template: a0886284-50e2-4612-aa41-1048547d18ef
+Path: /sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/reset-a-shared-desk
+SharedFields:
+- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Reset a shared desk in five minutes
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-shared-desk-reset
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Reset a shared desk in five minutes
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Give the next person a clean desk, working connections, and clear instructions.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Reset a shared desk in five minutes
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Give the next person a clean desk, working connections, and clear instructions.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Unplug your laptop and take personal accessories with you. Put the desk cable back where the next person can reach it, return the monitor to its default input, and check that the keyboard and mouse are both present. Keep the reset instructions beside the dock where people will see them.</p>
+        <p>Test the setup with the laptop models your team actually uses. Post a short note explaining how to connect and who to contact if a screen, cable, or power adapter is missing. Track recurring problems so the team can fix the desk setup once.</p>
+        <p>Split the reset into a quick handoff and a periodic equipment check. The person leaving can return the cable and clear the surface in under a minute. The desk owner can use a slower weekly check to test charging, replace worn ties, and make sure the connection instructions still match the equipment.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Shared office desk with a closed laptop, accessories tray and a glass carafe
+- Language: es-ES
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Prepara un escritorio compartido en cinco minutos
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-shared-desk-reset
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Prepara un escritorio compartido en cinco minutos
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Deja un puesto limpio, con conexiones que funcionen e instrucciones claras.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Prepara un escritorio compartido en cinco minutos
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Deja un puesto limpio, con conexiones que funcionen e instrucciones claras.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Desconecta tu portátil y llévate tus accesorios. Deja el cable de conexión al alcance, devuelve el monitor a la entrada predeterminada y comprueba que estén el teclado y el ratón. Coloca las instrucciones junto a la base donde se vean fácilmente.</p>
+        <p>Prueba el puesto con los modelos de portátil que utiliza el equipo. Indica cómo conectarse y a quién avisar si falta una pantalla, un cable o un cargador. Anota las incidencias recurrentes para corregir el montaje.</p>
+        <p>Distingue entre la entrega rápida del puesto y la revisión periódica del equipo. Quien termina de trabajar puede dejar el cable en su sitio y despejar la mesa en menos de un minuto. La persona responsable del puesto puede dedicar una revisión semanal a probar la carga, sustituir las bridas desgastadas y actualizar las instrucciones si cambia el equipo.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Puesto compartido con portátil cerrado, bandeja de accesorios y jarra de cristal

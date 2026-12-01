@@ -1,0 +1,83 @@
+---
+ID: fea809e9-5f82-4266-9934-7ad282d8c9de
+Parent: 543f20d6-14cd-4610-91e3-90fa4a84899d
+Template: a0886284-50e2-4612-aa41-1048547d18ef
+Path: /sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms/light-a-hybrid-call
+SharedFields:
+- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Improve lighting for a hybrid call
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-video-call-lighting
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Improve lighting for a hybrid call
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Check faces on camera in daylight and under the room’s normal lighting.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Improve lighting for a hybrid call
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Check faces on camera in daylight and under the room’s normal lighting.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Run a test call at the same time of day as your usual meetings. When a bright window sits behind attendees, try closing the blinds or turning the seating so light comes from the side. If the room has dim corners, check the camera view of those seats before adding brighter lighting everywhere.</p>
+        <p>Share a test recording with someone who was not in the room. Ask whether they can see who is speaking and read any physical materials shown on camera. Write down the two or three lighting settings that make the room easiest to use.</p>
+        <p>Use a seat-by-seat check when the room is full. Ask a colleague on the call to look for faces that become dark when someone sits near the window. Try blinds or a softer light facing the occupants, then check the shared display for reflections before making the change the room default.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Person on a video call at a desk with soft window light falling from the side
+- Language: es-ES
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Mejora la iluminación para una reunión híbrida
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-video-call-lighting
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Mejora la iluminación para una reunión híbrida
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Comprueba cómo se ven las caras con luz natural y con la iluminación habitual.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Mejora la iluminación para una reunión híbrida
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Comprueba cómo se ven las caras con luz natural y con la iluminación habitual.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Haz una llamada de prueba a la hora habitual de las reuniones. Si hay una ventana muy luminosa detrás de los asistentes, baja las persianas o cambia su orientación para que la luz llegue de lado. Si hay rincones oscuros, comprueba esos asientos en cámara antes de aumentar la iluminación de toda la sala.</p>
+        <p>Comparte una grabación de prueba con alguien que no estuviera presente. Pregunta si distingue quién habla y si puede leer los materiales que se muestran en cámara. Anota dos o tres ajustes que faciliten el uso de la sala.</p>
+        <p>Cuando la sala esté llena, comprueba los asientos uno por uno. Pide a alguien conectado en remoto que se fije en los rostros que quedan oscuros cuando hay personas junto a la ventana. Prueba a ajustar las persianas o a orientar una luz más suave hacia los asistentes. Antes de dejar ese ajuste como predeterminado, comprueba que no genera reflejos en la pantalla compartida.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Persona en videollamada con luz suave de ventana que llega desde un lado

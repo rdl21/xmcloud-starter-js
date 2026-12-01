@@ -1,0 +1,24 @@
+---
+ID: "55b60297-8b1d-4f8b-9043-c6b8c3f425a4"
+Parent: "c3ee503a-5962-4859-9fac-6866ebd0b8af"
+Template: "a87a00b1-e6db-45ab-8b54-636fec3b5523"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Tile Sections"
+SharedFields:
+- ID: "1172f251-dad4-4efb-a329-0c63500e4f1e"
+  Hint: __Masters
+  Value: "{784CB42B-1545-44C4-9FBF-7FEC11F6A14F}"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T200000Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T200000Z"

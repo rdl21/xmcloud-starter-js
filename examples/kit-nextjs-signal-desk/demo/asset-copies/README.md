@@ -1,19 +1,20 @@
 # Signal & Desk asset reference copies
 
-This folder keeps a copy of the demo imagery for review, recovery, and reimport. Treat the copies as read-only references. Authors select and manage the working assets in Content Hub DAM or the SitecoreAI Media Library.
+This folder keeps a copy of the demo imagery and documents for review, recovery, and reimport. Treat the copies as read-only references. Authors select and manage the working assets in Content Hub DAM or the SitecoreAI Media Library.
 
 | Folder | Contents |
 | --- | --- |
 | [products](products/) | Catalog photography and the original storefront images for Relay Headphones and Anchor Dock |
 | [articles](articles/) | Editorial photography for workspace guides, including the original workspace and meeting-room images |
+| [documents](documents/) | Printable workspace and meeting-room checklists with English and Spanish pages |
 | [catalog-covers](catalog-covers/) | The commerce catalog and five product family covers |
 | [branding](branding/) | The existing dashboard thumbnail, Content Hub logo, notification icon, and favicon |
 
-[asset-metadata.json](asset-metadata.json) is the source for the 55 photo records. It contains English and Spanish titles, descriptions, and alt text. The importer uses a shared English title when the target Title field is shared. `category` and `tags` supply descriptive search keywords. `damTags` contains a controlled set of reusable terms for the actual **Image analysis → Tags** field, such as `audio`, `desk setup`, and `hybrid work`. Use existing terms for new imagery when they fit. These asset tags help DAM users find images. Storefront indexing and analytics require their own configuration. [Content Hub image tags](https://doc.sitecore.com/ch/en/developers/cloud-dev/read-asset-metadata.html)
+[asset-metadata.json](asset-metadata.json) contains English and Spanish titles, descriptions, and alt text for the seeded assets. The importer uses a shared English title when the target Title field is shared. `category` and `tags` supply descriptive search keywords. `damTags` contains a controlled set of terms such as `audio`, `desk setup`, and `hybrid work`. `articlePublicLink` provides the same public path in every sandbox for article assets. Use existing tags when they fit. [Content Hub asset metadata](https://doc.sitecore.com/ch/en/developers/cloud-dev/read-asset-metadata.html)
 
 Each photo's `contentHubAssetId` identifies its existing asset in the original Signal & Desk sandbox. A fresh sandbox gets its own IDs, which the importer records in the checkpoint. Product records can use those IDs to reference their images.
 
-The importer uses one shared tag entity per term, with an English label from the manifest and a Spanish label from [dam-tag-labels.es-ES.json](dam-tag-labels.es-ES.json). Add a Spanish label to that file when introducing a new term. To fill missing tag labels on an existing batch, rerun with `-ExistingOnly`. Existing labels are preserved.
+For images, the importer uses one shared tag entity per term, with an English label from the manifest and a Spanish label from [dam-tag-labels.es-ES.json](dam-tag-labels.es-ES.json). For PDFs, the importer uses keywords in localized descriptions and the source documents carry embedded PDF keywords. Add a Spanish label to the vocabulary when introducing a new term. To fill missing tag labels on existing images, rerun with `-ExistingOnly`. Existing labels are preserved.
 
 The image copies have the Windows read-only attribute in this workspace. Git preserves the files across checkouts. The read-only attribute is local to this checkout.
 
@@ -30,11 +31,14 @@ Run the [PowerShell launcher](../../scripts/Import-DamAssets.ps1) from the Signa
 # Import or complete the metadata and tags for the Relay pilot.
 .\scripts\Import-DamAssets.ps1 -File 'products/relay-wireless-headphones.png'
 
-# Import or complete the full photo batch.
+# Import or complete the full asset batch.
 .\scripts\Import-DamAssets.ps1
 
-# Update only previously imported images.
+# Update only previously imported assets.
 .\scripts\Import-DamAssets.ps1 -ExistingOnly
+
+# Import article assets and verify public links after approval.
+.\scripts\Import-DamAssets.ps1 -ArticleAssets
 ```
 
 The [importer](../../scripts/import-dam-assets.mjs) reuses checkpoint IDs, the original sandbox IDs, or uniquely matching imported filenames before uploading. It fills missing English and Spanish fields, preserves existing translations, and adds missing tag links alongside existing ones. It verifies the metadata and tag links after saving. Use `-ContentHubUrl` and `-Manifest` to target a different sandbox or batch. Rerun with the same manifest and checkpoint to resume. Use `-Checkpoint` to save the asset IDs and upload progress outside the temporary folder. Credentials are entered in the terminal and kept in memory.

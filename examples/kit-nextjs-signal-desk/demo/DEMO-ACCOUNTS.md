@@ -1,24 +1,24 @@
 # Signal & Desk demo accounts
 
-Use one storefront and one Auth0 database connection. Start with four synthetic accounts to show two segments within each buyer type. The [account manifest](demo-accounts.json) holds the aliases, Auth0 roles, and segment values. Use a demo email domain you control and store credentials in the demo team's password manager.
+The [account manifest](demo-accounts.json) holds four synthetic profiles. Use the aliases below with `@example.com` for demo sign-in. Store passwords in the demo team's password manager. Use an email domain you control if you want to demo email delivery.
 
-| Auth0 email alias | Role and segment | Start on the homepage, then show |
-| --- | --- | --- |
-| `signal-desk-home-office` | Consumer · `home_office` | **Find your focus in the home office.** Open Relay headphones, add them to the cart, and complete simulated checkout. |
-| `signal-desk-hybrid-worker` | Consumer · `hybrid_worker` | **Bring your workspace wherever work takes you.** Open the catalog, search for headphones, and show product filtering in Spanish. |
-| `signal-desk-meeting-rooms` | Business buyer · `meeting_room_buyer` | **Plan a hybrid meeting room for six.** Open the buying guide, then follow it to the business page. Use the guide as the Scrunch AEO example once connected. |
-| `signal-desk-procurement` | Business buyer · `multi_site_procurement` | **Equip meeting rooms across your offices.** Open the business page and submit a simulated quote for three rooms. |
+| Account | Auth0 email | Role | Profile and demo journey |
+| --- | --- | --- | --- |
+| Maya | `maya-home-office@example.com` | Consumer | Brooklyn, home office, audio and ergonomics. View Relay headphones and complete simulated checkout. |
+| Sofia | `sofia-hybrid-worker@example.com` | Consumer | Madrid, hybrid workspace, connectivity and lighting. Open the Spanish storefront and browse docks or desk lighting. |
+| John | `john-meeting-rooms@example.com` | Business buyer | Chicago, one office, team of 24. Browse Meeting Rooms, open a buying guide, and view the Atlas Video Bar. |
+| Alex | `alex-procurement@example.com` | Business buyer | Barcelona, multiple offices, team of 160. Browse meeting-room equipment and request a simulated quote for three rooms. |
 
 ## Provision in Auth0
 
-1. In the demo tenant, create four database users using the manifest aliases and your demo email domain. Give each a unique password.
-2. Assign each user its listed Auth0 role. In that user's **App Metadata**, save its `app_metadata` value from the manifest. For example, enter `{"demo_segment":"home_office"}` for the home-office user.
-3. Deploy the [Post Login Action](../README.md#connect-auth0). It adds the role and segment claims to a fresh sign-in. The role controls access to the quote form. The segment selects a homepage promotion within that role.
+1. In the demo tenant, create the four users in the Auth0-hosted database connection using the manifest email aliases and display names. Keep the connection restricted to seeded demo sign-ins.
+2. Assign each user the listed Auth0 role and save its `user_metadata` object from the manifest in **User Metadata**. The business role grants quote access.
+3. Deploy and attach the [Post Login Action](../README.md#connect-auth0) to pass the profile to the storefront at sign-in. Open **My account** and confirm the fields in both languages. Sign out and back in after changing metadata.
 
 ## Run the demo
 
-Set `ENABLE_DEMO_MARKET_SWITCH=true` on the demo rendering host and restart it. Start signed out and select **New York** on Home to simulate the guest location example. Then sign in as the two consumers in turn to show two promotions within the same role. Repeat with the two business buyers to show a buying guide versus a quote. Use a separate browser profile for each account when recording CDP activity, and sign in again after changing the Auth0 metadata.
+Use separate browser profiles for the four accounts. Open **My account** to show the seeded date of birth, calculated age, location, preferred language, workspace, and interests. Business accounts also show company and team size.
 
-The **Storefront Home** template has language-versioned fields named `HomeOfficePromotion`, `HybridWorkerPromotion`, `MeetingRoomPromotion`, and `ProcurementPromotion`. Authors can edit the promotion copy in the CMS once the site is connected. Until then the storefront uses the bundled English and Spanish copy. A missing or mismatched segment falls back to the role's default promotion.
+With demo analytics enabled, opt in and follow one of the journeys above. The storefront identifies signed-in visitors with an opaque ID and sends broad profile traits including country, language, workspace, and a derived age band. Look for `SIGNAL_DESK:RESOURCE_CATEGORY_VIEW` and `SIGNAL_DESK:ARTICLE_VIEW` with the resource path, or `SIGNAL_DESK:PRODUCT_VIEW` with the product SKU. Confirm these events in the demo tenant before configuring an audience.
 
-With demo analytics enabled and consent given, the storefront sends the opaque account identifier and the segment key in the Sitecore identity event. To demo tenant-managed targeting, confirm the event in the sandbox, then configure and validate the corresponding Sitecore CDP or Personalize rules using the same segment keys. The storefront's current promotion selection uses the signed-in Auth0 session.
+Start with the same authored homepage for every shopper. In SitecoreAI, create a variant for people who recently visited Meeting Rooms. Add an age condition if the sandbox exposes the profile trait to the audience rule.

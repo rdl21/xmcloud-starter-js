@@ -49,3 +49,6 @@ packages/
 
 # VS Code settings
 .vscode/
+
+# Local Auth0 CLI session
+/.config/auth0/

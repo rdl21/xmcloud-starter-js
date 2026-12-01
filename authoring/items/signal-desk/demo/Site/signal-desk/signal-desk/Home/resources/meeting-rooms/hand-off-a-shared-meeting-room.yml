@@ -1,0 +1,83 @@
+---
+ID: 502edb90-f02f-4229-9f72-e43edc3ad876
+Parent: 543f20d6-14cd-4610-91e3-90fa4a84899d
+Template: a0886284-50e2-4612-aa41-1048547d18ef
+Path: /sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms/hand-off-a-shared-meeting-room
+SharedFields:
+- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Write a meeting-room handoff that people use
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-meeting-room-checklist
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Write a meeting-room handoff that people use
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Put joining, presenting, and reporting a fault on one short room card.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Write a meeting-room handoff that people use
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Put joining, presenting, and reporting a fault on one short room card.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Ask a colleague who has never used the room to start a meeting using only the signs in the room. Observe where they pause. Put the room name, the join steps, and the laptop connection together at the seat where the host normally sits.</p>
+        <p>Document the default device and what to do if the display shows no signal. Give the room an identifiable support contact and keep the card easy to replace. Retest it whenever the hardware or conferencing app changes.</p>
+        <p>Make the handoff include the end of the meeting. Show hosts how to stop sharing, disconnect a laptop, and return the room controls to their starting state. Put the room name on the support instructions so the help desk can identify the right equipment before asking the host to troubleshoot.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Meeting host checking a room setup beside a wall display and a conference table
+- Language: es-ES
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Prepara una guía breve para usar una sala compartida
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-meeting-room-checklist
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Prepara una guía breve para usar una sala compartida
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Resume cómo conectarse, presentar y avisar de una avería en una tarjeta.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Prepara una guía breve para usar una sala compartida
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Resume cómo conectarse, presentar y avisar de una avería en una tarjeta.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Pide a alguien que nunca haya utilizado la sala que inicie una reunión guiándose solo por las instrucciones allí expuestas. Observa en qué pasos se detiene. Coloca el nombre de la sala, los pasos para entrar y la conexión del portátil junto al sitio habitual del anfitrión.</p>
+        <p>Indica el dispositivo predeterminado y qué hacer si la pantalla se queda sin señal. Incluye un contacto de soporte fácil de identificar y usa una tarjeta que se pueda sustituir. Vuelve a probarla al cambiar el equipo o la aplicación.</p>
+        <p>Incluye el cierre de la reunión en las instrucciones. Indica cómo dejar de compartir la pantalla, desconectar el portátil y devolver los controles de la sala a su estado inicial. Incluye el nombre de la sala en las instrucciones de soporte para que el equipo de ayuda sepa de qué dispositivos se trata antes de pedir más comprobaciones.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Persona comprobando el equipo de una sala junto a una pantalla y una mesa de reuniones

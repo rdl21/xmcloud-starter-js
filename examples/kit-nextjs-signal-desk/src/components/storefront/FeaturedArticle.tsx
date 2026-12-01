@@ -14,5 +14,5 @@ export async function FeaturedArticle({ page, fields }: DemoContentProps) {
       ? 'Selecciona un artículo en la pestaña Contenido.'
       : 'Select an article on the Content tab.'}</p> : null;
   }
-  return <ListingCard {...article} locale={locale} />;
+  return <ListingCard {...article} locale={locale} kind="article" />;
 }

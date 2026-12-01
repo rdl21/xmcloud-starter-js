@@ -23,6 +23,10 @@ Languages:
     - ID: "11ba8e54-713a-4087-baf1-8e753cdb7aac"
       Hint: CtaText
       Value: "Explore the collection"
+    - ID: "b41f8ba7-a158-47e6-b923-2a5edf427559"
+      Hint: CtaLink
+      Value: |
+        <link text="Explore the collection" linktype="internal" id="{8FF68C31-68A0-45FC-9F41-B81758435080}" />
     - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
       Hint: Image
       Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Walnut desk with headphones and a monitor\" />"
@@ -66,6 +70,10 @@ Languages:
     - ID: "11ba8e54-713a-4087-baf1-8e753cdb7aac"
       Hint: CtaText
       Value: "Explorar la colección"
+    - ID: "b41f8ba7-a158-47e6-b923-2a5edf427559"
+      Hint: CtaLink
+      Value: |
+        <link text="Explorar la colección" linktype="internal" id="{8FF68C31-68A0-45FC-9F41-B81758435080}" />
     - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
       Hint: Image
       Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Escritorio de nogal con auriculares y monitor\" />"

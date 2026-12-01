@@ -1,0 +1,26 @@
+---
+ID: "20273d96-922d-4bcc-9918-21105667ee0a"
+Parent: "971f430a-967b-4da8-9c47-3fd15edf5a9e"
+Template: "c17a4194-59f7-4cd6-b11d-2b4f81889097"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Featured Articles/Meeting Room Audio"
+Languages:
+  - Language: "en"
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+            Hint: "__Created"
+            Value: "20261201T220000Z"
+          - ID: "9dc6a802-5652-45da-9918-d8e57a2b9a49"
+            Hint: "Article"
+            Value: "{D92E3C2B-86E9-446A-90E7-6A634089EC13}"
+  - Language: "es-ES"
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+            Hint: "__Created"
+            Value: "20261201T220000Z"
+          - ID: "9dc6a802-5652-45da-9918-d8e57a2b9a49"
+            Hint: "Article"
+            Value: "{D92E3C2B-86E9-446A-90E7-6A634089EC13}"

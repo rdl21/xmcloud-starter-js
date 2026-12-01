@@ -1,0 +1,83 @@
+---
+ID: 0d064706-7532-4e0b-ae50-2fdee8ce51a9
+Parent: 543f20d6-14cd-4610-91e3-90fa4a84899d
+Template: a0886284-50e2-4612-aa41-1048547d18ef
+Path: /sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms/choose-a-room-camera-position
+SharedFields:
+- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Choose a camera position for a meeting room
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-room-camera-position
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Choose a camera position for a meeting room
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Test the view from each seat and from a remote participant’s screen.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Choose a camera position for a meeting room
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Test the view from each seat and from a remote participant’s screen.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Mark the front-center position beneath or above the display before mounting the camera. Open a test call and have people sit in the closest and furthest chairs. Ask a remote participant to check whether faces are visible and whether the room captures too much empty space.</p>
+        <p>Walk through a real meeting task, such as pointing at a whiteboard or sharing a screen. Adjust the framing with people in place and record the view you want as the default. Check again when blinds are open and when the room uses artificial light.</p>
+        <p>If you are comparing an above-screen mount with a below-screen mount, save a short clip from each using the same seats and camera settings. Look at the angle on the nearest person’s face and whether the table obscures anyone further back. Choose the position that works for the people who actually use the room.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Conference room side view showing a video camera centered beneath the display
+- Language: es-ES
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Elige dónde colocar la cámara de una sala de reuniones
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-room-camera-position
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Elige dónde colocar la cámara de una sala de reuniones
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Comprueba el encuadre desde cada asiento y desde la pantalla de un participante remoto.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Elige dónde colocar la cámara de una sala de reuniones
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Comprueba el encuadre desde cada asiento y desde la pantalla de un participante remoto.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Marca una posición centrada por encima o por debajo de la pantalla antes de montar la cámara. Inicia una llamada de prueba y ocupa las sillas más cercanas y más alejadas. Pide a alguien conectado en remoto que compruebe si se ven las caras y cuánto espacio vacío aparece.</p>
+        <p>Ensaya una tarea habitual, como mostrar una pizarra o compartir pantalla. Ajusta el encuadre con gente en la sala y guárdalo como predeterminado. Compruébalo con las persianas abiertas y con luz artificial.</p>
+        <p>Si comparas un montaje por encima de la pantalla con otro por debajo, graba un clip breve con cada posición usando los mismos asientos y ajustes de cámara. Fíjate en el ángulo desde el que se ve a la persona más cercana y en si la mesa tapa a alguien del fondo. Elige la posición que mejor funcione para quienes usan la sala habitualmente.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Vista lateral de una sala con cámara de vídeo centrada bajo la pantalla

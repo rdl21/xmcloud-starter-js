@@ -25,20 +25,7 @@ Each rendering process has its own inventory. Vercel instances can show differen
 
 Create a Regular Web Application in the demo Auth0 tenant and enable English and Spanish in Universal Login. Add `<app origin>/auth/callback` to Allowed Callback URLs and the English and Spanish storefront home URLs to Allowed Logout URLs. Use the [demo account guide](demo/DEMO-ACCOUNTS.md) to create two consumers and two business buyers in the tenant database connection. Disable public sign-ups for the seeded demo.
 
-Attach this Auth0 Post Login Action:
-
-```js
-exports.onExecutePostLogin = async (event, api) => {
-  api.idToken.setCustomClaim(
-    'https://signal-desk.example/roles',
-    event.authorization?.roles ?? [],
-  );
-  const segment = event.user.app_metadata?.demo_segment;
-  if (typeof segment === 'string') {
-    api.idToken.setCustomClaim('https://signal-desk.example/demo_segment', segment);
-  }
-};
-```
+Create a Post Login Action from [auth0-post-login.cjs](demo/auth0-post-login.cjs). Set `SIGNAL_DESK_CLIENT_ID` to the Regular Web Application's Client ID and `SIGNAL_DESK_CONNECTION` to the demo database connection name in the Action's **Secrets** panel. Deploy and attach the Action to the Login flow. On a fresh sign-in, open **My account** to verify the profile and account type. [Auth0 custom claims](https://auth0.com/docs/secure/tokens/json-web-tokens/create-custom-claims)
 
 Use the Auth0 settings in [.env.remote.example](.env.remote.example). Save the client secret and a randomly generated 32-byte session secret in local environment configuration and the deployment's secret store. Use distinct browser profiles for the accounts when recording the CDP journeys.
 
@@ -48,15 +35,21 @@ The [structure module](../../authoring/items/signal-desk/SignalDesk.Structure.mo
 
 From the repo root, validate with `dotnet sitecore ser validate -i SignalDesk.Structure`. After confirming the dedicated demo environment, preview the template push with `dotnet sitecore ser push -n <environment> -i SignalDesk.Structure --what-if`.
 
-The demo tenant has a dedicated `signal-desk` site in the Signal Desk collection. The serialized content includes Home, Shop, Resources, For business, Search, Cart, and Product Details. The app reads page titles, summaries, SEO and image fields, article body copy, and homepage promotions for the market, roles, and [demo segments](demo/DEMO-ACCOUNTS.md). Public `/es` URLs request `es-ES` in Sitecore.
+The demo tenant has a dedicated `signal-desk` site in the Signal Desk collection. The serialized content includes Home, Shop, Resources, For business, Support, About, Search, Cart, and Product Details. The app reads page titles, summaries, SEO and image fields, article body copy, and the authored homepage hero. Public `/es` URLs request `es-ES` in Sitecore.
 
 In Content Editor, add a **Resource Category** under **Home → Resources**, then add **Buying Guide** items under the category. Set the title, summary, body, image, and SEO fields, add the Spanish version, and publish the relevant items. The storefront discovers these items for the resource listing, article routes, search, and sitemap. An article URL uses the Sitecore category and article slugs, for example `/en/resources/desk-setup/one-cable-workspace`. Use the same slugs for the English and Spanish versions. Keep the Sitecore category item ID as the identifier if you use the category for personalization or analytics.
 
 Set a category's **Image** field in each language to show artwork on its Resources card and category page. Use Media Library assets or select a DAM asset after the connector is configured.
 
+The seeded Buying Guides use **DamCover** and **DamCoverAlt** for their cover image. In Page Builder, add PDF links directly in the article’s **Body** rich text. Select the link text and paste the public Content Hub URL. Links ending in `.pdf` display a download icon. For an opaque DAM URL, add `type="application/pdf"` to the anchor in the rich-text HTML editor to display the same icon. The [demo setup guide](demo/SETUP.md#publish-article-covers-and-worksheets) covers creating and verifying public links.
+
+On **About**, edit the title, summary, and team photo on the page item. Select the approved **Signal & Desk Team Outside the Studio** asset through the **Content hub** image picker in both languages. Edit the company story through its three **Article Section** components. The Header and Footer placeholders accept additional components above and below the About content.
+
+On **Support** and **Contact**, add an activated Sitecore Form to **Main**. Configure the rendering host's public `NEXT_PUBLIC_SITECORE_EDGE_CONTEXT_ID` before testing the form. On **Locations**, the Header and Footer placeholders surround the map and Main accepts components above it.
+
 Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and use the Live Context ID for `SITECORE_EDGE_CONTEXT_ID`. The [media module](../../authoring/items/signal-desk/SignalDesk.Media.module.json) carries the demo Media Library images. For authorable content, select an approved DAM asset that supplies an HTTPS URL in the Image field.
 
-For local Page Builder, put the environment's Preview Context ID in `SITECORE_PREVIEW_CONTEXT_ID` and configure `SITECORE_EDITING_SECRET` from SitecoreAI Deploy. Run `npm run dev` and select **Local host** with the exact URL printed by Next.js. On **Home**, select **Storefront Hero** to edit the eyebrow, heading, summary, CTA text, and image on its datasource. On **Resources**, select **Resources Listing** or select a category card field to edit the underlying category. These renderings are available in the `signal-desk-main` placeholder. The Storefront Layout registers Main, Header, and Footer under **Layout → Placeholder Settings → Project → signal-desk**. Use **Preview** to follow links as a visitor.
+For local Page Builder, put the environment's Preview Context ID in `SITECORE_PREVIEW_CONTEXT_ID` and configure `SITECORE_EDITING_SECRET` from SitecoreAI Deploy. Run `npm run dev` and select **Local host** with the exact URL printed by Next.js. On **Home**, select **Storefront Hero** to edit its eyebrow, heading, summary, image, and **CtaLink** General Link. Set both the link text and destination in **CtaLink** for the active language. On **Resources**, select **Resources Listing** or select a category card field to edit the underlying category. About uses an **Article Section** for its body. Support has an authorable main placeholder for the future Sitecore form. The Storefront Layout registers Main, Header, and Footer under **Layout → Placeholder Settings → Project → signal-desk**. Use **Preview** to follow links as a visitor.
 
 For the DAM picker test, select the hero's Image field and choose an approved Content Hub asset. Content Hub remains the place to edit asset metadata, run approvals, and manage product records.
 
@@ -66,7 +59,9 @@ Open **Shop**, **Search**, **Cart**, or **Product Details** under Home in Page B
 
 On Home, select **Featured Product** and open **Content**. Select or create a Featured Product content item and set **Product SKU** to a Content Hub value such as `SD-RELAY-01`. The homepage starts with Relay in both languages. The storefront matches the SKU to `ProductNumber` within the Signal & Desk catalog and uses the localized product label to build `/{locale}/shop/{sku}/{display-name-slug}`.
 
-Select **Featured Article** and open **Content** to choose a Buying Guide under Resources. The homepage starts with **Set up a one-cable workspace**. The card follows the selected article's title, image, and URL in the current language.
+Select **Featured Article** and open **Content** to choose a Buying Guide under Resources. The card follows the selected article's title, image, and URL in the current language.
+
+Add **Tiles Container** to Main or Footer and select a datasource from **Data → Tile Sections**. Edit its heading and optional subheading in **Content**. Its **Tile Items** placeholder accepts Featured Product and Featured Article. Home starts with two sections in each language. **Featured gear** contains Relay and Anchor, and **Good reads** contains four guides. The grid stacks on mobile.
 
 Authors enter the SKU in the current template. A Marketplace custom field can provide a searchable Content Hub product selector and save the SKU and display name on the datasource item. [Page Builder custom fields](https://doc.sitecore.com/mp/en/developers/marketplace/page-builder-custom-fields.html)
 
@@ -86,8 +81,8 @@ The [demo content module](../../authoring/items/signal-desk/SignalDesk.DemoConte
 ## Search, personalization, analytics, and AI visibility
 
 - **Sitecore Search.** Configure a locale-aware content widget with the product and guide URLs. Supply its Search REST endpoint, widget ID, and server-side API key. The demo uses local matching if Search is unavailable. The current filters separate products from guides in the results.
-- **Personalization.** The market selector previews a regional promotion for guests. The Auth0 role and segment claims drive signed-in promotions. Tenant-managed personalization and a component A/B/n test still need a Page Builder integration and Marketer MCP access.
-- **Analytics and CDP.** Configure the public Edge context and enable demo analytics. Click the analytics opt-in button to send views and demo conversion events. The storefront passes an opaque Auth0-derived identifier for signed-in analytics. It sends no account email addresses or quote details.
+- **Personalization.** Define audiences and variants in SitecoreAI. Start with a resource or product browsing journey, then verify which traits and events the sandbox exposes before authoring a condition. [SitecoreAI custom conditions](https://doc.sitecore.com/sai/en/users/sitecoreai/personalize-and-test/personalize/create-a-custom-condition.html)
+- **Analytics and CDP.** Configure the public Edge context and enable demo analytics. Click the opt-in button to send page views, resource and product events, and demo conversions. The signed-in identity includes an opaque Auth0-derived identifier and broad profile traits. Birth dates, email addresses, and company names stay in the account profile.
 - **Scrunch.** Set the public site origin to generate canonical URLs, language alternates, and a sitemap. Connect the corresponding Scrunch brand to the SitecoreAI tenant when the public hostname is available. A starter prompt is “What equipment do I need for a six-person hybrid meeting room?”
 - **Send.** Configure a demo contact list and localized welcome automation in the demo tenant. Add the cart reminder after connecting Send's subscriber identity and cart tracking.
 

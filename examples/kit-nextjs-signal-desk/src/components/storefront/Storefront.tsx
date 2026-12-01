@@ -1,18 +1,21 @@
 import Image from 'next/image';
 import { Image as SitecoreImage, Text, type ImageField } from '@sitecore-content-sdk/nextjs';
-import { NavigationLink } from './NavigationLink';
+import { NavigationLink, SitePageLink } from './NavigationLink';
 import type { ReactNode } from 'react';
 import { auth, authLink, type getAudience } from '../../lib/auth';
 import { copy, formatPrice, type AssetName, type Locale } from '../../lib/content';
 import { readEditableText, readImage, type CmsFields } from '../../lib/sitecore';
 import { SearchDialog } from './SearchDialog';
+import { AccountMenu } from './AccountMenu';
+import { MobileMenu } from './MobileMenu';
+import { MenuIcon } from './MenuIcon';
 
 type Audience = Awaited<ReturnType<typeof getAudience>>;
 
-function BrandLink({ locale }: { locale: Locale }) {
-  return <NavigationLink className="wordmark" href={`/${locale}`}>
+function BrandLink({ locale, editorHref }: { locale: Locale; editorHref?: string }) {
+  return <SitePageLink className="wordmark" href={`/${locale}`} editorHref={editorHref}>
     <Image src="/images/signal-desk-logo.svg" alt="Signal & Desk" width={132} height={25} unoptimized />
-  </NavigationLink>;
+  </SitePageLink>;
 }
 
 export function CartIcon() {
@@ -29,21 +32,24 @@ export function Asset({ fields, kind, eager, category, editing, image: suppliedI
 }) {
   const image = readImage(fields);
   const src = suppliedImage?.src ?? image?.src ?? (kind && `/images/${kind}.webp`);
-  const editableImage = editing ? fields?.Image as ImageField | undefined : undefined;
+  const editableImage = editing && !readEditableText(fields, 'DamCover')?.value
+    ? fields?.Image as ImageField | undefined : undefined;
   if (!src && !editableImage) return null;
   const fitIcon = category && image?.width && image.height && image.width / image.height < 1.25;
   const variant = category ? `category-art${fitIcon ? ' category-art-icon' : ''}` : kind ? `asset-${kind}` : '';
   return (
     <div className={`asset ${variant}`.trimEnd()}>
-      {editableImage ? <SitecoreImage field={editableImage} className="editable-asset-image" />
+      {editableImage ? <SitecoreImage field={image ? { ...editableImage, value: { ...editableImage.value, src: image.src } } : editableImage}
+        className="editable-asset-image" />
         : src && <Image src={src} alt={suppliedImage?.alt || image?.alt || ''} fill
           unoptimized={Boolean(suppliedImage || image)} preload={eager} sizes="(max-width: 720px) 100vw, 55vw" />}
     </div>
   );
 }
 
-export function Storefront({ locale, path, audience, quantity, children }: {
+export function Storefront({ locale, path, audience, quantity, children, editorPaths }: {
   locale: Locale; path: string; audience: Audience; quantity: number; children: ReactNode;
+  editorPaths?: Record<string, string>;
 }) {
   const t = copy[locale];
   const alternate = locale === 'en' ? 'es' : 'en';
@@ -51,40 +57,79 @@ export function Storefront({ locale, path, audience, quantity, children }: {
     { section: 'shop', label: t.shop },
     { section: 'resources', label: t.resources },
     { section: 'business', label: t.business },
+    { section: 'support', label: t.support },
+    { section: 'about', label: t.about },
+  ] as const;
+  const footerGroups = [
+    { title: t.shop, links: [{ section: 'shop', label: locale === 'es' ? 'Ver todo el equipo' : 'Browse all gear' },
+      { section: 'cart', label: t.cart }] },
+    { title: t.resources, links: [{ section: 'resources', label: t.guides }, { section: 'business', label: t.business }] },
+    { title: t.helpAndAbout, links: [{ section: 'support', label: t.help }, { section: 'locations', label: t.locations },
+      { section: 'contact', label: t.contact }, { section: 'about', label: t.about }] },
   ];
+  const editorHref = (section: string) => editorPaths ? editorPaths[section] ?? `/${section}` : undefined;
+  const navigationLabel = locale === 'en' ? 'Main navigation' : 'Navegación principal';
+  const pageLinks = (withIcons = false) => navigation.map(({ section, label }) => (
+    <SitePageLink key={section} href={`/${locale}/${section}`} editorHref={editorHref(section)}
+      aria-current={path === section ? 'page' : path.startsWith(`${section}/`) ? 'location' : undefined}>
+      {withIcons && <MenuIcon name={section} />}
+      {label}
+    </SitePageLink>
+  ));
+  const languageHref = `/${alternate}${path ? '/' + path : ''}`;
+  const languageLabel = alternate === 'es' ? 'Español' : 'English';
   return (
     <div className="signal-desk-storefront">
       <header className="shell topbar">
-        <BrandLink locale={locale} />
-        <nav className="primary-nav" aria-label={locale === 'en' ? 'Main navigation' : 'Navegación principal'}>
-          {navigation.map(({ section, label }) => (
-            <NavigationLink key={section} href={`/${locale}/${section}`}
-              aria-current={path === section ? 'page' : path.startsWith(`${section}/`) ? 'location' : undefined}>
-              {label}
-            </NavigationLink>
-          ))}
-        </nav>
+        <BrandLink locale={locale} editorHref={editorHref('')} />
+        <nav className="primary-nav" aria-label={navigationLabel}>{pageLinks()}</nav>
         <div className="tools">
           <SearchDialog locale={locale} />
-          <NavigationLink className="header-language" href={`/${alternate}${path ? '/' + path : ''}`} hrefLang={alternate} lang={alternate}
-            aria-label={alternate === 'es' ? 'Español' : 'English'}>{alternate.toUpperCase()}</NavigationLink>
-          {auth && <a className="header-account" href={authLink(locale, audience !== 'guest')}>{audience === 'guest' ? t.signIn : t.signOut}</a>}
-          <NavigationLink href={`/${locale}/cart`} className="header-cart"
+          <NavigationLink className="header-language" href={languageHref} hrefLang={alternate} lang={alternate}
+            aria-label={languageLabel}>{alternate.toUpperCase()}</NavigationLink>
+          <SitePageLink href={`/${locale}/cart`} editorHref={editorHref('cart')} className="header-cart"
             aria-current={path === 'cart' ? 'page' : undefined}
             aria-label={quantity > 0 ? `${t.cart} (${quantity})` : t.cart}>
             <CartIcon />
             <span className="cart-label">{t.cart}</span>
             {quantity > 0 && <span className="count" aria-hidden="true">{quantity}</span>}
-          </NavigationLink>
+          </SitePageLink>
+          {auth && <AccountMenu key={`${locale}:${path}:${audience}`} locale={locale}
+            authHref={audience === 'guest' ? authLink(locale, false, 'account') : authLink(locale, true)}
+            signedIn={audience !== 'guest'} onProfile={path === 'account'} />}
+          <MobileMenu key={`${locale}:${path}`} label={navigationLabel}>
+            {pageLinks(true)}
+            <div className="mobile-menu-language">
+              <NavigationLink href={languageHref} hrefLang={alternate} lang={alternate}>
+                <MenuIcon name="language" />
+                {languageLabel}
+              </NavigationLink>
+            </div>
+          </MobileMenu>
         </div>
       </header>
       <main className="shell">
         {children}
       </main>
-      <footer className="shell footer">
-        <BrandLink locale={locale} />
-        <NavigationLink href={`/${locale}/business`}>{t.business}</NavigationLink>
-        <NavigationLink href={`/${locale}/resources`}>{t.resources}</NavigationLink>
+      <footer className="footer">
+        <div className="shell">
+          <div className="footer-content">
+            <div className="footer-brand">
+              <BrandLink locale={locale} editorHref={editorHref('')} />
+              <p>{t.intro}</p>
+            </div>
+            <nav className="footer-nav" aria-label={locale === 'es' ? 'Enlaces del pie de página' : 'Footer navigation'}>
+              {footerGroups.map(({ title, links }) => <section key={title}>
+                <h2>{title}</h2>
+                <ul>{links.map(({ section, label }) => <li key={section}>
+                  <SitePageLink href={`/${locale}/${section}`} editorHref={editorHref(section)}
+                    aria-current={path === section ? 'page' : undefined}>{label}</SitePageLink>
+                </li>)}</ul>
+              </section>)}
+            </nav>
+          </div>
+          <p className="footer-bottom">© {new Date().getUTCFullYear()} Signal &amp; Desk</p>
+        </div>
       </footer>
     </div>
   );
@@ -117,7 +162,7 @@ export function ListingCard({ locale, path, asset, fields, title, price, kind, s
     </NavigationLink>;
   }
 
-  return <NavigationLink className="card" href={`/${locale}/${path}`}>
+  return <NavigationLink className={kind === 'article' ? 'card article-card' : 'card'} href={`/${locale}/${path}`}>
     <Asset fields={fields} kind={asset} image={image} />
     <div className="card-copy"><h3>{title}</h3>{price !== undefined && <span>{formatPrice(locale, price)}</span>}</div>
   </NavigationLink>;
