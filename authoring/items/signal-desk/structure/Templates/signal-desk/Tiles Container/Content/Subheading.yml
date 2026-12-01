@@ -1,0 +1,30 @@
+---
+ID: "dd82cc88-3888-4449-8f34-b366643d9a97"
+Parent: "69809aa4-a6c3-45a3-b8c1-b44a21e13464"
+Template: "455a3e98-a627-4b40-8035-e683a0331ac7"
+Path: "/sitecore/templates/Project/signal-desk/Tiles Container/Content/Subheading"
+SharedFields:
+- ID: "ab162cc0-dc80-4abf-8871-998ee5d7ba32"
+  Hint: Type
+  Value: "Single-Line Text"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T200000Z"
+    - ID: "19a69332-a23e-4e70-8d16-b2640cb24cc8"
+      Hint: Title
+      Value: "Subheading"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T200000Z"
+    - ID: "19a69332-a23e-4e70-8d16-b2640cb24cc8"
+      Hint: Title
+      Value: "Subtítulo"

@@ -1,8 +1,8 @@
 import { AppPlaceholder } from '@sitecore-content-sdk/nextjs';
-import type { PromoContainerProps } from './DemoContent.props';
+import type { ContainerRenderingProps } from './DemoContent.props';
 import { CarouselTrack } from './CarouselTrack';
 
-function PromoLayout({ page, params, rendering, componentMap, carousel }: PromoContainerProps & { carousel?: boolean }) {
+function PromoLayout({ page, params, rendering, componentMap, carousel }: ContainerRenderingProps & { carousel?: boolean }) {
   const name = `signal-desk-promo-items-${params?.DynamicPlaceholderId ?? '0'}`;
   const children = rendering.placeholders?.[name] ?? rendering.placeholders?.['signal-desk-promo-items-{*}'] ?? [];
   const editing = page.mode.isEditing;
@@ -16,10 +16,10 @@ function PromoLayout({ page, params, rendering, componentMap, carousel }: PromoC
     : <div className="demo-promo-grid">{content}</div>;
 }
 
-export function PromoGrid(props: PromoContainerProps) {
+export function PromoGrid(props: ContainerRenderingProps) {
   return <PromoLayout {...props} />;
 }
 
-export function PromoCarousel(props: PromoContainerProps) {
+export function PromoCarousel(props: ContainerRenderingProps) {
   return <PromoLayout {...props} carousel />;
 }

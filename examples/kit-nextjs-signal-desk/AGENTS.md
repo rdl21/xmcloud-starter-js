@@ -18,6 +18,8 @@ For new Signal & Desk demo imagery, keep a reference copy and its marketing meta
 
 Use the [product public link batch](demo/SETUP.md#create-public-product-previews) for approved catalog master images. Publish the existing Preview rendition and confirm it works without authentication before verifying Shop.
 
+Keep article photos and worksheets in the DAM seed manifest and reference copies. Use the [article public link batch](demo/SETUP.md#publish-article-covers-and-worksheets) for stable paths across sandboxes. Verify each PDF is publicly accessible and has selectable text in both languages.
+
 ## Rebuilding the demo
 
 Use [demo/SETUP.md](demo/SETUP.md) as the entry point for a new environment. Update it when adding a demo integration or changing the restore sequence. Record the seed data or script, tenant-specific configuration, and a verification step. For DAM imagery, seed English and Spanish descriptions and alt text, retain the localized titles in the manifest, and reuse the controlled tag vocabulary. Verify one image in both locales and check its linked tags before running a full seed against a new sandbox.
@@ -47,6 +49,8 @@ Register new Page Builder renderings in the site's Signal Desk category under Av
 Use the collection-provisioned `Project/signal-desk` folders for custom rendering definitions, templates, and placeholder settings. Register the three root settings in the Signal & Desk Storefront Layout. Preserve item IDs when reorganizing presentation definitions so existing layouts and template references still resolve.
 
 Use `readCatalogProduct` for server-side product details cached by SKU and locale. Set `CONTENT_HUB_PRODUCT_CACHE_SECONDS` on the rendering host to control revalidation. Keep availability and cart calculations outside this cache. Verify that repeat requests for the same SKU and locale reuse the cached lookup.
+
+Use `SitePageLink` for shared navigation to CMS pages. In Page Builder Edit mode, pass the item URL from `getEditorNavigationPaths` and keep it as a native anchor. Page Builder's editing canvas cancels ordinary anchor clicks, so use the sitemap to change the selected item. Use localized storefront routes in Preview and normal browsing. Verify the link markup separately from canvas interactions.
 
 Use `getShopPage` to resolve up to 12 cards per request, with the same category filter for the first and subsequent requests. Keep search and sitemap queries lightweight. Connected products use public Content Hub master renditions. Verify pagination, category resets, and the reserved image slot for a product without a public rendition.
 

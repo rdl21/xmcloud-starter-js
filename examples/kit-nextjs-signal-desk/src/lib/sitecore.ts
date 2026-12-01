@@ -3,7 +3,7 @@ import { draftMode, headers } from 'next/headers';
 import type { Field } from '@sitecore-content-sdk/nextjs';
 import { SitecoreClient } from '@sitecore-content-sdk/nextjs/client';
 import config from '../../sitecore.config';
-import { isGuidePath, sitecoreLanguages, type Locale } from './content';
+import { isGuidePath, sitecoreLanguages, storefrontPaths, type Locale } from './content';
 
 const client = config ? new SitecoreClient(config) : null;
 const previewContextId = process.env.SITECORE_PREVIEW_CONTEXT_ID;
@@ -49,7 +49,30 @@ const guideCategoryTemplate = '29caa6820bfd46edb1b51cea03380fde';
 const resourcesRoot = '/sitecore/content/signal-desk/signal-desk/Home/resources';
 const heroItem = '/sitecore/content/signal-desk/signal-desk/Data/Storefront Hero';
 
-const heroFieldNames = ['Title', 'Summary', 'Image', 'HeroEyebrow', 'CtaText'];
+export const getEditorNavigationPaths = cache(async (locale: Locale) => {
+  if (!previewClient) return {};
+  const paths = [...storefrontPaths, 'cart'];
+  const selection = paths.map((path, index) => {
+    const itemPath = '/sitecore/content/signal-desk/signal-desk/Home' + (path ? '/' + path : '');
+    return `item${index}: item(path: "${itemPath}", language: $language) { url { path } }`;
+  });
+  try {
+    const result = await previewClient.getData<Record<string, { url?: { path?: string } } | null>>(
+      `query StorefrontNavigation($language: String!) { ${selection.join('\n')} }`,
+      { language: sitecoreLanguages[locale] },
+    );
+    return Object.fromEntries(paths.flatMap((path, index) => {
+      const href = result[`item${index}`]?.url?.path;
+      if (!href?.startsWith('/') || href.startsWith('//') || href.includes('\\')) return [];
+      return [[path, href.replace(/^\/(?:en|es(?:-ES)?)(?=\/|$)/i, '') || '/']];
+    }));
+  } catch (error) {
+    console.error('Unable to load Sitecore editor navigation paths', error);
+    return {};
+  }
+});
+
+const heroFieldNames = ['Title', 'Summary', 'Image', 'HeroEyebrow', 'CtaText', 'CtaLink'];
 
 export const getHeroFields = cache(async (locale: Locale) => {
   if (!client) return undefined;
@@ -96,6 +119,8 @@ type EdgeGuide = {
   title?: { jsonValue?: unknown };
   summary?: { jsonValue?: unknown };
   image?: { jsonValue?: unknown };
+  damCover?: { jsonValue?: unknown };
+  damCoverAlt?: { jsonValue?: unknown };
 };
 
 type GuideChildren = {
@@ -115,6 +140,8 @@ const guideChildrenQuery = `
           title: field(name: "Title") { jsonValue }
           summary: field(name: "Summary") { jsonValue }
           image: field(name: "Image") { jsonValue }
+          damCover: field(name: "DamCover") { jsonValue }
+          damCoverAlt: field(name: "DamCoverAlt") { jsonValue }
         }
       }
     }
@@ -147,8 +174,8 @@ const getGuideChildren = cache(async (locale: Locale, root: string, preview: boo
     const kind = getGuideKind(entry.template.id);
     const path = entry.url.path.replace(/^\/+|\/+$/g, '');
     if (!kind || !isGuidePath(path)) return [];
-    const fields = { Title: entry.title?.jsonValue, Summary: entry.summary?.jsonValue,
-      Image: entry.image?.jsonValue } as CmsFields;
+    const fields = { Title: entry.title?.jsonValue, Summary: entry.summary?.jsonValue, Image: entry.image?.jsonValue,
+      DamCover: entry.damCover?.jsonValue, DamCoverAlt: entry.damCoverAlt?.jsonValue } as CmsFields;
     return [{ id: entry.id, path, kind, title: readText(fields, 'Title', entry.name),
       summary: readText(fields, 'Summary', ''), fields }];
   });
@@ -176,6 +203,8 @@ const resourcePageQuery = `
       Summary: field(name: "Summary") { jsonValue }
       Body: field(name: "Body") { jsonValue }
       Image: field(name: "Image") { jsonValue }
+      DamCover: field(name: "DamCover") { jsonValue }
+      DamCoverAlt: field(name: "DamCoverAlt") { jsonValue }
       SeoTitle: field(name: "SeoTitle") { jsonValue }
       SeoDescription: field(name: "SeoDescription") { jsonValue }
     }
@@ -228,13 +257,27 @@ export function readText(fields: CmsFields, key: string, fallback: string) {
     ? field.value : fallback;
 }
 
+function damPublicAsset(path: string) {
+  const origin = process.env.CONTENT_HUB_ORIGIN;
+  if (!origin || !/^signal-desk-[a-z0-9]+(?:-[a-z0-9]+)*(?:\.pdf)?$/.test(path)) return undefined;
+  const url = URL.parse(origin);
+  if (url?.protocol !== 'https:' || url.username || url.password) return undefined;
+  return new URL('/api/public/content/' + path, url).href;
+}
+
 export function readImage(fields: CmsFields) {
+  const cover = readText(fields, 'DamCover', '').trim();
+  const src = !cover.endsWith('.pdf') ? damPublicAsset(cover) : undefined;
+  if (src) return { src, alt: readText(fields, 'DamCoverAlt', ''), width: undefined, height: undefined };
   const field = fields?.Image;
   const image = field && 'value' in field ? field.value : undefined;
   if (!image || typeof image !== 'object' || !('src' in image) || typeof image.src !== 'string') return;
   if (!image.src.startsWith('https://')) return;
+  // The About seed uses the same rendition path in every demo DAM.
+  const teamPhotoPath = 'signal-desk-team-outside-studio';
+  const seedPhoto = `https://signal-desk-dam.sitecoresandbox.cloud/api/public/content/${teamPhotoPath}`;
   return {
-    src: image.src,
+    src: image.src === seedPhoto ? damPublicAsset(teamPhotoPath) ?? image.src : image.src,
     alt: 'alt' in image && typeof image.alt === 'string' ? image.alt : '',
     width: 'width' in image ? Number(image.width) : undefined,
     height: 'height' in image ? Number(image.height) : undefined,

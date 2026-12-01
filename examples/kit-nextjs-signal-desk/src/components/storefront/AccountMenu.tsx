@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { copy, type Locale } from '../../lib/content';
 import { NavigationLink } from './NavigationLink';
+import { MenuIcon } from './MenuIcon';
 
 export function AccountMenu({ locale, authHref, signedIn, onProfile }: {
   locale: Locale;
@@ -47,9 +48,16 @@ export function AccountMenu({ locale, authHref, signedIn, onProfile }: {
         </svg>
       </button>
       <div id={id} className="account-menu-panel" hidden={!open}>
-        {signedIn && <NavigationLink href={`/${locale}/account`}
-          onNavigate={() => setOpen(false)} aria-current={onProfile ? 'page' : undefined}>{t.profile}</NavigationLink>}
+        {signedIn && <>
+          <NavigationLink href={`/${locale}/account`}
+            onNavigate={() => setOpen(false)} aria-current={onProfile ? 'page' : undefined}>
+            <MenuIcon name="profile" />
+            {t.profile}
+          </NavigationLink>
+          <hr className="account-menu-divider" />
+        </>}
         <a className={signedIn ? 'account-menu-signout' : undefined} href={authHref}>
+          <MenuIcon name={signedIn ? 'signOut' : 'signIn'} />
           {signedIn ? t.signOut : t.signIn}
         </a>
       </div>

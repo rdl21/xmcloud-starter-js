@@ -1,0 +1,20 @@
+---
+ID: "69809aa4-a6c3-45a3-b8c1-b44a21e13464"
+Parent: "784cb42b-1545-44c4-9fbf-7fec11f6a14f"
+Template: "e269fbb5-3750-427a-9149-7aa950b49301"
+Path: "/sitecore/templates/Project/signal-desk/Tiles Container/Content"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T200000Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261201T200000Z"

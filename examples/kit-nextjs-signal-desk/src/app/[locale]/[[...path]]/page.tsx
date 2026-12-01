@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { AppPlaceholder, Text } from '@sitecore-content-sdk/nextjs';
+import { AppPlaceholder, RichText, Text } from '@sitecore-content-sdk/nextjs';
 import { NavigationLink } from '../../../components/storefront/NavigationLink';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';
 import { DemoAnalytics } from '../../../components/storefront/DemoAnalytics';
-import { EditingPreview } from '../../../components/storefront/EditingPreview';
+import { SitecorePageContext } from '../../../components/storefront/EditingPreview';
+import { LocationsMap } from '../../../components/storefront/LocationsMap';
 import { SearchResults } from '../../../components/storefront/SearchResults';
 import { ShopCatalog } from '../../../components/storefront/ShopCatalog';
 import { PendingButton } from '../../../components/storefront/PendingButton';
@@ -18,8 +19,8 @@ import { getCart, maxCartQuantity } from '../../../lib/cart';
 import { listShopCategories } from '../../../lib/content-hub-catalog';
 import { commercePages, copy, formatPrice, isGuidePath, isLocale, productDetailsPage, storefrontPaths } from '../../../lib/content';
 import { availableStock } from '../../../lib/demo-inventory';
-import { getShopPage, localizeProduct, productPath, products, productSku, resolveProduct } from '../../../lib/products';
-import { getCmsPage, getCmsPreview, getGuideKind, getGuideTree, getHeroFields, getResourceEditingFields, getResourcePage, readEditableText, readText } from '../../../lib/sitecore';
+import { getShopPage, products, productSku, resolveProduct } from '../../../lib/products';
+import { getCmsPage, getCmsPreview, getEditorNavigationPaths, getGuideKind, getGuideTree, getHeroFields, getResourceEditingFields, getResourcePage, readEditableText, readText } from '../../../lib/sitecore';
 import { findMatches } from '../../../lib/search';
 import { storefrontComponents } from '../../../lib/storefront-renderings';
 import { editCart, requestQuote } from '../actions';
@@ -63,11 +64,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug, fields, preview, product, guide } = await route(params);
   const t = copy[locale];
   const titles: Record<string, string> = { '': t.title, shop: t.shop, resources: t.resources,
-    business: t.business, search: t.search, cart: t.cart, checkout: t.checkout, [productDetailsPage]: t.productDetails };
+    business: t.business, about: t.about, support: t.support, contact: t.contact, locations: t.locations,
+    search: t.search, cart: t.cart, checkout: t.checkout, [productDetailsPage]: t.productDetails };
   const title = (product ? [product.title] : [readText(fields, 'SeoTitle', ''), readText(fields, 'Title', ''), guide?.title])
     .map((value) => value?.trim())
     .find((value) => value && value !== '$name') ?? titles[slug];
-  const summary = guide?.summary ?? (slug === 'business' ? t.businessIntro : t.intro);
+  const summaries: Record<string, string> = { business: t.businessIntro, about: t.aboutIntro, support: t.supportIntro,
+    contact: t.contactIntro, locations: t.locationsIntro };
+  const summary = guide?.summary ?? summaries[slug] ?? t.intro;
   const description = product?.summary ?? readText(fields, 'SeoDescription', readText(fields, 'Summary', summary));
   const origin = process.env.NEXT_PUBLIC_SITE_URL;
   const suffix = product ? '/' + product.path : slug ? '/' + slug : '';
@@ -114,13 +118,12 @@ export default async function Page({ params, searchParams }: PageProps) {
       return undefined;
     }),
   })));
-  const productCards = await Promise.all((slug === '' ? products.slice(0, 1) : []).map(async (entry) => {
-    const live = await resolveProduct(entry.sku, locale).catch(() => undefined);
-    const fixture = localizeProduct(entry, locale);
-    return { ...fixture, ...live, asset: live?.asset, price: entry.price, path: live?.path ?? productPath(entry.sku, fixture.title),
-      fields: undefined };
-  }));
-  const [guideCards, matches, heroFields, shopPage, shopCategories] = await Promise.all([
+  const fallbackTiles = slug === '' && !page?.layout.sitecore.route
+    ? (await Promise.all(products.map(({ sku }) => resolveProduct(sku, locale).catch((error: unknown) => {
+      console.error('Unable to load a featured product', sku, error);
+      return undefined;
+    })))).flatMap((item) => item ? [{ ...item, fields: undefined }] : []) : [];
+  const [guideCards, matches, heroFields, shopPage, shopCategories, editorPaths] = await Promise.all([
     slug === 'resources' || guide?.kind === 'category'
       ? getGuideTree(locale, Boolean(preview)).then(({ categories, uncategorized }) =>
         slug === 'resources' ? [...categories, ...uncategorized]
@@ -133,6 +136,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       console.error('Unable to load Shop categories', error);
       return [];
     }) : [],
+    preview?.mode.isEditing ? getEditorNavigationPaths(locale) : undefined,
   ]);
   const productStock = product ? availableStock(product.sku) : 0;
   const addLimit = product ? Math.min(productStock, maxCartQuantity) - (cart[product.sku] ?? 0) : 0;
@@ -157,11 +161,11 @@ export default async function Page({ params, searchParams }: PageProps) {
     : slug === 'business' && audience === 'business_buyer' && query.complete === '1' ? 'DEMO_QUOTE_COMPLETE'
     : slug === 'search' && search ? 'SEARCH' : undefined;
 
-  const editableText = (key: string, value: string, Tag: 'h1' | 'p') => {
+  const editableText = (key: string, value: string, Tag: 'h1' | 'p' | 'span') => {
     const field = preview?.mode.isEditing ? readEditableText(fields, key) : undefined;
     return field ? <Text field={field} tag={Tag} /> : <Tag>{value}</Tag>;
   };
-  const renderCards = (entries: (typeof productCards[number] | typeof guideCards[number])[]) =>
+  const renderCards = (entries: (typeof fallbackTiles[number] | typeof guideCards[number])[]) =>
     entries.map((entry) => <ListingCard key={entry.path} locale={locale} {...entry} />);
   const resourceCards = slug === 'resources' && preview?.mode.isEditing
     ? await Promise.all(guideCards.map(async (card) => ({
@@ -170,7 +174,7 @@ export default async function Page({ params, searchParams }: PageProps) {
     : guideCards;
   const resourceListing = { locale, cards: resourceCards, pageFields: fields };
   const heroDefaults = {
-    eyebrow: t.visitor, title: heading, summary: readText(fields, 'Summary', t.intro),
+    locale, eyebrow: t.visitor, title: heading, summary: readText(fields, 'Summary', t.intro),
     cta: t.feature, href: link('shop'),
   };
   const layoutRoute = page?.layout.sitecore.route;
@@ -188,27 +192,51 @@ export default async function Page({ params, searchParams }: PageProps) {
   };
   const primaryContent = renderPlaceholder('main');
   const bottomContent = renderPlaceholder('footer');
+  const articleBody = guide?.kind === 'article' ? readEditableText(fields, 'Body') : undefined;
+  const footerRenderings = layoutRoute?.placeholders['signal-desk-footer'] ?? layoutRoute?.placeholders['headless-footer'];
+  const legacyFeaturedTiles = footerRenderings?.length && footerRenderings.every((rendering) =>
+    'componentName' in rendering && ['FeaturedProduct', 'FeaturedArticle'].includes(rendering.componentName));
 
   const storefront = (
-    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity}>
+    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorPaths={editorPaths}>
       {renderPlaceholder('header')}
       {commercePage && primaryContent}
       {slug === '' && <>
         {primaryContent ?? <StorefrontHero fields={heroFields} heroDefaults={heroDefaults} />}
-        <section className="collection"><h2>{t.shortlist}</h2>
-          <div className="cards">{bottomContent ?? renderCards(productCards)}</div>
-        </section>
+        {legacyFeaturedTiles || fallbackTiles.length > 0
+          ? <section className="collection"><h2>{t.shortlist}</h2>
+            <div className="cards">{bottomContent ?? renderCards(fallbackTiles)}</div>
+          </section>
+          : bottomContent}
       </>}
 
       {slug === 'shop' && <ShopCatalog key={locale} locale={locale} title={readText(fields, 'Title', t.shop)}
         categories={shopCategories} initialPage={shopPage || undefined} />}
       {slug === 'resources' && (primaryContent ?? <ResourcesListing resourceListing={resourceListing} />)}
+      {slug === 'about' && <div className="about-page">
+        <section className="about-intro">
+          <div className="about-intro-copy">
+            {editableText('Title', readText(fields, 'Title', t.about), 'h1')}
+            {editableText('Summary', readText(fields, 'Summary', t.aboutIntro), 'p')}
+          </div>
+          <Asset fields={fields} editing={preview?.mode.isEditing} eager />
+        </section>
+        <div className="about-story">{primaryContent}</div>
+      </div>}
+      {(slug === 'support' || slug === 'contact' || slug === 'locations') && <>
+        <section className="collection">
+          {editableText('Title', readText(fields, 'Title', t[slug]), 'h1')}
+          {editableText('Summary', readText(fields, 'Summary', t[`${slug}Intro`]), 'p')}
+        </section>
+        {primaryContent}
+        {slug === 'locations' && <LocationsMap locale={locale} />}
+      </>}
       {guide?.kind === 'category' && <section className="collection">
         {editableText('Title', readText(fields, 'Title', guide?.title ?? t.resources), 'h1')}
         {(guide?.summary || readText(fields, 'Summary', '') || preview?.mode.isEditing) &&
           editableText('Summary', readText(fields, 'Summary', ''), 'p')}
         <Asset fields={fields} category editing={preview?.mode.isEditing} eager />
-        {guideCards.length ? <div className="cards">{renderCards(guideCards)}</div> : <p>{t.noGuides}</p>}
+        {guideCards.length ? <div className="cards article-cards">{renderCards(guideCards)}</div> : <p>{t.noGuides}</p>}
         {primaryContent}
       </section>}
       {product && <section className={product.asset || product.image ? 'detail' : 'detail detail-without-image'}>
@@ -228,11 +256,18 @@ export default async function Page({ params, searchParams }: PageProps) {
       </section>}
       {guide?.kind === 'article' && <article className="article">
         {editableText('Title', guide.title, 'h1')}
-        {editableText('Summary', guide.summary, 'p')}
+        {(guide.summary || preview?.mode.isEditing) &&
+          <div className="article-summary">{editableText('Summary', guide.summary, 'p')}</div>}
         <Asset fields={fields} editing={preview?.mode.isEditing} eager />
-        <div className="article-body">{editableText('Body', guide.body, 'p')}</div>
+        <div className="article-body">
+          {articleBody && (preview?.mode.isEditing || /^\s*<[a-z]/i.test(guide.body))
+            ? <RichText field={articleBody} /> :
+            guide.body.split(/\r?\n/).map((paragraph, index) => paragraph.trim() && <p key={index}>{paragraph}</p>)}
+        </div>
         {primaryContent}
-        <NavigationLink className="button" href={link('resources')}>{t.resources}</NavigationLink>
+        <NavigationLink className="article-back" href={link('resources')}>
+          <span aria-hidden="true">←</span> {t.resources}
+        </NavigationLink>
       </article>}
       {slug === 'search' && <section className="collection search-page"><h1>{t.search}</h1>
         <form className="lookup" role="search" action={link('search')}>
@@ -288,5 +323,8 @@ export default async function Page({ params, searchParams }: PageProps) {
         traits={traits} signal={signal} sku={product?.sku} />}
     </Storefront>
   );
-  return preview ? <EditingPreview page={preview}>{storefront}</EditingPreview> : storefront;
+  const hasForm = layoutRoute && Object.values(layoutRoute.placeholders).some((region) =>
+    region.some((component) => 'componentName' in component && component.componentName === 'Form'));
+  return page && (preview || hasForm)
+    ? <SitecorePageContext page={page} editing={Boolean(preview)}>{storefront}</SitecorePageContext> : storefront;
 }

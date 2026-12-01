@@ -1,0 +1,83 @@
+---
+ID: d92e3c2b-86e9-446a-90e7-6a634089ec13
+Parent: 543f20d6-14cd-4610-91e3-90fa4a84899d
+Template: a0886284-50e2-4612-aa41-1048547d18ef
+Path: /sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms/reduce-meeting-room-echo
+SharedFields:
+- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Reduce echo in a small meeting room
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-meeting-room-acoustics
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Reduce echo in a small meeting room
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Diagnose room reflections and audio loops with a short remote call.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Reduce echo in a small meeting room
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Diagnose room reflections and audio loops with a short remote call.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Make a test call with one room microphone and one speaker path active. Speak at a normal volume from the front and back of the table and have the remote listener describe the sound. If an echo starts when a second laptop joins, mute that laptop’s microphone and speakers first.</p>
+        <p>If voices still sound distant or reverberant, move the microphone closer to the people speaking and compare recordings. Consider soft furnishings or acoustic panels near reflective surfaces if repositioning helps but does not solve the problem. Keep a short before-and-after clip for the room owner.</p>
+        <p>Keep the same seats, speaker volume, and remote listener while you compare changes. If moving the microphone helps, mark its position for the next host and test again with the room occupied. A reliable fix should work during normal conversation, including when someone at the far end speaks without raising their voice.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Small conference room with felt wall panels, fabric chairs and daylight
+- Language: es-ES
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Reduce el eco en una sala de reuniones pequeña
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-meeting-room-acoustics
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Reduce el eco en una sala de reuniones pequeña
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Distingue la reverberación de los bucles de audio con una llamada breve.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Reduce el eco en una sala de reuniones pequeña
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Distingue la reverberación de los bucles de audio con una llamada breve.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Haz una llamada de prueba con un único micrófono y una sola salida de audio activos. Habla a volumen normal desde ambos extremos de la mesa y pide a la persona remota que describa el sonido. Si aparece eco al conectar un segundo portátil, silencia primero su micrófono y sus altavoces.</p>
+        <p>Si las voces siguen sonando lejanas o reverberantes, acerca el micrófono a quienes hablan y compara las grabaciones. Considera tejidos o paneles acústicos cerca de las superficies reflectantes si el cambio de posición ayuda pero no basta. Conserva una grabación breve de antes y después.</p>
+        <p>Mantén los mismos asientos, el volumen del altavoz y la persona que escucha en remoto mientras comparas los cambios. Si mover el micrófono ayuda, marca su posición para el siguiente anfitrión y vuelve a probar con la sala ocupada. La solución debe funcionar durante una conversación normal, incluso cuando alguien habla desde el fondo sin levantar la voz.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Sala pequeña con paneles de fieltro, sillas tapizadas y luz natural

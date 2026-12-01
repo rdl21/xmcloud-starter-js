@@ -1,0 +1,26 @@
+---
+ID: "ce5485e0-1b40-4cb2-ac73-580dc89144a1"
+Parent: "55b60297-8b1d-4f8b-9043-c6b8c3f425a4"
+Template: "784cb42b-1545-44c4-9fbf-7fec11f6a14f"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Tile Sections/Good Reads"
+Languages:
+  - Language: "en"
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+            Hint: "__Created"
+            Value: "20261201T200000Z"
+          - ID: "efc82831-483d-4ee7-997e-5e9358310864"
+            Hint: "Heading"
+            Value: "Good reads"
+  - Language: "es-ES"
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+            Hint: "__Created"
+            Value: "20261201T200000Z"
+          - ID: "efc82831-483d-4ee7-997e-5e9358310864"
+            Hint: "Heading"
+            Value: "Lecturas recomendadas"

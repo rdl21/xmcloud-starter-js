@@ -1,5 +1,28 @@
 [
   {
+    "file": "about/team-outside-studio.png",
+    "contentHubAssetId": 37980,
+    "title": "Signal & Desk Team Outside the Studio",
+    "titleEs": "El equipo de Signal & Desk frente al estudio",
+    "category": "Brand editorial",
+    "description": "AI-generated editorial portrait of seven fictional Signal & Desk coworkers laughing on the steps of a brick workspace studio. Intended for the About page.",
+    "descriptionEs": "Retrato editorial generado con IA de siete integrantes ficticios de Signal & Desk riendo en las escaleras de un estudio de ladrillo. Destinado a la página Nosotros.",
+    "altText": {
+      "en": "Seven people laughing on the steps outside the Signal & Desk studio",
+      "es-ES": "Siete personas ríen en las escaleras frente al estudio de Signal & Desk"
+    },
+    "tags": [
+      "workspace design",
+      "business workspaces"
+    ],
+    "damTags": [
+      "workspace design",
+      "business workspaces"
+    ],
+    "source": "AI-generated demo brand photography",
+    "articlePublicLink": "signal-desk-team-outside-studio"
+  },
+  {
     "file": "products/relay-wireless-headphones.png",
     "title": "Relay Wireless Headphones",
     "category": "Audio",
@@ -538,7 +561,8 @@
       "desk setup",
       "USB-C",
       "cable management"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-one-cable-desk"
   },
   {
     "file": "articles/small-meeting-room.png",
@@ -564,7 +588,8 @@
       "meeting rooms",
       "hybrid meetings",
       "business workspaces"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-small-meeting-room"
   },
   {
     "file": "articles/desk-lighting-daylight.png",
@@ -590,7 +615,8 @@
       "workspace design",
       "desk lighting",
       "home office"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-desk-lighting-daylight"
   },
   {
     "file": "articles/monitor-eye-level.png",
@@ -615,7 +641,8 @@
       "editorial photography",
       "ergonomics",
       "desk setup"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-monitor-eye-level"
   },
   {
     "file": "articles/shared-desk-reset.png",
@@ -639,7 +666,8 @@
     "damTags": [
       "editorial photography",
       "hybrid work"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-shared-desk-reset"
   },
   {
     "file": "articles/focus-corner.png",
@@ -691,7 +719,8 @@
       "meeting rooms",
       "hybrid meetings",
       "video calls"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-room-camera-position"
   },
   {
     "file": "articles/cable-management-under-desk.png",
@@ -716,7 +745,8 @@
       "editorial photography",
       "desk setup",
       "cable management"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-cable-management-under-desk"
   },
   {
     "file": "articles/remote-work-travel-kit.png",
@@ -741,7 +771,8 @@
       "editorial photography",
       "hybrid work",
       "mobile workspace"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-remote-work-travel-kit"
   },
   {
     "file": "articles/procurement-workbench.png",
@@ -766,7 +797,8 @@
       "editorial photography",
       "business workspaces",
       "procurement"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-procurement-workbench"
   },
   {
     "file": "articles/onboarding-desk.png",
@@ -817,7 +849,8 @@
       "editorial photography",
       "meeting rooms",
       "room acoustics"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-meeting-room-acoustics"
   },
   {
     "file": "articles/video-call-lighting.png",
@@ -844,7 +877,8 @@
       "desk lighting",
       "hybrid work",
       "hybrid meetings"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-video-call-lighting"
   },
   {
     "file": "articles/workspace-planning-layout.png",
@@ -919,7 +953,8 @@
       "editorial photography",
       "meeting rooms",
       "business workspaces"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-team-training-room"
   },
   {
     "file": "articles/seated-standing-workspace.png",
@@ -969,7 +1004,8 @@
       "editorial photography",
       "workspace design",
       "home office"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-small-space-workstation"
   },
   {
     "file": "articles/meeting-room-checklist.png",
@@ -995,7 +1031,8 @@
       "meeting rooms",
       "hybrid meetings",
       "business workspaces"
-    ]
+    ],
+    "articlePublicLink": "signal-desk-article-meeting-room-checklist"
   },
   {
     "file": "articles/shared-office-quiet-zone.png",
@@ -1382,5 +1419,59 @@
       "desk accessories",
       "desk setup"
     ]
+  },
+  {
+    "file": "documents/one-cable-workspace-checklist.pdf",
+    "contentHubAssetId": 37936,
+    "title": "One-Cable Workspace Compatibility Checklist",
+    "titleEs": "Lista de compatibilidad para un escritorio con un solo cable",
+    "category": "Resource worksheets",
+    "description": "A printable, bilingual worksheet for testing USB-C video, charging, displays, peripherals, and wake from sleep.",
+    "descriptionEs": "Ficha imprimible bilingüe para probar vídeo, carga, pantallas, periféricos y reactivación por USB-C.",
+    "altText": {
+      "en": "A printable, bilingual worksheet for testing USB-C video, charging, displays, peripherals, and wake from sleep.",
+      "es-ES": "Ficha imprimible bilingüe para probar vídeo, carga, pantallas, periféricos y reactivación por USB-C."
+    },
+    "tags": [
+      "desk setup",
+      "usb-c",
+      "docking station",
+      "checklist"
+    ],
+    "damTags": [
+      "desk setup",
+      "usb-c",
+      "docking station",
+      "checklist"
+    ],
+    "articlePublicLink": "signal-desk-one-cable-workspace-checklist.pdf",
+    "source": "Signal & Desk editorial demo worksheet"
+  },
+  {
+    "file": "documents/hybrid-meeting-room-checklist.pdf",
+    "contentHubAssetId": 37942,
+    "title": "Six-Seat Hybrid Meeting Room Checklist",
+    "titleEs": "Lista de verificación para una sala híbrida de seis plazas",
+    "category": "Resource worksheets",
+    "description": "A printable, bilingual commissioning worksheet for room camera framing, audio capture, screen sharing, captions, and reset.",
+    "descriptionEs": "Ficha imprimible bilingüe de puesta en marcha para probar el encuadre, el audio, la pantalla compartida, los subtítulos y el reinicio.",
+    "altText": {
+      "en": "A printable, bilingual commissioning worksheet for room camera framing, audio capture, screen sharing, captions, and reset.",
+      "es-ES": "Ficha imprimible bilingüe de puesta en marcha para probar el encuadre, el audio, la pantalla compartida, los subtítulos y el reinicio."
+    },
+    "tags": [
+      "meeting room",
+      "video conferencing",
+      "hybrid work",
+      "checklist"
+    ],
+    "damTags": [
+      "meeting room",
+      "video conferencing",
+      "hybrid work",
+      "checklist"
+    ],
+    "articlePublicLink": "signal-desk-hybrid-meeting-room-checklist.pdf",
+    "source": "Signal & Desk editorial demo worksheet"
   }
 ]

@@ -8,6 +8,7 @@ param(
     [switch]$ProductCatalog,
     [switch]$Collections,
     [switch]$ProductPublicLinks,
+    [switch]$ArticleAssets,
     [string]$ProductSku
 )
 
@@ -20,9 +21,9 @@ if ($File -and $InspectAssetId) { throw 'Choose an image to import or an asset I
 if ($ProductSku -and (-not $ProductPublicLinks -or $ProductSku -cnotmatch '^SD-[A-Z0-9]+(-[A-Z0-9]+)*$')) {
     throw 'Supply an uppercase seed SKU with -ProductPublicLinks.'
 }
-$damSpecialModes = @($ProductCatalog, $Collections, $ProductPublicLinks) | Where-Object { $_ }
+$damSpecialModes = @($ProductCatalog, $Collections, $ProductPublicLinks, $ArticleAssets) | Where-Object { $_ }
 if (@($damSpecialModes).Count -gt 1 -or ($damSpecialModes -and ($File -or $InspectAssetId -or $ExistingOnly))) {
-    throw 'Choose one operation: seed the product catalog, seed collections, create product public links, import photos, or inspect an asset.'
+    throw 'Choose one operation: seed the product catalog, seed collections, create product public links, import article assets, import all assets, or inspect an asset.'
 }
 $damOrigin = $ContentHubUrl.GetLeftPart([UriPartial]::Authority)
 $damManifest = (Resolve-Path -LiteralPath $Manifest).Path
@@ -78,6 +79,7 @@ try {
     if ($InspectAssetId) { $damArgs += @('inspect', "$InspectAssetId") }
     if ($ProductCatalog) { $damArgs += @('products', '-') }
     elseif ($Collections) { $damArgs += @('collections', '-') }
+    elseif ($ArticleAssets) { $damArgs += @('article-assets', '-') }
     elseif ($ProductPublicLinks) {
         $damArgs += @('public-links', $(if ($ProductSku) { $ProductSku } else { '-' }))
     }

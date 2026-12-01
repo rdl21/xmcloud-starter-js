@@ -8,7 +8,7 @@ export type DemoContentProps = {
   compact?: boolean;
 };
 
-export type PromoContainerProps = {
+export type ContainerRenderingProps = {
   page: Page;
   rendering: ComponentRendering;
   params?: Record<string, string>;

@@ -92,7 +92,21 @@ Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and provide the environment's Li
    ```
 
    Choose a separate checkpoint for each target sandbox. The [asset manifest and importer guide](asset-copies/README.md) describe the image library, tag vocabulary, and how to resume or repair an import. Use the IDs from the new checkpoint for any follow-on DAM reference work.
-3. In Content Hub, open **Create** as the upload account or impersonate it with an authorized administrator. Submit the verified photos for review and approve them through the sandbox workflow.
+3. In Content Hub, open **Create** as the upload account or impersonate it with an authorized administrator. Submit the verified assets for review and approve them through the sandbox workflow.
+
+### Publish article covers and worksheets
+
+The full import includes the article photos and the two bilingual PDF worksheets. The article-only mode reruns the same import for these files and creates their public links after approval. Use a DAM OAuth account with permission to create public links.
+
+```powershell
+.\scripts\Import-DamAssets.ps1 -ContentHubUrl $demoDamUrl -Checkpoint $demoDamCheckpoint -ArticleAssets
+```
+
+If the batch reports assets waiting for approval, approve those assets in Content Hub and rerun with the same checkpoint. The article images use Preview, and PDFs use Original so they retain selectable text. The batch verifies each link anonymously against the expected media type. Set `CONTENT_HUB_ORIGIN` to resolve the cover images. For a new sandbox, replace the two worksheet URLs in the English and Spanish Buying Guide **Body** fields with the public PDF URLs created by that sandbox’s batch. Retain the anchor’s `type="application/pdf"` attribute for the download icon.
+
+In the storefront, open **Set up a one-cable workspace** and the hybrid meeting room guide in both languages. Check that each has a localized PDF link and that it opens without a DAM session. For a later Sitecore Search crawl, allow the DAM domain in the advanced web crawler and add the PDF links as seeds or discover them with a request extractor. Configure a PDF document extractor for `**/*.pdf`. [Sitecore Search PDF configuration](https://doc.sitecore.com/search/en/users/search-user-guide/index-items/configure-indexing/configure-for-pdfs/configure-for-pdfs.html)
+
+The same batch includes the About team photo. After approval, rerun the article asset import to create the `signal-desk-team-outside-studio` public rendition. The serialized About page uses that path, and the storefront resolves it against `CONTENT_HUB_ORIGIN`. In a new DAM sandbox, reselect **Signal & Desk Team Outside the Studio** in the About page’s **Content hub** image picker in both languages to refresh the connector’s asset ID. Verify the photo and localized alt text in Preview and after publication.
 
 ### Connect the SitecoreAI authoring environment to DAM
 

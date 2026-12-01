@@ -1,0 +1,83 @@
+---
+ID: b8e6f62f-5f1e-439b-b142-953299ea767f
+Parent: 4b38edb7-9f28-4828-8b1d-1e543e998797
+Template: a0886284-50e2-4612-aa41-1048547d18ef
+Path: /sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/route-cables-under-a-desk
+SharedFields:
+- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Route cables under a desk you can still service
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-cable-management-under-desk
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Route cables under a desk you can still service
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Keep ports accessible and leave slack for moving equipment.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Route cables under a desk you can still service
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Keep ports accessible and leave slack for moving equipment.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Connect and test all the equipment before bundling the cables. Group leads by destination and label both ends of any cable you cannot trace by sight. Put the power strip and dock where you can unplug a single device without undoing the whole bundle.</p>
+        <p>If the desk changes height, move it through its full range and watch the longest runs. Keep a service loop where a cable needs to move. Reusable ties make it easier to swap a monitor or charger later.</p>
+        <p>Leave the laptop connector and any cable you swap regularly outside the permanent bundle. Tie each monitor lead separately if the screens sit on movable arms. Photograph the finished routing from below so you can identify which leads move with the desk and which remain fixed when you add equipment.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Underside of a walnut desk with cables clipped into a tidy management tray
+- Language: es-ES
+  Fields:
+  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+    Hint: __Display name
+    Value: Ordena los cables sin dificultar el mantenimiento
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
+      Hint: DamCover
+      Value: signal-desk-article-cable-management-under-desk
+    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
+      Hint: Title
+      Value: Ordena los cables sin dificultar el mantenimiento
+    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
+      Hint: Summary
+      Value: Mantén los puertos accesibles y deja holgura para mover el equipo.
+    - ID: 54faa412-190f-47df-abf0-8af5033cb776
+      Hint: SeoTitle
+      Value: Ordena los cables sin dificultar el mantenimiento
+    - ID: 11244a22-8e87-442d-937d-766399d8c102
+      Hint: SeoDescription
+      Value: Mantén los puertos accesibles y deja holgura para mover el equipo.
+    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+      Hint: Body
+      Value: |-
+        <p>Conecta y prueba todo el equipo antes de agrupar los cables. Sepáralos por destino y etiqueta los dos extremos de los que no puedas seguir a simple vista. Coloca la regleta y la base de forma que puedas desconectar un aparato sin desmontar el conjunto.</p>
+        <p>Si la mesa es regulable, recorre toda su altura y vigila los tramos más largos. Deja holgura donde el cable deba moverse. Las bridas reutilizables facilitan cambiar el monitor o el cargador más adelante.</p>
+        <p>Deja fuera del mazo fijo el conector del portátil y los cables que cambias con frecuencia. Si las pantallas están en brazos articulados, sujeta cada cable de monitor por separado. Fotografía el recorrido desde debajo de la mesa para recordar qué cables se mueven con ella y cuáles quedan fijos cuando añadas equipo.</p>
+    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+      Hint: DamCoverAlt
+      Value: Parte inferior de un escritorio de nogal con cables ordenados en una bandeja

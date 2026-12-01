@@ -9,6 +9,12 @@ export const sitecoreLanguages: Record<Locale, string> = { en: 'en', es: 'es-ES'
 
 export const copy = {
   en: {
+    about: 'About', support: 'Support',
+    contact: 'Contact', locations: 'Locations', help: 'Help', helpAndAbout: 'Help & about',
+    contactIntro: 'Get in touch about partnerships, product questions, or plans for a new workspace.',
+    locationsIntro: 'Explore the demo locations for our workspace and meeting room services.',
+    aboutIntro: 'Workspace gear and practical guides for individual desks and shared meeting rooms.',
+    supportIntro: 'Get help choosing, connecting, and using your workspace gear.',
     loading: 'Loading…',
     shop: 'Shop', guides: 'Guides', resources: 'Resources', business: 'For business', cart: 'Cart', signIn: 'Sign in',
     signOut: 'Sign out', account: 'My account', profile: 'Profile', search: 'Search', searchPlaceholder: 'Search products and guides',
@@ -32,6 +38,12 @@ export const copy = {
     authUnavailable: 'Storefront sign-in is awaiting Auth0 setup.',
   },
   es: {
+    about: 'Nosotros', support: 'Soporte',
+    contact: 'Contacto', locations: 'Ubicaciones', help: 'Ayuda', helpAndAbout: 'Ayuda y empresa',
+    contactIntro: 'Escríbenos sobre colaboraciones, dudas de producto o planes para un nuevo espacio de trabajo.',
+    locationsIntro: 'Explora las ubicaciones de demostración de nuestros servicios para oficinas y salas de reuniones.',
+    aboutIntro: 'Equipamiento y guías prácticas para puestos individuales y salas de reuniones compartidas.',
+    supportIntro: 'Encuentra ayuda para elegir, conectar y usar tu equipo de oficina.',
     loading: 'Cargando…',
     shop: 'Tienda', guides: 'Guías', resources: 'Recursos', business: 'Para empresas', cart: 'Carrito', signIn: 'Iniciar sesión',
     signOut: 'Cerrar sesión', account: 'Mi cuenta', profile: 'Perfil', search: 'Buscar', searchPlaceholder: 'Busca productos y guías',
@@ -57,7 +69,7 @@ export const copy = {
 };
 
 export type AssetName = 'workspace' | 'relay' | 'anchor';
-export const storefrontPaths = ['', 'shop', 'resources', 'business'];
+export const storefrontPaths = ['', 'shop', 'resources', 'business', 'about', 'support', 'contact', 'locations'];
 export const productDetailsPage = 'product-details';
 export const commercePages: readonly string[] = ['shop', 'search', 'cart', productDetailsPage];
 
