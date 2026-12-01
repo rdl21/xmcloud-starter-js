@@ -11,6 +11,10 @@ This repository contains **XM Cloud Front End Application Starter Kits** - a col
 - `xmcloud.build.json` - Primary configuration for XM Cloud deployment
 - `.cursor/rules/` - Detailed coding standards and patterns (see below)
 
+### SitecoreAI tenant work
+
+Before doing remote SitecoreAI work for Signal & Desk, read the [SitecoreAI operations runbook](docs/sitecoreai-operations.md). It identifies the demo authoring environment and covers Developer MCP, site provisioning, and scoped Content Serialization. If this chat exposes Sitecore documentation only, check Developer MCP through the local Codex app server using the saved OAuth connection. A successful `list_sites` call through that path was verified on this workstation.
+
 ### Project structure (per Next.js starter)
 
 Each Next.js starter under `examples/*` uses this layout under `src/`. All of these exist in the repository.
@@ -438,17 +442,9 @@ For comprehensive coding standards and patterns, refer to:
 
 ## Git Workflow
 
-This repository uses **DMZ git workflow**:
+For the `rdl21/xmcloud-starter-js` demo fork, create feature branches from the latest `main` and open pull requests directly against `main`. Review and squash-merge the PR. Vercel tracks `main` for production.
 
-- **`main` branch**: Always clean and deployable (never commit directly)
-- **`dmz` branch**: Validation layer where PRs are merged
-- **Feature branches**: Created from `main`, PRs target `dmz`
-
-**Key Rules:**
-1. Always create feature branches from latest `main`
-2. Create PRs to `dmz` (not `main`)
-3. Use Squash and merge only
-4. Ensure branch is based on latest `main` before creating PR
+The upstream workflow uses `dmz` as an integration branch, similar to a `develop` branch, before bringing validated changes into `main`. The existing DMZ workflows apply when working with that branch.
 
 ## Quick Decision Tree
 

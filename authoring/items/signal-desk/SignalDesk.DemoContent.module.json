@@ -1,0 +1,18 @@
+{
+  "namespace": "SignalDesk.DemoContent",
+  "references": [
+    "SignalDesk.Structure",
+    "SignalDesk.Media"
+  ],
+  "items": {
+    "path": "demo",
+    "includes": [
+      {
+        "name": "Site",
+        "path": "/sitecore/content/signal-desk",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+---
+ID: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
+Parent: "b783ba2d-546a-499b-8b68-2f635e6a7c91"
+Template: "58baa2dd-5acd-4255-9d60-b24179756ef0"
+Path: "/sitecore/content/signal-desk/signal-desk/Home"
+BranchID: "45cf9f42-b3ac-4412-aab9-f8441c7e448e"
+SharedFields:
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+- ID: "c7c26117-dbb1-42b2-ab5e-f7223845cca3"
+  Hint: __Thumbnail
+  Value: |
+    <image mediaid="{107682BC-E60D-41D1-B651-5684A566174D}" />
+- ID: "f6d8a61c-2f84-4401-bd24-52d2068172bc"
+  Hint: __Originator
+  Value: "{F558BEC9-C602-4D7A-B9A1-D0411C946EA4}"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s" p:p="1">
+          <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r uid="{4CEDCDDF-F20B-414C-8677-C2AB0DE91997}" p:before="*" s:ds="{E8C8A3E6-350B-4D51-8E1D-A9F8823EBBDC}" s:id="{ECFF0173-AE7A-4FA6-8EF2-E7FFDC63BC42}" s:ph="signal-desk-main" />
+            <r uid="{131056AD-36D6-1AC4-3CAA-0236472B9101}" p:after="*" s:ds="{2756C56A-2569-40BD-8010-798EB6E5D83B}" s:id="{A2BB3198-28A4-8703-943E-65DEB39F5C7D}" s:ph="signal-desk-footer" />
+            <r uid="{78467833-0495-410E-A382-BBC2CA425F49}" p:after="r[@uid='{131056AD-36D6-1AC4-3CAA-0236472B9101}']" s:ds="{086AA6A9-9E2E-4D71-A143-787A0A8FFF37}" s:id="{105A89A5-2BDC-4A7D-8E57-1541482D45A1}" s:ph="signal-desk-footer" />
+          </d>
+        </r>
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261130T152557Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "90e2afd5-8b85-457a-9a0b-edf7c1331ac2"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261130T153244Z
+- Language: "es-ES"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s" p:p="1">
+          <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r uid="{4CEDCDDF-F20B-414C-8677-C2AB0DE91997}" p:before="*" s:ds="{E8C8A3E6-350B-4D51-8E1D-A9F8823EBBDC}" s:id="{ECFF0173-AE7A-4FA6-8EF2-E7FFDC63BC42}" s:ph="signal-desk-main" />
+            <r uid="{131056AD-36D6-1AC4-3CAA-0236472B9101}" p:after="*" s:ds="{2756C56A-2569-40BD-8010-798EB6E5D83B}" s:id="{A2BB3198-28A4-8703-943E-65DEB39F5C7D}" s:ph="signal-desk-footer" />
+            <r uid="{78467833-0495-410E-A382-BBC2CA425F49}" p:after="r[@uid='{131056AD-36D6-1AC4-3CAA-0236472B9101}']" s:ds="{086AA6A9-9E2E-4D71-A143-787A0A8FFF37}" s:id="{105A89A5-2BDC-4A7D-8E57-1541482D45A1}" s:ph="signal-desk-footer" />
+          </d>
+        </r>
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261130T152557Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "df38cae4-aaeb-4c63-8607-5533ea84f524"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261130T152619Z
