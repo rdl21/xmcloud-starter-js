@@ -56,7 +56,7 @@ Use the collection-provisioned `Project/signal-desk` folders for custom renderin
 
 Use `readCatalogProduct` for server-side product details cached by SKU and locale. Set `CONTENT_HUB_PRODUCT_CACHE_SECONDS` on the rendering host to control revalidation. Keep availability and cart calculations outside this cache. Verify that repeat requests for the same SKU and locale reuse the cached lookup.
 
-Use `SitePageLink` for shared navigation to CMS pages. In Page Builder Edit mode, pass the item URL from `getEditorNavigationPaths` and keep it as a native anchor. Page Builder's editing canvas cancels ordinary anchor clicks, so use the sitemap to change the selected item. Use localized storefront routes in Preview and normal browsing. Verify the link markup separately from canvas interactions.
+Use `SitePageLink` for shared navigation to CMS pages. In Page Builder Edit mode, pass the destination from `getPageBuilderNavigationLinks`, which builds an editor URL from the Sitecore item ID, site, and language. Verify that a canvas click opens the destination item in an editor tab and that Preview and public links follow localized storefront routes.
 
 Use `getShopPage` to resolve up to 12 cards per request, with the same category filter for the first and subsequent requests. Keep search and sitemap queries lightweight. Connected products use public Content Hub master renditions. Verify pagination, category resets, and the reserved image slot for a product without a public rendition.
 

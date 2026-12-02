@@ -25,8 +25,15 @@ export function NavigationLink({ children, ...props }: ComponentProps<typeof Lin
   return <Link {...props}>{children}<NavigationStatus /></Link>;
 }
 
-export function SitePageLink({ href, editorHref, ...props }: ComponentPropsWithoutRef<'a'> & {
+export function SitePageLink({ href, editorHref, onClick, ...props }: ComponentPropsWithoutRef<'a'> & {
   href: string; editorHref?: string;
 }) {
-  return editorHref ? <a href={editorHref} {...props} /> : <NavigationLink href={href} {...props} />;
+  if (!editorHref) return <NavigationLink href={href} onClick={onClick} {...props} />;
+
+  return <a {...props} href={editorHref} target="_blank" rel="noopener noreferrer" onClick={(event) => {
+    const canvasCanceledNavigation = event.defaultPrevented;
+    onClick?.(event);
+    // The Page Builder canvas cancels native anchor navigation during capture.
+    if (canvasCanceledNavigation) window.open(editorHref, '_blank', 'noopener,noreferrer');
+  }} />;
 }

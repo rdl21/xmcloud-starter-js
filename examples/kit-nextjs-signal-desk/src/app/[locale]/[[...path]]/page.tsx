@@ -20,7 +20,7 @@ import { listShopCategories } from '../../../lib/content-hub-catalog';
 import { commercePages, copy, formatPrice, isGuidePath, isLocale, productDetailsPage, sitecoreLanguages, storefrontPaths } from '../../../lib/content';
 import { availableStock } from '../../../lib/demo-inventory';
 import { getShopPage, products, productSku, resolveProduct } from '../../../lib/products';
-import { getCmsPage, getCmsPreview, getEditorNavigationPaths, getGuideKind, getGuideTree, getHeroFields, getResourceEditingFields, getResourcePage, readEditableText, readText } from '../../../lib/sitecore';
+import { getCmsPage, getCmsPreview, getGuideKind, getGuideTree, getHeroFields, getPageBuilderNavigationLinks, getResourceEditingFields, getResourcePage, readEditableText, readText } from '../../../lib/sitecore';
 import { findMatches } from '../../../lib/search';
 import { storefrontComponents } from '../../../lib/storefront-renderings';
 import { editCart, requestQuote } from '../actions';
@@ -139,7 +139,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       console.error('Unable to load a featured product', sku, error);
       return undefined;
     })))).flatMap((item) => item ? [{ ...item, fields: undefined }] : []) : [];
-  const [guideCards, matches, heroFields, shopPage, shopCategories, editorPaths] = await Promise.all([
+  const [guideCards, matches, heroFields, shopPage, shopCategories, editorLinks] = await Promise.all([
     slug === 'resources' || guide?.kind === 'category'
       ? getGuideTree(locale, Boolean(preview)).then(({ categories, uncategorized }) =>
         slug === 'resources' ? [...categories, ...uncategorized]
@@ -153,7 +153,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       console.error('Unable to load Shop categories', error);
       return [];
     }) : [],
-    preview?.mode.isEditing ? getEditorNavigationPaths(locale) : undefined,
+    preview?.mode.isEditing ? getPageBuilderNavigationLinks(locale) : undefined,
   ]);
   const productStock = product ? availableStock(product.sku) : 0;
   const addLimit = product ? Math.min(productStock, maxCartQuantity) - (cart[product.sku] ?? 0) : 0;
@@ -214,7 +214,7 @@ export default async function Page({ params, searchParams }: PageProps) {
     'componentName' in rendering && ['FeaturedProduct', 'FeaturedArticle'].includes(rendering.componentName));
 
   const storefront = (
-    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorPaths={editorPaths}>
+    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorLinks={editorLinks}>
       {renderPlaceholder('header')}
       {commercePage && primaryContent}
       {slug === '' && <>
