@@ -210,6 +210,7 @@ body:has(.search-dialog[open]) { overflow: hidden; }
 .lookup input { flex: 1; }
 .lookup button:disabled { opacity: .5; cursor: default; }
 .search-status { color: var(--muted); margin: .9rem 0 .5rem; }
+.search-suggestions { list-style: none; padding: 0; }
 .search-results { display: grid; gap: .6rem; list-style: none; margin: 0; padding: 0; }
 .search-result {
   display: grid;
@@ -253,6 +254,7 @@ body:has(.search-dialog[open]) { overflow: hidden; }
 .search-page .lookup { max-width: 52rem; }
 .search-page .markets { margin-top: 1rem; }
 .search-page-message { color: var(--muted); }
+.search-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .75rem; margin-top: 1.25rem; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
 @media (min-width: 901px) {
   .article-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -523,3 +525,6 @@ body:has(.search-dialog[open]) { overflow: hidden; }
   .cart-line { grid-template-columns: 4rem minmax(0, 1fr); }
   .cart-line-total { grid-column: 2; text-align: start; }
 }
+
+.search-page .search-result-without-image,
+.search-dialog .search-result-without-image { grid-template-columns: minmax(0, 1fr) auto; }

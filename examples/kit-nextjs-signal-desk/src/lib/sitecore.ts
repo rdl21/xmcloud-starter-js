@@ -118,6 +118,7 @@ type EdgeGuide = {
   template: { id: string };
   title?: { jsonValue?: unknown };
   summary?: { jsonValue?: unknown };
+  body?: { jsonValue?: unknown };
   image?: { jsonValue?: unknown };
   damCover?: { jsonValue?: unknown };
   damCoverAlt?: { jsonValue?: unknown };
@@ -139,6 +140,7 @@ const guideChildrenQuery = `
           template { id }
           title: field(name: "Title") { jsonValue }
           summary: field(name: "Summary") { jsonValue }
+          body: field(name: "Body") { jsonValue }
           image: field(name: "Image") { jsonValue }
           damCover: field(name: "DamCover") { jsonValue }
           damCoverAlt: field(name: "DamCoverAlt") { jsonValue }
@@ -175,6 +177,7 @@ const getGuideChildren = cache(async (locale: Locale, root: string, preview: boo
     const path = entry.url.path.replace(/^\/+|\/+$/g, '');
     if (!kind || !isGuidePath(path)) return [];
     const fields = { Title: entry.title?.jsonValue, Summary: entry.summary?.jsonValue, Image: entry.image?.jsonValue,
+      Body: entry.body?.jsonValue,
       DamCover: entry.damCover?.jsonValue, DamCoverAlt: entry.damCoverAlt?.jsonValue } as CmsFields;
     return [{ id: entry.id, path, kind, title: readText(fields, 'Title', entry.name),
       summary: readText(fields, 'Summary', ''), fields }];
