@@ -47,9 +47,10 @@ export function Asset({ fields, kind, eager, category, editing, image: suppliedI
   );
 }
 
-export function Storefront({ locale, path, audience, quantity, children, editorLinks }: {
+export function Storefront({ locale, path, audience, quantity, children, editorLinks, isPreview }: {
   locale: Locale; path: string; audience: Audience; quantity: number; children: ReactNode;
   editorLinks?: Record<string, string>;
+  isPreview?: boolean;
 }) {
   const t = copy[locale];
   const alternate = locale === 'en' ? 'es' : 'en';
@@ -86,7 +87,7 @@ export function Storefront({ locale, path, audience, quantity, children, editorL
         <BrandLink locale={locale} editorHref={editorHref('')} />
         <nav className="primary-nav" aria-label={navigationLabel}>{pageLinks()}</nav>
         <div className="tools">
-          <SearchDialog locale={locale} />
+          <SearchDialog locale={locale} isPreview={isPreview} />
           <NavigationLink className="header-language" href={languageHref} hrefLang={alternate} lang={alternate}
             aria-label={languageLabel}>{alternate.toUpperCase()}</NavigationLink>
           <SitePageLink href={`/${locale}/cart`} editorHref={editorHref('cart')} className="header-cart"

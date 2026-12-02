@@ -5,8 +5,9 @@ import { redirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';
 import { getAudience } from '../../lib/auth';
 import { cartCookie, maxCartQuantity, parseCart, parseQuantity } from '../../lib/cart';
+import { cartEventReporter, demoCartAbandonmentEnabled } from '../../lib/cart-events';
 import { isLocale } from '../../lib/content';
-import { listProducts, resolveProduct } from '../../lib/products';
+import { listProducts, productPrice, resolveProduct } from '../../lib/products';
 import { availableStock, completeStockCheckout } from '../../lib/demo-inventory';
 
 export async function editCart(
@@ -16,15 +17,21 @@ export async function editCart(
   if (!isLocale(locale)) return;
   const jar = await cookies();
   const { items: cart, revision } = parseCart(jar.get(cartCookie)?.value);
+  const reportCart = cartEventReporter(jar.get('sc_cid')?.value, locale);
   if (operation === 'complete') {
     if (!checkoutRevision || (revision && revision !== checkoutRevision)) redirect(`/${locale}/cart`);
     const lines = Object.entries(cart).map(([sku, quantity]) => ({ sku, quantity }));
     if (!lines.length) redirect(`/${locale}/cart`);
     const catalog = await listProducts(locale);
-    const sellable = new Set(catalog.filter(product => product.price !== undefined).map(product => product.sku));
-    if (lines.some(line => !sellable.has(line.sku))) redirect(`/${locale}/cart?stock=1`);
+    const catalogBySku = new Map(catalog.map(product => [product.sku, product]));
+    const orderLines = lines.flatMap(({ sku, quantity }) => {
+      const product = catalogBySku.get(sku);
+      return product?.price === undefined ? [] : [{ sku, quantity, title: product.title, price: product.price }];
+    });
+    if (orderLines.length !== lines.length) redirect(`/${locale}/cart?stock=1`);
     if (!completeStockCheckout(checkoutRevision, lines)) redirect(`/${locale}/cart?stock=1`);
     jar.delete(cartCookie);
+    await reportCart?.({ type: 'checkout', reference: checkoutRevision, lines: orderLines });
     redirect(`/${locale}/checkout?complete=1`);
   }
   if (operation === 'add' || operation === 'update') {
@@ -39,8 +46,20 @@ export async function editCart(
       redirect(`/${locale}/${path}?stock=1`);
     }
     cart[product.sku] = quantity;
+    await reportCart?.({
+      type: 'line', line: { sku: product.sku, title: product.title, price: product.price, quantity },
+    });
   }
-  if (operation === 'remove' && sku) delete cart[sku];
+  if (operation === 'remove' && sku && cart[sku]) {
+    delete cart[sku];
+    if (reportCart) {
+      const lines = await Promise.all(Object.entries(cart).map(async ([sku, quantity]) => {
+        const product = await resolveProduct(sku, locale).catch(() => undefined);
+        return { sku, quantity, title: product?.title ?? sku, price: productPrice(sku)! };
+      }));
+      await reportCart({ type: 'replace', lines });
+    }
+  }
   if (!Object.keys(cart).length) {
     jar.delete(cartCookie);
   } else {
@@ -59,4 +78,15 @@ export async function requestQuote(locale: string, data: FormData) {
   if (typeof company !== 'string' || !company.trim() || company.length > 120 ||
       typeof rooms !== 'string' || !parseQuantity(rooms)) return;
   redirect(`/${locale}/business?complete=1`);
+}
+
+export async function simulateCartAbandonment(locale: string): Promise<'sent' | 'unavailable' | 'empty' | 'failed'> {
+  if (!demoCartAbandonmentEnabled || !isLocale(locale)) return 'unavailable';
+  const jar = await cookies();
+  const { items, revision } = parseCart(jar.get(cartCookie)?.value);
+  const itemCount = Object.values(items).reduce((total, quantity) => total + quantity, 0);
+  if (!itemCount) return 'empty';
+  const reportCart = cartEventReporter(jar.get('sc_cid')?.value, locale);
+  if (!reportCart) return 'unavailable';
+  return await reportCart({ type: 'demo-abandon', cartId: revision ?? randomUUID(), itemCount }) ? 'sent' : 'failed';
 }

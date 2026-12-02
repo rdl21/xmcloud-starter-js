@@ -16,6 +16,9 @@ export type SearchMatch = SearchMatchFields & (
 );
 
 export const searchPageSize = 10;
+export const searchPreviewSize = 4;
+
+export type SearchIndexMetrics = { indexId: string; pageSize: number; totalResults: number };
 
 export async function findMatches(locale: Locale, term: string, {
   preview = false, page = 1, kind,
@@ -35,12 +38,16 @@ export async function findMatches(locale: Locale, term: string, {
       (!documentsIndexId || match.kind !== 'pdf') && (!kind || match.kind === kind)),
     ...(documents?.results ?? []),
   ];
-  const pageSize = preview ? 4 : searchPageSize;
+  const pageSize = preview ? searchPreviewSize : searchPageSize;
   const pageCount = Math.ceil(filtered.length / pageSize);
   const currentPage = Math.min(page, Math.max(1, pageCount));
   const offset = (currentPage - 1) * pageSize;
   const results = await addProductImages(filtered.slice(offset, offset + pageSize), locale);
-  return { results, suggestions: primary?.suggestions ?? [], source, page: currentPage, pageCount };
+  const indexId = documentsOnly ? documentsIndexId : primaryIndexId;
+  const missingDocuments = !kind && documentsIndexId && !documents;
+  const indexMetrics: SearchIndexMetrics | undefined = source === 'sitecore' && indexId &&
+    (filtered.length > 0 || !missingDocuments) ? { indexId, pageSize, totalResults: filtered.length } : undefined;
+  return { results, suggestions: primary?.suggestions ?? [], source, page: currentPage, pageCount, indexMetrics };
 }
 
 async function searchStorefront(locale: Locale, term: string) {
@@ -84,7 +91,7 @@ async function searchSitecore(locale: Locale, term: string, preview: boolean, se
     if (suggest?.previewResults.length) {
       documents = suggest.previewResults;
     } else {
-      const limit = preview ? 4 : 100;
+      const limit = preview ? searchPreviewSize : 100;
       const first = await service.search({ ...params, limit }, options);
       documents = [...first.results];
       // Result kinds are derived from URLs, so filter the index hits before slicing a UI page.

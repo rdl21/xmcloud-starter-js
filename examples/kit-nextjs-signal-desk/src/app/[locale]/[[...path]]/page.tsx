@@ -180,7 +180,7 @@ export default async function Page({ params, searchParams }: PageProps) {
     : guide?.kind === 'category' ? 'RESOURCE_CATEGORY_VIEW'
     : slug === 'checkout' && query.complete === '1' ? 'DEMO_CHECKOUT_COMPLETE'
     : slug === 'business' && audience === 'business_buyer' && query.complete === '1' ? 'DEMO_QUOTE_COMPLETE'
-    : slug === 'search' && search ? 'SEARCH' : undefined;
+    : undefined;
 
   const editableText = (key: string, value: string, Tag: 'h1' | 'p' | 'span') => {
     const field = preview?.mode.isEditing ? readEditableText(fields, key) : undefined;
@@ -230,7 +230,8 @@ export default async function Page({ params, searchParams }: PageProps) {
     'componentName' in rendering && ['FeaturedProduct', 'FeaturedArticle'].includes(rendering.componentName));
 
   const storefront = (
-    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorLinks={editorLinks}>
+    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorLinks={editorLinks}
+      isPreview={Boolean(preview)}>
       {renderPlaceholder('header')}
       {commercePage && primaryContent}
       {slug === '' && <>
@@ -313,8 +314,11 @@ export default async function Page({ params, searchParams }: PageProps) {
             <NavigationLink key={type} href={searchHref(type)}
               aria-current={searchFilter.type === type ? 'true' : undefined}>{label}</NavigationLink>)}
         </nav>
-        {matches?.results.length ? <SearchResults locale={locale} results={matches.results} />
-          : <p className="search-page-message">{matches ? t.noResults : t.searchStart}</p>}
+        {matches && <SearchResults locale={locale} results={matches.results}
+          analytics={!preview && search && matches.indexMetrics ? {
+            ...matches.indexMetrics, keyword: search, surface: 'results', resultSet: `${searchFilter.type}:${matches.page}`,
+          } : undefined} />}
+        {!matches?.results.length && <p className="search-page-message">{matches ? t.noResults : t.searchStart}</p>}
         {matches && matches.pageCount > 1 && <nav className="search-pagination"
           aria-label={locale === 'es' ? 'Páginas de resultados' : 'Search results pages'}>
           {matches.page > 1 && <NavigationLink className="button" prefetch={false}

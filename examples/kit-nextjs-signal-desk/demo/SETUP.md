@@ -125,6 +125,17 @@ Use the crawl source for storefront pages, products, and guides. The optional DA
 
 [SitecoreAI Site Sources](https://doc.sitecore.com/sai/en/users/sitecoreai/search-experiences/manage-site-sources.html) · [Anchor indexing](https://doc.sitecore.com/sai/en/users/sitecoreai/search-experiences/manage-site-sources/anchor-indexing.html) · [Advanced Web Crawler PDF configuration](https://doc.sitecore.com/search/en/users/search-user-guide/index-items/configure-indexing/configure-for-pdfs.html)
 
+#### Verify search analytics
+
+Use `NEXT_PUBLIC_ENABLE_DEMO_ANALYTICS=true` and the analytics identifier configured for the site host. Both the full search page and the search dialog report keyword views and result clicks through the existing visitor session. With both sources available, the **All** filter reports their combined displayed results against the primary index. **Documents** reports against the DAM push index.
+
+1. Open the Spanish storefront published view. Search for `USB-C` and click a result. Repeat in the header search dialog by waiting for the preview results and clicking one.
+2. Submit a keyword such as `zzzdemoqnoresult` and confirm that the results page shows zero matches. Open an empty search to confirm that browsing the index without a keyword leaves keyword metrics alone.
+3. In browser Network tools, verify successful responses for `SC_SEARCH_WIDGET_VIEW` and `SC_SEARCH_WIDGET_CLICK`. The zero-match view carries a result count of `0`. Page Builder, preview, and fallback results are excluded from these events.
+4. In **Optimization → Analytics → Search**, select **Signal & Desk** and a time range that includes the tests. Check total views, total clicks, keyword performance, and null searches after Sitecore processes the events.
+
+[SitecoreAI Search dashboard](https://doc.sitecore.com/sai/en/users/sitecoreai/get-performance-insights/search-dashboard.html)
+
 #### Seed the DAM Documents push source
 
 1. Create and publish a **Push source** named **Signal & Desk DAM Documents** with locales `en` and `es-ES`. Include the string fields `title`, `description`, `url`, and `mime_type`. Mark title and description searchable and MIME type filterable. Match the case of the API field names.
