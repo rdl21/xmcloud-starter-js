@@ -49,25 +49,29 @@ const guideCategoryTemplate = '29caa6820bfd46edb1b51cea03380fde';
 const resourcesRoot = '/sitecore/content/signal-desk/signal-desk/Home/resources';
 const heroItem = '/sitecore/content/signal-desk/signal-desk/Data/Storefront Hero';
 
-export const getEditorNavigationPaths = cache(async (locale: Locale) => {
-  if (!previewClient) return {};
+export const getPageBuilderNavigationLinks = cache(async (locale: Locale) => {
+  const site = config?.defaultSite;
+  if (!previewClient || !site) return {};
+  const language = sitecoreLanguages[locale];
   const paths = [...storefrontPaths, 'cart'];
   const selection = paths.map((path, index) => {
     const itemPath = '/sitecore/content/signal-desk/signal-desk/Home' + (path ? '/' + path : '');
-    return `item${index}: item(path: "${itemPath}", language: $language) { url { path } }`;
+    return `item${index}: item(path: "${itemPath}", language: $language) { id }`;
   });
   try {
-    const result = await previewClient.getData<Record<string, { url?: { path?: string } } | null>>(
+    const result = await previewClient.getData<Record<string, { id: string } | null>>(
       `query StorefrontNavigation($language: String!) { ${selection.join('\n')} }`,
-      { language: sitecoreLanguages[locale] },
+      { language },
     );
     return Object.fromEntries(paths.flatMap((path, index) => {
-      const href = result[`item${index}`]?.url?.path;
-      if (!href?.startsWith('/') || href.startsWith('//') || href.includes('\\')) return [];
-      return [[path, href.replace(/^\/(?:en|es(?:-ES)?)(?=\/|$)/i, '') || '/']];
+      const itemId = result[`item${index}`]?.id?.replace(/[{}-]/g, '');
+      if (!itemId || !/^[0-9a-f]{32}$/i.test(itemId)) return [];
+      const url = new URL('https://pages.sitecorecloud.io/editor');
+      url.search = new URLSearchParams({ sc_itemid: itemId, sc_site: site, sc_lang: language }).toString();
+      return [[path, url.href]];
     }));
   } catch (error) {
-    console.error('Unable to load Sitecore editor navigation paths', error);
+    console.error('Unable to load Sitecore Page Builder navigation links', error);
     return {};
   }
 });

@@ -8,6 +8,8 @@ import type { DemoContentProps } from './DemoContent.props';
 function Promo({ page, fields, compact, variant = 'tile' }: DemoContentProps & { variant?: 'tile' | 'row' | 'cta' }) {
   if (!fields && !page.mode.isEditing) return null;
   const editing = page.mode.isEditing;
+  const label = readEditableText(fields, 'PromoLabel');
+  const marked = Boolean(label?.value.trim());
   const title = readEditableText(fields, 'Title');
   const summary = readEditableText(fields, 'Summary');
   const body = variant === 'row' ? readEditableText(fields, 'PromoBody') : undefined;
@@ -24,9 +26,10 @@ function Promo({ page, fields, compact, variant = 'tile' }: DemoContentProps & {
   const variantClass = variant === 'row' ? ` demo-promo-row${imageLeft ? ' demo-promo-image-left' : ''}`
     : variant === 'cta' ? ' demo-promo-cta' : '';
 
-  return <section className={`demo-promo${compact ? ' demo-promo-compact' : ''}${variantClass}${toneClass}`}>
+  return <section className={`demo-promo${compact ? ' demo-promo-compact' : ''}${variantClass}${toneClass}${marked ? ' demo-promo-marked' : ''}`}>
     {variant !== 'cta' && <Asset fields={fields} editing={editing} />}
     <div className="demo-promo-copy">
+      {marked && <Text field={label} tag="span" className="personalized-content-label" />}
       {title && (editing || title.value) && <Text field={title} tag={Tag} />}
       {summary && (editing || summary.value) && <Text field={summary} tag="p" />}
       {body && (editing || body.value) && <RichText field={body} />}

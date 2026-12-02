@@ -218,6 +218,29 @@ For an existing Brand Context, verify the name and source with `list_brand_conte
 3. In **Design → Brand kits → Signal & Desk → Knowledge**, upload the [bilingual brand guide](brand-kit/signal-desk-brand-guide.pdf) and confirm the upload. Choose **Process all changes**, select **Yes, try to populate sections**, and start processing. Once it shows **Published**, review the generated glossary and localization guidance against the [editable guide](brand-kit/signal-desk-brand-guide.md). [Manage Brand Kit sources](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/brand-kits/manage-a-brand-kit-and-its-sources.html#add-a-source-to-your-brand-kit)
 4. Assign the published kit in **Channels → Signal & Desk → Dashboard → Localization → Configuration → Brand kit** and save. Verify that an English-to-Spanish translation retains the brand name and uses the approved terms. [Assign a Brand Kit](https://doc.sitecore.com/sai/en/users/sitecoreai/ai-capabilities-in-sitecoreai/assign-a-brand-kit-to-a-site.html)
 
+### Import the Auth0 demo profiles
+
+Seed the four [demo accounts](DEMO-ACCOUNTS.md) first. Publish optional String extensions `account_type`, `workspace`, and `age_band` in **Optimization → Profile schema**. Confirm that **Identity rules** recognizes `SignalDeskAuth0`. Use the same `AUTH0_DOMAIN` value as the storefront so each import uses the same opaque account ID as sign-in.
+
+Run the importer from the storefront directory with Node.js 24. Set these values in its process environment.
+
+| Variable | Value |
+| --- | --- |
+| `AUTH0_DOMAIN` | The storefront's Auth0 domain. |
+| `AUTH0_MANAGEMENT_DOMAIN` | Optional Management API hostname if it differs from the storefront domain. |
+| `AUTH0_DEMO_CONNECTION` | The Auth0 database connection where the four demo users were seeded. |
+| `AUTH0_DEMO_EMAIL_DOMAIN` | Optional seed email domain. Defaults to `example.com`. |
+| `AUTH0_MANAGEMENT_ACCESS_TOKEN` | A short-lived Management API token authorized to look up users by email and list their assigned roles. |
+| `SITECORE_PROFILE_IMPORT_ENDPOINT` | The API endpoint shown under **Optimization → Profile import → Credentials**. Required for `--push`. |
+| `SITECORE_PROFILE_IMPORT_API_KEY` | A dedicated Profile Import credential. Required for `--push`. |
+
+```powershell
+node scripts/seed-demo-profiles.mjs
+node scripts/seed-demo-profiles.mjs --push
+```
+
+The first command prints the JSONL batch for review. It contains the opaque identifier, account type, workspace, and age band. The second command submits an upsert. Under **Profile import → Uploads**, find the batch ID and confirm that all four records completed successfully. Inspect a known profile and sign in with its demo account to verify identity matching. On later runs the script reads fresh Auth0 metadata and recalculates the band using the current UTC date. For a recurring refresh, supply a fresh Management API token each run, run one batch at a time, and check the final batch result. [Profile Import API](https://doc.sitecore.com/sai/en/developers/sitecoreai/profile-import/profile-import-api.html)
+
 ## Demo backlog
 
 - [ ] **Support and Contact forms.** Add separate English and Spanish Sitecore Forms to the existing Support and Contact pages. Give each form a localized confirmation. Capture a support category and message on Support, and an inquiry type and message on Contact. Use sample data when presenting. [Sitecore Forms](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/create-a-form.html)
@@ -227,6 +250,6 @@ For an existing Brand Context, verify the name and source with `list_brand_conte
 - [ ] **DAM catalog update.** Edit a localized product label, description, or approved image in Content Hub. Verify the change on the shared product detail page after its configured cache refreshes. Restore the original value after the rehearsal.
 - [ ] **Scrunch Knowledge Studio.** Use the connected DAM source to generate a knowledge document from the one-cable workspace checklist. Review and approve the document, then select it as context for a Scrunch optimization when available. Verify the recommendation and its published update on the relevant SitecoreAI page. [Knowledge Studio](https://doc.sitecore.com/sai/en/users/sitecoreai/ai-discoverability-powered-by-scrunch/knowledge-studio/manage-knowledge-documents.html)
 - [ ] **Search relevance and PDF indexing.** Finish the [search source setup](#configure-the-storefront-search-source) and verify that the storefront is querying Sitecore Search. Test a SKU, a Spanish article query, and a phrase present only inside a PDF. Compare a broad query before and after a relevance adjustment.
-- [ ] **Analytics, personalization, and A/B testing.** Verify events and available profile traits before building audiences. Rehearse with a fresh anonymous session and a seeded Auth0 account. Use meeting-room browsing as a behavioral signal and compare “Explore meeting-room gear” with “Request a team quote.” Use successful quote submissions as the goal and show collected results when available.
+- [ ] **Analytics, personalization, and A/B testing.** Follow the [personalization handbook](PERSONALIZATION-HANDBOOK.md) for implementation, SitecoreAI setup, and the five customer walkthroughs. Verify rule delivery and simulated conversion events before testing an audience or comparing variants.
 - [ ] **Sitecore Send, if available.** Demonstrate an opt-in welcome or campaign follow-up using a test address and demo subscriber list. Keep support and contact routing in Connect. [Sitecore Send actions in Connect](https://doc.sitecore.com/connect/en/users/sitecore-connect/sitecore-send-connector/sitecore-send-actions.html)
 - [ ] **MarketingIQ, if access is granted.** Turn the same meeting-room discovery opportunity into a campaign brief, localized page, and reviewed launch plan. [MarketingIQ](https://www.sitecore.com/platform/marketing-iq)

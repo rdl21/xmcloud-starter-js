@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AppPlaceholder, RichText, Text } from '@sitecore-content-sdk/nextjs';
+import { AppPlaceholder, CdpHelper, RichText, Text } from '@sitecore-content-sdk/nextjs';
 import { NavigationLink } from '../../../components/storefront/NavigationLink';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';
@@ -8,6 +8,7 @@ import { SitecorePageContext } from '../../../components/storefront/EditingPrevi
 import { LocationsMap } from '../../../components/storefront/LocationsMap';
 import { SearchResults } from '../../../components/storefront/SearchResults';
 import { ShopCatalog } from '../../../components/storefront/ShopCatalog';
+import { SetupAssistant } from '../../../components/storefront/SetupAssistant';
 import { PendingButton } from '../../../components/storefront/PendingButton';
 import { CartDetails } from '../../../components/storefront/CartDetails';
 import { QuantitySelect } from '../../../components/storefront/QuantitySelect';
@@ -20,10 +21,11 @@ import { listShopCategories } from '../../../lib/content-hub-catalog';
 import { commercePages, copy, formatPrice, isGuidePath, isLocale, productDetailsPage, sitecoreLanguages, storefrontPaths } from '../../../lib/content';
 import { availableStock } from '../../../lib/demo-inventory';
 import { getShopPage, products, productSku, resolveProduct } from '../../../lib/products';
-import { getCmsPage, getCmsPreview, getEditorNavigationPaths, getGuideKind, getGuideTree, getHeroFields, getResourceEditingFields, getResourcePage, readEditableText, readText } from '../../../lib/sitecore';
+import { getCmsPage, getCmsPreview, getGuideKind, getGuideTree, getHeroFields, getPageBuilderNavigationLinks, getResourceEditingFields, getResourcePage, readEditableText, readText } from '../../../lib/sitecore';
 import { findMatches } from '../../../lib/search';
 import { storefrontComponents } from '../../../lib/storefront-renderings';
 import { editCart, requestQuote } from '../actions';
+import sitecoreConfig from '../../../../sitecore.config';
 
 type PageProps = {
   params: Promise<{ locale: string; path?: string[] }>;
@@ -105,6 +107,9 @@ export default async function Page({ params, searchParams }: PageProps) {
   const t = copy[locale];
   const [query, { audience, traits, visitorId }, { items: cart, revision }] =
     await Promise.all([searchParams, getVisitor(), getCart()]);
+  const setupPreview = process.env.NODE_ENV === 'development' && !preview &&
+    (query.setupPreview === 'meeting-room' || query.setupPreview === 'desk' || query.setupPreview === 'chooser')
+    ? query.setupPreview : undefined;
   const link = (path: string) => `/${locale}/${path}`;
   if (product && !preview && slug !== product.path) {
     permanentRedirect(link(product.path) + (query.stock === '1' ? '?stock=1' : ''));
@@ -139,7 +144,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       console.error('Unable to load a featured product', sku, error);
       return undefined;
     })))).flatMap((item) => item ? [{ ...item, fields: undefined }] : []) : [];
-  const [guideCards, matches, heroFields, shopPage, shopCategories, editorPaths] = await Promise.all([
+  const [guideCards, matches, heroFields, shopPage, shopCategories, editorLinks] = await Promise.all([
     slug === 'resources' || guide?.kind === 'category'
       ? getGuideTree(locale, Boolean(preview)).then(({ categories, uncategorized }) =>
         slug === 'resources' ? [...categories, ...uncategorized]
@@ -153,7 +158,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       console.error('Unable to load Shop categories', error);
       return [];
     }) : [],
-    preview?.mode.isEditing ? getEditorNavigationPaths(locale) : undefined,
+    preview?.mode.isEditing ? getPageBuilderNavigationLinks(locale) : undefined,
   ]);
   const productStock = product ? availableStock(product.sku) : 0;
   const addLimit = product ? Math.min(productStock, maxCartQuantity) - (cart[product.sku] ?? 0) : 0;
@@ -194,6 +199,17 @@ export default async function Page({ params, searchParams }: PageProps) {
     cta: t.feature, href: link('shop'),
   };
   const layoutRoute = page?.layout.sitecore.route;
+  const cmsLanguage = layoutRoute?.itemLanguage || sitecoreLanguages[locale];
+  const cmsPageView = layoutRoute?.itemId ? {
+    page: layoutRoute.name,
+    language: cmsLanguage,
+    pageVariantId: CdpHelper.getPageVariantId(
+      layoutRoute.itemId,
+      cmsLanguage,
+      page?.layout.sitecore.context.variantId as string ?? '',
+      sitecoreConfig?.personalize?.scope,
+    ),
+  } : undefined;
   const renderPlaceholder = (region: 'header' | 'main' | 'footer') => {
     if (!layoutRoute || !page) return null;
     const key = `signal-desk-${region}`;
@@ -214,7 +230,7 @@ export default async function Page({ params, searchParams }: PageProps) {
     'componentName' in rendering && ['FeaturedProduct', 'FeaturedArticle'].includes(rendering.componentName));
 
   const storefront = (
-    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorPaths={editorPaths}>
+    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorLinks={editorLinks}>
       {renderPlaceholder('header')}
       {commercePage && primaryContent}
       {slug === '' && <>
@@ -337,6 +353,7 @@ export default async function Page({ params, searchParams }: PageProps) {
         <div>{editableText('Title', readText(fields, 'Title', t.businessTitle), 'h1')}
           {editableText('Summary', readText(fields, 'Summary', t.businessIntro), 'p')}
           <p><NavigationLink href={link('resources')}>{t.resources}</NavigationLink></p>
+          {!preview && <SetupAssistant locale={locale} scenario={setupPreview} />}
           {audience === 'business_buyer' ? query.complete === '1' ? <p role="status">{t.quoteDone}</p>
             : <form className="quote" action={requestQuote.bind(null, locale)}>
               <label>{t.company}<input name="company" required maxLength={120} /></label>
@@ -349,7 +366,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       </section>{primaryContent}</>}
       {slug !== '' && bottomContent}
       {!preview && <DemoAnalytics locale={locale} page={slug || 'home'} visitorId={visitorId}
-        traits={traits} signal={signal} sku={product?.sku} />}
+        cmsPageView={cmsPageView} traits={traits} signal={signal} sku={product?.sku} />}
     </Storefront>
   );
   const hasForm = layoutRoute && Object.values(layoutRoute.placeholders).some((region) =>

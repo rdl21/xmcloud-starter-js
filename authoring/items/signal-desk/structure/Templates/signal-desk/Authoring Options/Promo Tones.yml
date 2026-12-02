@@ -1,0 +1,20 @@
+---
+ID: "f8e900f0-76ad-4cd0-90dd-42199216c31f"
+Parent: "a9802430-a2d7-4dd7-b6be-9000b5cfa2a2"
+Template: "a87a00b1-e6db-45ab-8b54-636fec3b5523"
+Path: "/sitecore/templates/Project/signal-desk/Authoring Options/Promo Tones"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261202T170000Z
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261202T170000Z

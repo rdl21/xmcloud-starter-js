@@ -47,9 +47,9 @@ export function Asset({ fields, kind, eager, category, editing, image: suppliedI
   );
 }
 
-export function Storefront({ locale, path, audience, quantity, children, editorPaths }: {
+export function Storefront({ locale, path, audience, quantity, children, editorLinks }: {
   locale: Locale; path: string; audience: Audience; quantity: number; children: ReactNode;
-  editorPaths?: Record<string, string>;
+  editorLinks?: Record<string, string>;
 }) {
   const t = copy[locale];
   const alternate = locale === 'en' ? 'es' : 'en';
@@ -69,7 +69,7 @@ export function Storefront({ locale, path, audience, quantity, children, editorP
       { section: 'locations', label: t.locations },
       { section: 'contact', label: t.contact }, { section: 'about', label: t.about }] },
   ];
-  const editorHref = (section: string) => editorPaths ? editorPaths[section] ?? `/${section}` : undefined;
+  const editorHref = (section: string) => editorLinks?.[section];
   const navigationLabel = locale === 'en' ? 'Main navigation' : 'Navegación principal';
   const pageLinks = (withIcons = false) => navigation.map(({ section, label }) => (
     <SitePageLink key={section} href={`/${locale}/${section}`} editorHref={editorHref(section)}

@@ -1,0 +1,57 @@
+﻿---
+ID: "94656af0-9d1f-47a0-8cd3-56ffcd5901dc"
+Parent: "e8b265b2-b46e-432f-9ccb-a119cfc2b1f9"
+Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Storefront Promos/Home Campaign Pilot Workspace"
+Languages:
+- Language: "es-ES"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "4e641923-4c33-4c21-a8e1-49a8e1879962"
+      Hint: PromoLabel
+      Value: Contenido personalizado
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Empieza con un puesto o una sala. Comprueba la compatibilidad del equipo antes de ampliar la configuraci?n.
+    - ID: "70cf446f-fa9c-4e84-9c1c-3af0efa19f80"
+      Hint: PromoImageSide
+      Value: right
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: paper
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261202T183211Z
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: |
+        <link linktype="internal" id="124afbea-21d5-4dde-9a4b-67495b244da3" anchor="" querystring="" target="" class="" text="Ver equipamiento para equipos" title=""/>
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Planifica un espacio de trabajo piloto
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "752f54cf-6b89-46bf-89b3-e29153334935"
+    - ID: "9617084f-d988-4adc-a403-4544e9347f3c"
+      Hint: PromoBody
+      Value: |
+        <div class="ck-content"><p>Empieza con un puesto o una sala. Elige el equipo, comprueba la compatibilidad y prueba la configuración antes de ampliarla al resto del equipo.</p></div>
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261202T183837Z

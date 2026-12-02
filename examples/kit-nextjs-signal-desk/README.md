@@ -51,6 +51,8 @@ Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and use the Live Context ID for 
 
 For local Page Builder, put the environment's Preview Context ID in `SITECORE_PREVIEW_CONTEXT_ID` and configure `SITECORE_EDITING_SECRET` from SitecoreAI Deploy. Run `npm run dev` and select **Local host** with the exact URL printed by Next.js. On **Home**, select **Storefront Hero** to edit its eyebrow, heading, summary, image, and **CtaLink** General Link. Set both the link text and destination in **CtaLink** for the active language. On **Resources**, select **Resources Listing** or select a category card field to edit the underlying category. About uses an **Article Section** for its body. Support has an authorable main placeholder for the future Sitecore form. The Storefront Layout registers Main, Header, and Footer under **Layout → Placeholder Settings → Project → signal-desk**. Use **Preview** to follow links as a visitor.
 
+In Page Builder **Edit** mode, click **Shop** or **Resources** in the header to open that Sitecore item in another editor tab. Repeat in Spanish to check the destination language, and use **Preview** to verify the localized storefront links.
+
 For the DAM picker test, select the hero's Image field and choose an approved Content Hub asset. Content Hub remains the place to edit asset metadata, run approvals, and manage product records.
 
 ### Page Builder demo component catalog
@@ -70,8 +72,8 @@ Use the commerce placeholders or the main placeholder on Home, Resources, resour
 | Component | What authors can build |
 | --- | --- |
 | **Promo Tile** | An image, headline, summary, and call to action for a product or service. |
-| **Promo Row** | A side-by-side image, heading, rich-text body, and optional CTA. Set PromoImageSide to left or right and PromoTone to paper, olive, or ink on its datasource. Use a separate datasource for each personalized offer. |
-| **Call to Action** | A compact heading, summary, and optional link. Use PromoTone to select the background. An empty Action remains editable and has no public button. |
+| **Promo Row** | A side-by-side image, heading, rich-text body, and optional CTA. On the datasource in Content mode, choose **PromoImageSide** (Left or Right) and **PromoTone** (Default, Paper, Olive, or Ink). New promo datasources preselect Right and Default. Default uses the rendering's own background. Use a separate datasource for each personalized offer. |
+| **Call to Action** | A compact heading, summary, and optional link. Choose **PromoTone** on the datasource to select the background. An empty Action remains editable and has no public button. |
 | **Promo Grid** | A responsive multi-column display. Add Promo Tiles to its nested placeholder. |
 | **Promo Carousel** | A swipeable row with navigation buttons. Add Promo Tiles to its nested placeholder. |
 | **Article Section** | An article block with a heading, optional image, and rich text for paragraphs, lists, and links. |
@@ -79,7 +81,7 @@ Use the commerce placeholders or the main placeholder on Home, Resources, resour
 
 In the datasource picker, choose a sample from **Data → Storefront Promos** or **Data → Article Sections**. The examples include desk gear, meeting-room services, a link to Resources, and a USB-C checklist, each with English and Spanish content.
 
-For business has a bilingual Promo Row, a grid with two Promo Tiles, and a Call to Action. One grid tile has an empty Action for checking the editor-only link prompt. To test personalization, use the Promo Row as the component to vary and select a different localized promo datasource for the audience variant.
+For business has a bilingual Promo Row, a grid with two Promo Tiles, and a Call to Action. One grid tile has an empty Action for checking the editor-only link prompt. To test personalization, use the Promo Row as the component to vary and select a different localized promo datasource for the audience variant. Set **PromoLabel** on the targeted datasource for the localized demo marker. For DAM photography, enter the Content Hub public link alias in **DamCover** and localized alt text in **DamCoverAlt**.
 
 The [demo content module](../../authoring/items/signal-desk/SignalDesk.DemoContent.module.json) captures the collection and its site subtree. Pull the structure and content modules with `dotnet sitecore ser pull -n <environment> -i 'SignalDesk.*'`. Commit the resulting YAML and verify a restore in a clean demo environment.
 
@@ -87,7 +89,7 @@ The [demo content module](../../authoring/items/signal-desk/SignalDesk.DemoConte
 
 - **Sitecore Search.** Configure a locale-aware content widget with the product and guide URLs. Supply its Search REST endpoint, widget ID, and server-side API key. The demo uses local matching if Search is unavailable. The current filters separate products from guides in the results.
 - **Personalization.** Define audiences and variants in SitecoreAI. Start with a resource or product browsing journey, then verify which traits and events the sandbox exposes before authoring a condition. [SitecoreAI custom conditions](https://doc.sitecore.com/sai/en/users/sitecoreai/personalize-and-test/personalize/create-a-custom-condition.html)
-- **Analytics and CDP.** Configure the public Edge context and enable demo analytics. Click the opt-in button to send page views, resource and product events, and demo conversions. The signed-in identity includes an opaque Auth0-derived identifier and broad profile traits. Birth dates, email addresses, and company names stay in the account profile.
+- **Analytics and CDP.** Configure the public Edge context and enable demo analytics. When the demo flag is enabled, page views, resource and product events, and demo conversions send automatically outside editor and preview modes. The signed-in identity includes an opaque Auth0-derived identifier and broad profile traits. Birth dates, email addresses, and company names stay in the account profile.
 - **Scrunch.** Set the public site origin to generate canonical URLs, language alternates, and a sitemap. Connect the corresponding Scrunch brand to the SitecoreAI tenant when the public hostname is available. A starter prompt is “What equipment do I need for a six-person hybrid meeting room?”
 - **Send.** Configure a demo contact list and localized welcome automation in the demo tenant. Add the cart reminder after connecting Send's subscriber identity and cart tracking.
 
