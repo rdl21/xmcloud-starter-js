@@ -8,6 +8,7 @@ import { SitecorePageContext } from '../../../components/storefront/EditingPrevi
 import { LocationsMap } from '../../../components/storefront/LocationsMap';
 import { SearchResults } from '../../../components/storefront/SearchResults';
 import { ShopCatalog } from '../../../components/storefront/ShopCatalog';
+import { SetupAssistant } from '../../../components/storefront/SetupAssistant';
 import { PendingButton } from '../../../components/storefront/PendingButton';
 import { CartDetails } from '../../../components/storefront/CartDetails';
 import { QuantitySelect } from '../../../components/storefront/QuantitySelect';
@@ -106,6 +107,9 @@ export default async function Page({ params, searchParams }: PageProps) {
   const t = copy[locale];
   const [query, { audience, traits, visitorId }, { items: cart, revision }] =
     await Promise.all([searchParams, getVisitor(), getCart()]);
+  const setupPreview = process.env.NODE_ENV === 'development' && !preview &&
+    (query.setupPreview === 'meeting-room' || query.setupPreview === 'desk' || query.setupPreview === 'chooser')
+    ? query.setupPreview : undefined;
   const link = (path: string) => `/${locale}/${path}`;
   if (product && !preview && slug !== product.path) {
     permanentRedirect(link(product.path) + (query.stock === '1' ? '?stock=1' : ''));
@@ -349,6 +353,7 @@ export default async function Page({ params, searchParams }: PageProps) {
         <div>{editableText('Title', readText(fields, 'Title', t.businessTitle), 'h1')}
           {editableText('Summary', readText(fields, 'Summary', t.businessIntro), 'p')}
           <p><NavigationLink href={link('resources')}>{t.resources}</NavigationLink></p>
+          {!preview && <SetupAssistant locale={locale} scenario={setupPreview} />}
           {audience === 'business_buyer' ? query.complete === '1' ? <p role="status">{t.quoteDone}</p>
             : <form className="quote" action={requestQuote.bind(null, locale)}>
               <label>{t.company}<input name="company" required maxLength={120} /></label>

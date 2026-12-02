@@ -12,6 +12,22 @@ const enabled = process.env.NEXT_PUBLIC_ENABLE_DEMO_ANALYTICS === 'true';
 const identityKey = 'signal-desk-reported-identity';
 let boot: Promise<unknown> | undefined;
 
+export async function initializeDemoAnalytics() {
+  if (!enabled || !contextId || !siteName) return false;
+  boot ??= initContentSdk({
+    config: { contextId, siteName },
+    plugins: [
+      analyticsPlugin({ options: { enableCookie: true }, adapter: analyticsBrowserAdapter() }),
+      eventsPlugin(),
+    ],
+  }).catch((error: unknown) => {
+    boot = undefined;
+    throw error;
+  });
+  await boot;
+  return true;
+}
+
 export function DemoAnalytics({ locale, page, cmsPageView, visitorId, traits, signal, sku }: {
   locale: Locale;
   page: string;
@@ -29,14 +45,7 @@ export function DemoAnalytics({ locale, page, cmsPageView, visitorId, traits, si
     if (!contextId || !siteName || lastPage.current === signature) return;
     lastPage.current = signature;
     try {
-      boot ??= initContentSdk({
-        config: { contextId, siteName },
-        plugins: [
-          analyticsPlugin({ options: { enableCookie: true }, adapter: analyticsBrowserAdapter() }),
-          eventsPlugin(),
-        ],
-      });
-      await boot;
+      if (!await initializeDemoAnalytics()) return;
       const context = { channel: 'WEB', currency: 'USD', language: locale, page } as const;
       if (visitorId && identitySignature && sessionStorage.getItem(identityKey) !== identitySignature) {
         await identity({
@@ -53,7 +62,6 @@ export function DemoAnalytics({ locale, page, cmsPageView, visitorId, traits, si
         ...(sku && { extensionData: { sku } }),
       });
     } catch (error) {
-      boot = undefined;
       console.debug('Signal & Desk demo analytics could not send an event', error);
     }
   }

@@ -29,7 +29,7 @@ function Promo({ page, fields, compact, variant = 'tile' }: DemoContentProps & {
   return <section className={`demo-promo${compact ? ' demo-promo-compact' : ''}${variantClass}${toneClass}${marked ? ' demo-promo-marked' : ''}`}>
     {variant !== 'cta' && <Asset fields={fields} editing={editing} />}
     <div className="demo-promo-copy">
-      {marked && <Text field={label} tag="p" className="demo-promo-label" />}
+      {marked && <Text field={label} tag="span" className="personalized-content-label" />}
       {title && (editing || title.value) && <Text field={title} tag={Tag} />}
       {summary && (editing || summary.value) && <Text field={summary} tag="p" />}
       {body && (editing || body.value) && <RichText field={body} />}

@@ -25,7 +25,7 @@ For the Spain story, say **“Imagine you’re shopping for a workspace in Spain
 
 ## Visual marker for personalized demo content
 
-Use the same visible marker on every targeted component in the demo. Place a small **Contenido personalizado** label above the heading in Spanish and **Personalized content** in English. Pair it with a thin olive leading border and a pale olive label background. Keep the label as readable text in the component so visitors can recognize it without relying on color. Use the same placement and treatment on desktop and mobile.
+Use the shared `personalized-content-label` style above the heading whenever a targeted experience displays personalized content. The dark olive pill with warm white text is identical on promo rows, tiles, calls to action, and the setup assistant dialog. Use **Contenido personalizado** in Spanish and **Personalized content** in English. Marked promos also have a thin olive leading border. Verify the label on desktop and mobile in both languages and check that it appears only on personalized content.
 
 | Demo | Where to show the marker |
 | --- | --- |
@@ -37,6 +37,8 @@ Use the same visible marker on every targeted component in the demo. Place a sma
 | Anonymous exploration level | On the checklist Promo Row on Recursos when the Custom Value returns `engaged`. |
 
 Use the standard styling for default promos, the generic setup chooser, and the ordinary Spanish and English layouts. For each rehearsal, verify that visitors see the marker on the matched content and that the control experience has its standard styling. In a targeted Promo Row, Promo Tile, or Call to Action datasource, fill **PromoLabel** with the localized marker. Leave it blank on the default datasource.
+
+When adding another component type for a personalization demo, give its datasource the same optional localized **PromoLabel** field and render it with the shared badge. Editors can then mark the targeted instance in Page Builder. Use a separate datasource for the personalized variant so the label follows the content when Sitecore selects it.
 
 ## Implementation order
 
@@ -118,8 +120,8 @@ http://localhost:3030/es/resources
 
 ### 6. Build the on-demand setup assistant
 
-- [ ] **Sitecore Personalize.** Confirm that Interactive Experiences and live execution are available in the demo tenant. Create **Signal & Desk – Help me choose** with planned friendly ID `signal_desk_setup_assistant`. Use the verified meeting-room or desk-setup interest signal, together with locale, to choose the response. Verify the actual friendly ID and available decision inputs before connecting the app. [Run an interactive experience](https://doc.sitecore.com/personalize/en/users/sitecore-personalize/introduction-to-experiences/introduction-to-interactive-experiences/run-an-interactive-experience.html)
-- [ ] **Sitecore Personalize.** Author the localized dialog payload in the Interactive Experience response. Include the title, intro, checklist, and CTA label and destination so editors can update them without deploying Next.js. Use the meeting-room pilot guide and the one-cable workspace guide as the full-detail destinations. Start with inline content in the response. Use a localized CMS datasource reference later if we need to share content across placements. [Compose the API response](https://doc.sitecore.com/personalize/en/users/sitecore-personalize/introduction-to-experiences/introduction-to-interactive-experiences/compose-the-api-response-for-an-interactive-experience.html)
+- [ ] **SitecoreAI.** In **Optimization → Tests & personalizations → Headless**, create a headless personalization named **Signal Desk Setup Assistant**. Copy its generated Friendly ID. In **API response → Configure**, paste [setup-assistant-response.js](setup-assistant-response.js) and save. Its JavaScript reads the scores for `workspace_topic` and returns the localized checklist and link when either `meeting_rooms` or `desk_setup` ranks first. An empty response leaves visitors with the generic chooser. [Configure a headless response](https://doc.sitecore.com/sai/en/users/sitecoreai/personalize-and-test/headless-personalization-and-abn-testing/configure-the-api-response-of-a-headless-experience.html)
+- [ ] **Preview and publish.** Use **Preview API** with the meeting-room profile and request params `{"locale":"es"}`. Repeat with `en` and a clean profile. Verify the desk branch with a visitor who has trained on the one-cable guide after assigning it `workspace_topic=desk_setup`. Publish and copy the Headless personalization's **Friendly ID** into `NEXT_PUBLIC_SITECORE_PERSONALIZE_SETUP_ASSISTANT_FRIENDLY_ID` in the demo's local environment and in Vercel. The storefront uses the existing public Edge context and analytics flag. Start the local server again after setting the variable and verify before deploying. [Run a headless experience](https://doc.sitecore.com/sai/en/users/sitecoreai/personalize-and-test/headless-personalization-and-abn-testing/run-a-headless-experience.html)
 
 ```json
 {
@@ -143,8 +145,8 @@ http://localhost:3030/es/resources
 }
 ```
 
-- [ ] **Next.js.** Add **Ayúdame a elegir** on Para empresas and **Help me choose** on For business and an accessible React dialog. When the visitor clicks in the tracking-enabled demo environment, run the experience with the current browser context and locale. Validate the response version, recognized action, and CTA destination before rendering. If we add editorial rich text, support a limited set of formatting through a controlled renderer. Keep the dialog behavior and tracking in React.
-- [ ] **Fallback and measurement.** Open a generic Desk or Meeting room chooser if tracking is disabled, there is no match, a timeout, or an invalid response. Track actual dialog opens and guide CTA clicks with the variant key. Test close, keyboard interaction, and both languages.
+- [x] **Next.js.** The storefront sends page views as visitors browse. When they click **Ayúdame a elegir** on Para empresas or **Help me choose** on For business, the storefront calls the Headless REST endpoint with the Events SDK's browser ID and the current locale. Reusing the browser ID keeps the decision and goal event in the same session, including after sign-in. React validates the response and renders the returned title, intro, checklist, and localized article link. The same contract can support a page-load trigger.
+- [ ] **Fallback and measurement.** Open a generic Desk or Meeting room chooser if tracking is disabled, there is no match, a timeout, or an invalid response. Track dialog opens with `SIGNAL_DESK.setup_assistant_open` and guide CTA clicks with `SIGNAL_DESK.setup_assistant_guide_click`. Both events carry the variant key. In the experience, set the Custom goal to **Increase → Per session**, match **Equals** against the exact guide-click event name, and use **20%** as a demo target. Test close, keyboard interaction, and both languages.
 - [ ] **Ready when.** Demonstrate the meeting-room response, desk or clean-browser control, and fallback. Edit a checklist item in Sitecore, reopen the dialog, and show the updated copy without an app redeployment.
 
 ## What links anonymous and logged-in activity

@@ -54,6 +54,8 @@ Register new Page Builder renderings in the site's Signal Desk category under Av
 
 Use the shared Storefront Promos datasource for Promo Tile, Promo Row, and Call to Action. Keep Action available in Page Builder and show the public button only when it has a destination. Verify both languages and the empty Action example on For business.
 
+Reuse the `personalized-content-label` style for any new personalized demo component. Follow the [visual marker guidance](demo/PERSONALIZATION-HANDBOOK.md#visual-marker-for-personalized-demo-content) and verify the label in both languages on each component background.
+
 Use the FAQ rendering in Main or Footer for a reusable question group. Keep the Support FAQ first in Main so the footer link lands before the support form. Store the localized heading under Data → FAQs and each question and rich-text answer under Data → FAQ Questions. Use the nested FAQ Questions placeholder to manage order and membership. Preview both languages and check that each public disclosure opens with the keyboard.
 
 Use the collection-provisioned `Project/signal-desk` folders for custom rendering definitions, templates, and placeholder settings. Register the three root settings in the Signal & Desk Storefront Layout. Preserve item IDs when reorganizing presentation definitions so existing layouts and template references still resolve.
