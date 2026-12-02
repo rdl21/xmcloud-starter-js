@@ -1,0 +1,32 @@
+---
+ID: "e7c30744-ff31-4136-9c49-4a8dd989bf67"
+Parent: "610b6a62-bcaa-412c-ac6f-30382dd50bcb"
+Template: "d75cc3fb-ef71-4163-aa5d-63a743717e02"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/FAQ Questions/One Cable Desk"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "ab7e01b8-2656-4807-8314-e26fb839f74a"
+      Hint: Question
+      Value: "Can I connect my desk with one USB-C cable?"
+    - ID: "14cead70-9224-4f90-a912-950e35d0b04b"
+      Hint: Answer
+      Value: "<p>Check whether your laptop’s USB-C port supports video and charging, then confirm that the dock, cable, and display support the setup you want.</p>"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "ab7e01b8-2656-4807-8314-e26fb839f74a"
+      Hint: Question
+      Value: "¿Puedo conectar mi escritorio con un solo cable USB-C?"
+    - ID: "14cead70-9224-4f90-a912-950e35d0b04b"
+      Hint: Answer
+      Value: "<p>Comprueba si el puerto USB-C del portátil admite vídeo y carga. Después, confirma que la base, el cable y la pantalla son compatibles con la configuración que quieres usar.</p>"

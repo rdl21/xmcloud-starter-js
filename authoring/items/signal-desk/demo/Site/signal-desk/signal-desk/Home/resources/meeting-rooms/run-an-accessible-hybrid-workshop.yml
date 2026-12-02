@@ -1,83 +1,85 @@
----
-ID: 98102f36-0b84-42be-aacf-e72cf9f2430b
-Parent: 543f20d6-14cd-4610-91e3-90fa4a84899d
-Template: a0886284-50e2-4612-aa41-1048547d18ef
-Path: /sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms/run-an-accessible-hybrid-workshop
+﻿---
+ID: "98102f36-0b84-42be-aacf-e72cf9f2430b"
+Parent: "543f20d6-14cd-4610-91e3-90fa4a84899d"
+Template: "a0886284-50e2-4612-aa41-1048547d18ef"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms/run-an-accessible-hybrid-workshop"
 SharedFields:
-- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |
     <r>
-      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
     </r>
 Languages:
 - Language: en
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
     Value: Run an accessible hybrid workshop
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-team-training-room
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Run an accessible hybrid workshop
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Plan captions, readable materials, and clear ways to participate remotely.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Run an accessible hybrid workshop
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Plan captions, readable materials, and clear ways to participate remotely.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Run an accessible hybrid workshop
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-team-training-room"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Give participants a copy of the agenda and materials before the workshop. Test captions from a remote account, including how participants enable them. Ask presenters to read out important labels and describe visual changes instead of relying on pointing at a slide.</p>
         <p>Assign a co-host to keep an eye on chat, repeat questions from the room, and call on remote participants. Make one exercise available in a shared document so everyone can contribute. End with written decisions and next steps.</p>
         <p>Build a short participation check into the opening minutes. Have someone in the room and someone online add a note to the same shared document, and read both notes aloud. If contributing takes several steps in either setting, simplify the exercise before moving on to the main discussion.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Run an accessible hybrid workshop
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Plan captions, readable materials, and clear ways to participate remotely.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Bright training room with movable tables, blank whiteboard and neatly arranged chairs
-- Language: es-ES
+- Language: "es-ES"
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
     Value: Organiza un taller híbrido accesible
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-team-training-room
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Organiza un taller híbrido accesible
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Prepara subtítulos, materiales legibles y vías de participación a distancia.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Organiza un taller híbrido accesible
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Prepara subtítulos, materiales legibles y vías de participación a distancia.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Organiza un taller híbrido accesible
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-team-training-room"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Envía el programa y los materiales antes del taller. Comprueba los subtítulos desde una cuenta remota y explica cómo activarlos. Pide a los ponentes que lean las etiquetas importantes y describan los cambios visuales cuando señalen algo en una diapositiva.</p>
         <p>Designa a una persona para vigilar el chat, repetir las preguntas de la sala y dar la palabra a quienes participan a distancia. Prepara un ejercicio en un documento compartido para que todos puedan contribuir. Termina con las decisiones y los próximos pasos por escrito.</p>
         <p>Reserva los primeros minutos para comprobar cómo participa cada persona. Pide a alguien en la sala y a otra persona en remoto que añadan una nota al mismo documento compartido y lee ambas en voz alta. Si aportar una nota exige demasiados pasos desde alguno de los dos sitios, simplifica el ejercicio antes de entrar en el debate principal.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Organiza un taller híbrido accesible
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Prepara subtítulos, materiales legibles y vías de participación a distancia.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Sala de formación luminosa con mesas móviles, pizarra en blanco y sillas ordenadas

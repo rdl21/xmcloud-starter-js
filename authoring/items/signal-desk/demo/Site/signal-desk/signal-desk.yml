@@ -35,9 +35,12 @@ SharedFields:
 - ID: "89cecf4f-e545-44f2-813d-272c08661d14"
   Hint: Description
   Value: Bilingual demo storefront for workspace and AV gear, with personalized B2C and B2B journeys.
+- ID: "c7c26117-dbb1-42b2-ab5e-f7223845cca3"
+  Hint: __Thumbnail
+  Value: "<image mediaid='29180687-c326-44d2-9ee0-548cefac265e' />"
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
-  Value: "ed704b12-b378-46cf-a067-0e2d24b0815c"
+  Value: "2cb1eb76-d351-4f0a-9b98-b277086bbd9e"
 - ID: "e2bf3c8d-a12e-45f4-98d6-a37f13bcf375"
   Hint: SiteTemplate
   Value: "{2867D289-8951-458A-AF19-CE93A67BB494}"
@@ -62,11 +65,11 @@ Languages:
         sitecore\ruben.deleon@sitecore.com
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "d1d4287f-0902-45bd-9462-f6921ec06904"
+      Value: "06253ca8-a0b2-42e5-b629-6c58db4060c2"
     - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
       Hint: __Updated by
       Value: |
-        sitecore\Anonymous
+        sitecore\ruben.deleon@sitecore.com
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
-      Value: 20261130T152619Z
+      Value: 20261130T190357Z

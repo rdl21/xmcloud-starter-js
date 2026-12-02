@@ -1,10 +1,11 @@
 import { Form, type ComponentMap } from '@sitecore-content-sdk/nextjs';
 import { createElement } from 'react';
-import { ArticleSection, PromoTile } from '../components/storefront/DemoContent';
+import { ArticleSection, CallToAction, PromoRow, PromoTile } from '../components/storefront/DemoContent';
 import type { ContainerRenderingProps } from '../components/storefront/DemoContent.props';
 import { PromoCarousel, PromoGrid } from '../components/storefront/PromoLayouts';
 import { ResourcesListing } from '../components/storefront/ResourcesListing';
 import { StorefrontHero } from '../components/storefront/StorefrontHero';
+import { StorefrontFaq, StorefrontFaqQuestion } from '../components/storefront/StorefrontFaq';
 import { FeaturedProduct } from '../components/storefront/FeaturedProduct';
 import { FeaturedArticle } from '../components/storefront/FeaturedArticle';
 import { TilesContainer } from '../components/storefront/TilesContainer';
@@ -17,8 +18,12 @@ function StorefrontForm({ params, rendering, page }: ContainerRenderingProps) {
 
 export const storefrontComponents = new Map<string, NonNullable<ReturnType<ComponentMap['get']>>>([
   ['StorefrontHero', StorefrontHero],
+  ['StorefrontFaq', StorefrontFaq],
+  ['StorefrontFaqQuestion', StorefrontFaqQuestion],
   ['ResourcesListing', ResourcesListing],
   ['PromoTile', PromoTile],
+  ['PromoRow', PromoRow],
+  ['CallToAction', CallToAction],
   ['PromoGrid', PromoGrid],
   ['PromoCarousel', PromoCarousel],
   ['ArticleSection', ArticleSection],

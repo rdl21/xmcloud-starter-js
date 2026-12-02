@@ -1,0 +1,44 @@
+---
+ID: "5a20dba7-d4d2-4e9f-8e97-703791558a17"
+Parent: "e8b265b2-b46e-432f-9ccb-a119cfc2b1f9"
+Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Storefront Promos/Pilot One Room"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Start with one pilot room"
+    - ID: "9617084f-d988-4adc-a403-4544e9347f3c"
+      Hint: PromoBody
+      Value: "<p>List the equipment your team will keep, check how it connects, and run a call with people in the room and joining remotely. Use what you learn to plan the next room.</p>"
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{B750A84A-ECA0-47E3-8044-5B6607C91BC1}\" alt=\"Meeting room with a large display\" />"
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: "ink"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Empieza con una sala piloto"
+    - ID: "9617084f-d988-4adc-a403-4544e9347f3c"
+      Hint: PromoBody
+      Value: "<p>Haz una lista del equipo que vas a conservar, comprueba cómo se conecta y prueba una llamada con personas en la sala y a distancia. Usa lo que aprendas para preparar la siguiente sala.</p>"
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{B750A84A-ECA0-47E3-8044-5B6607C91BC1}\" alt=\"Sala de reuniones con pantalla grande\" />"
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: "ink"

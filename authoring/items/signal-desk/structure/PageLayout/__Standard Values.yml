@@ -1,15 +1,9 @@
----
+﻿---
 ID: "4f53ead1-fea7-4c9d-a351-27c4234e623a"
 Parent: "58baa2dd-5acd-4255-9d60-b24179756ef0"
 Template: "58baa2dd-5acd-4255-9d60-b24179756ef0"
 Path: "/sitecore/templates/Project/signal-desk/Page/__Standard Values"
 SharedFields:
-- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
-  Hint: __Renderings
-  Value: |
-    <r>
-      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
-    </r>
 - ID: "1172f251-dad4-4efb-a329-0c63500e4f1e"
   Hint: __Masters
   Value: |
@@ -18,6 +12,14 @@ SharedFields:
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
   Value: "531deb65-9415-42ca-a255-6eebf740f31e"
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
 Languages:
 - Language: en
   Versions:

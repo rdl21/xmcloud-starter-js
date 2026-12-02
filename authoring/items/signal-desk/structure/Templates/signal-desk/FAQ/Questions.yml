@@ -1,0 +1,20 @@
+---
+ID: "d7030c04-cbf1-44c6-9936-ad82c7b5f585"
+Parent: "9eab8c00-b21c-4853-b1a2-2c0517b73a83"
+Template: "e269fbb5-3750-427a-9149-7aa950b49301"
+Path: "/sitecore/templates/Project/signal-desk/FAQ/Questions"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"

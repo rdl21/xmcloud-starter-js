@@ -11,6 +11,7 @@ Check the tools already available in the current session and run `codex mcp list
 | Server | Register in Codex | Verify |
 | --- | --- | --- |
 | SitecoreAI Developer | `codex mcp add sc-developer --url https://edge-platform.sitecorecloud.io/mcp/developer` | Sign in and call `list_sites` for the selected authoring environment. [Sitecore Developer MCP](https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-developer-mcp-server.html) |
+| SitecoreAI Marketer | `codex mcp add sc-marketer --url https://marketer.sitecorecloud.io/mcp/marketer-mcp-prod` | Authorize the demo organization and tenant, then call `list_brand_contexts` and check the Signal & Desk name and storefront URL. [Sitecore Marketer MCP](https://doc.sitecore.com/sai/en/users/sitecoreai/sitecore-marketer-mcp-server.html) |
 | Sitecore documentation | `codex mcp add sitecore-docs --url https://sitecore.mcp.kapa.ai/` | Search for the Sitecore feature being configured. |
 | Vercel | `codex mcp add vercel --url https://mcp.vercel.com` | Sign in and call `list_teams`, then confirm the target team and project. [Vercel MCP](https://vercel.com/docs/agent-resources/vercel-mcp) |
 | Scrunch | `codex mcp add scrunch --url https://app.scrunchai.com/api/mcp` | Sign in and verify access to the intended brand or workspace. [Scrunch MCP](https://helpcenter.scrunchai.com/en/articles/15459657-how-to-connect-the-scrunch-mcp-to-your-ai-assistant) |
@@ -120,9 +121,18 @@ In SitecoreAI, go to **Content → Search sources → Create Source → Site Sou
 
 Copy the source ID from its **Settings** and set `SITECORE_SEARCH_INDEX_ID` in your local environment and Vercel Production. The storefront uses it with the delivery `SITECORE_EDGE_CONTEXT_ID`. Enable **Autocomplete** and **Result preview** in the source to supply suggestions and preview cards in the modal. The full results page uses keyword search. Inspect the modal API response for `source: "sitecore"` to verify delivery. A `source: "storefront"` response means the demo fallback is serving results. If Edge returns **no search index found for config**, verify publication, the first crawl, and that the delivery context belongs to the source's environment.
 
-Use a single crawl source for the demo. Add a product push source if the catalog later needs near-real-time updates or attributes that are unavailable on the public product detail pages. If products move to a push source, exclude their URLs from the crawl source to keep one entry per product and locale.
+Use the crawl source for storefront pages, products, and guides. The optional DAM Documents push source below supplies PDFs to the storefront. Add a product push source if the catalog later needs near-real-time updates or attributes that are unavailable on public product detail pages.
 
 [SitecoreAI Site Sources](https://doc.sitecore.com/sai/en/users/sitecoreai/search-experiences/manage-site-sources.html) · [Anchor indexing](https://doc.sitecore.com/sai/en/users/sitecoreai/search-experiences/manage-site-sources/anchor-indexing.html) · [Advanced Web Crawler PDF configuration](https://doc.sitecore.com/search/en/users/search-user-guide/index-items/configure-indexing/configure-for-pdfs.html)
+
+#### Seed the DAM Documents push source
+
+1. Create and publish a **Push source** named **Signal & Desk DAM Documents** with locales `en` and `es-ES`. Include the string fields `title`, `description`, `url`, and `mime_type`. Mark title and description searchable and MIME type filterable. Match the case of the API field names.
+2. Set `SITECORE_SEARCH_DOCUMENTS_INDEX_ID` in the local app environment and Vercel Production. Set `SITECORE_SEARCH_PUSH_ENDPOINT` locally to the API Endpoint from the source's **Configuration**. Under **Content → Search Sources → Settings → Create credential**, create a Push API key and set it locally as `SITECORE_SEARCH_PUSH_API_KEY`.
+3. Check [the document list](search-documents.json) for the current DAM public URLs. Update them when setting up a new DAM sandbox. From the storefront app folder, run `npm run search:seed-documents -- --dry-run` to inspect the payload, then `npm run search:seed-documents` to upsert the two PDFs in both languages. Stable IDs let you rerun the import after a metadata update.
+4. Verify both locales in the push source Preview and in the storefront's **Documents** tab. **All** places pushed PDFs after the crawl results and omits duplicate crawled PDFs. Keyword search matches the title and description sent by this script.
+
+[SitecoreAI Ingestion Service API](https://doc.sitecore.com/sai/en/developers/sitecoreai/search-experiences/ingestion-service-api.html)
 
 ### Connect the SitecoreAI authoring environment to DAM
 
@@ -198,6 +208,15 @@ The [demo stock seed](stock-seed.json) provides initial quantities by SKU for th
 | Search, analytics, personalization, Scrunch, and Send | Follow the [integration notes](../README.md#search-personalization-analytics-and-ai-visibility) for current wiring and remaining tenant setup. DAM tags support asset discovery. Each storefront search, analytics, or AI visibility demo has its own configuration. |
 
 When adding a demo capability, update this guide with the repo seed or script, the tenant setup still required, and a check that shows the capability is ready. Pull and commit changes to serialized Sitecore items after authoring updates. Keep credentials in the service configuration or local prompts.
+
+### Configure Brand Context and the Brand Kit
+
+For an existing Brand Context, verify the name and source with `list_brand_contexts`. Read the tree with `get_brand_context` and batch the file IDs with `get_brand_context_items`. Compare the file contents with the [18 Signal & Desk replacements](brand-kit/signal-desk-brand-context.md). An organization administrator or owner can save each replacement in the SitecoreAI Brand Context editor. Re-read the saved files through MCP before using the context in Agentic studio. [Edit Brand Context files](https://doc.sitecore.com/sai/en/users/sitecoreai/brand-context/view-and-edit-brand-context-files.html)
+
+1. In **Channels → Signal & Desk → Dashboard → Settings → Site hosts**, edit the site's host. Set **Hostname** to the public storefront domain and use the same value for **Target hostname** if it is the canonical domain. For the current demo, use `signal-desk-zeta-olive.vercel.app`. The editing host is configured separately. [Manage site hosts](https://doc.sitecore.com/sai/en/users/sitecoreai/build-digital-experiences/create-and-manage-sites/manage-sites.html#manage-hosts)
+2. In **Strategy → Brand context**, select the site and start analysis. With **Website URL** as the source, use the directly accessible English homepage at `/en`. Review the generated business facts and audience details. An organization administrator or owner starts the analysis. [Brand Context](https://doc.sitecore.com/sai/en/users/sitecoreai/brand-context.html)
+3. In **Design → Brand kits → Signal & Desk → Knowledge**, upload the [bilingual brand guide](brand-kit/signal-desk-brand-guide.pdf) and confirm the upload. Choose **Process all changes**, select **Yes, try to populate sections**, and start processing. Once it shows **Published**, review the generated glossary and localization guidance against the [editable guide](brand-kit/signal-desk-brand-guide.md). [Manage Brand Kit sources](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/brand-kits/manage-a-brand-kit-and-its-sources.html#add-a-source-to-your-brand-kit)
+4. Assign the published kit in **Channels → Signal & Desk → Dashboard → Localization → Configuration → Brand kit** and save. Verify that an English-to-Spanish translation retains the brand name and uses the approved terms. [Assign a Brand Kit](https://doc.sitecore.com/sai/en/users/sitecoreai/ai-capabilities-in-sitecoreai/assign-a-brand-kit-to-a-site.html)
 
 ## Demo backlog
 

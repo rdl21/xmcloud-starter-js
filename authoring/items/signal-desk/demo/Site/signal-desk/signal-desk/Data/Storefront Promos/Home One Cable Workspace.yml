@@ -1,0 +1,50 @@
+---
+ID: "2dab2ced-85df-4037-9d39-075fbac81fd9"
+Parent: "e8b265b2-b46e-432f-9ccb-a119cfc2b1f9"
+Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Storefront Promos/Home One Cable Workspace"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Set up a one-cable workspace"
+    - ID: "9617084f-d988-4adc-a403-4544e9347f3c"
+      Hint: PromoBody
+      Value: "<p>Keep your display and peripherals connected through a dock. Before choosing one, check what your laptop’s USB-C port supports for video and charging.</p>"
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Walnut desk with a monitor, keyboard, and graphite headphones\" />"
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: "olive"
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: "<link text=\"Read the setup guide\" linktype=\"internal\" id=\"{009AC2C2-E4E8-418A-A912-96DA259538E0}\" />"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Prepara un escritorio con un solo cable"
+    - ID: "9617084f-d988-4adc-a403-4544e9347f3c"
+      Hint: PromoBody
+      Value: "<p>Conecta la pantalla y los periféricos a través de una base. Antes de elegirla, comprueba si el puerto USB-C del portátil admite vídeo y carga.</p>"
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Escritorio de nogal con monitor, teclado y auriculares de color grafito\" />"
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: "olive"
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: "<link text=\"Leer la guía de configuración\" linktype=\"internal\" id=\"{009AC2C2-E4E8-418A-A912-96DA259538E0}\" />"

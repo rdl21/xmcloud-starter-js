@@ -1,83 +1,85 @@
----
-ID: 2cb05b5a-bfbf-4359-8aa2-427fcaa67375
-Parent: 4b38edb7-9f28-4828-8b1d-1e543e998797
-Template: a0886284-50e2-4612-aa41-1048547d18ef
-Path: /sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/small-space-workstation
+﻿---
+ID: "2cb05b5a-bfbf-4359-8aa2-427fcaa67375"
+Parent: "4b38edb7-9f28-4828-8b1d-1e543e998797"
+Template: "a0886284-50e2-4612-aa41-1048547d18ef"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/small-space-workstation"
 SharedFields:
-- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |
     <r>
-      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
     </r>
 Languages:
 - Language: en
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
     Value: Plan a workstation for a small room
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-small-space-workstation
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Plan a workstation for a small room
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Measure usable depth and clear space before choosing desk equipment.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Plan a workstation for a small room
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Measure usable depth and clear space before choosing desk equipment.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Plan a workstation for a small room
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-small-space-workstation"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Measure the depth you can actually use once the chair is pulled out and outlets are accessible. Sketch where the laptop, monitor, and keyboard will go. Leave enough room to open drawers and to reach any switches you use daily.</p>
         <p>If you add a monitor arm, check whether the clamp fits the desk and whether it can move without hitting the wall. Use removable tape to mark the footprint before buying. For a shared room, leave one clear surface so the workspace can be put away at night.</p>
         <p>Try the layout with the items you use daily before committing to shelves or mounts. Check whether you can open the laptop, plug in the charger, and put a notebook down without moving the keyboard first. If the room serves another purpose after work, give cables and accessories one easy-to-reach place to go.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Plan a workstation for a small room
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Measure usable depth and clear space before choosing desk equipment.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Compact workstation tucked into an apartment corner with wall shelves and a single plant
-- Language: es-ES
+- Language: "es-ES"
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
     Value: Planifica un puesto de trabajo en una habitación pequeña
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-small-space-workstation
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Planifica un puesto de trabajo en una habitación pequeña
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Mide el fondo útil y el espacio libre antes de elegir el equipo.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Planifica un puesto de trabajo en una habitación pequeña
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Mide el fondo útil y el espacio libre antes de elegir el equipo.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Planifica un puesto de trabajo en una habitación pequeña
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-small-space-workstation"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Mide el fondo disponible con la silla retirada y los enchufes accesibles. Dibuja dónde irán el portátil, el monitor y el teclado. Deja espacio para abrir cajones y acceder a los interruptores que uses cada día.</p>
         <p>Si instalas un brazo para el monitor, comprueba que la abrazadera encaje en la mesa y que pueda moverse sin tocar la pared. Marca el espacio con cinta removible antes de comprar. En una habitación compartida, reserva una superficie libre para poder recoger el equipo por la noche.</p>
         <p>Prueba la distribución con los objetos que utilizas a diario antes de instalar baldas o soportes. Comprueba si puedes abrir el portátil, conectar el cargador y colocar un cuaderno sin mover antes el teclado. Si la habitación tiene otro uso al terminar la jornada, reserva un lugar accesible donde guardar los cables y accesorios.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Planifica un puesto de trabajo en una habitación pequeña
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Mide el fondo útil y el espacio libre antes de elegir el equipo.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Puesto de trabajo compacto en un rincón de un piso con estantes y una planta

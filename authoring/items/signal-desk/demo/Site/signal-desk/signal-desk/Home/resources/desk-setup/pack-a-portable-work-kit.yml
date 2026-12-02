@@ -1,83 +1,85 @@
----
-ID: 983878bb-66df-4a30-8557-acb1538fe26d
-Parent: 4b38edb7-9f28-4828-8b1d-1e543e998797
-Template: a0886284-50e2-4612-aa41-1048547d18ef
-Path: /sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/pack-a-portable-work-kit
+﻿---
+ID: "983878bb-66df-4a30-8557-acb1538fe26d"
+Parent: "4b38edb7-9f28-4828-8b1d-1e543e998797"
+Template: "a0886284-50e2-4612-aa41-1048547d18ef"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/pack-a-portable-work-kit"
 SharedFields:
-- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |
     <r>
-      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
     </r>
 Languages:
 - Language: en
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
     Value: Pack a portable work kit for shared spaces
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-remote-work-travel-kit
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Pack a portable work kit for shared spaces
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Bring the adapters and audio gear you can test before leaving.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Pack a portable work kit for shared spaces
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Bring the adapters and audio gear you can test before leaving.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Pack a portable work kit for shared spaces
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-remote-work-travel-kit"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Start with your laptop, its charger, and compact headphones. Add a travel hub only for ports you expect to need. If you are presenting, test the exact video cable and adapter with the laptop in advance and keep them together in one pouch.</p>
         <p>Rehearse a five-minute call on battery power and verify that the microphone, camera, and sharing controls work. Download the files you need to present so a slow guest network does not stop the meeting.</p>
         <p>Pack the kit the night before and test it away from your usual desk. Try a video call on battery, then connect a display using only the adapters in your bag. Keep the items you reach for first in the same pocket and remove anything you carried three times without using.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Pack a portable work kit for shared spaces
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Bring the adapters and audio gear you can test before leaving.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Open work bag with portable office supplies on a train table
-- Language: es-ES
+- Language: "es-ES"
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
     Value: Prepara un kit de trabajo portátil para espacios compartidos
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-remote-work-travel-kit
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Prepara un kit de trabajo portátil para espacios compartidos
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Lleva adaptadores y equipo de audio que puedas probar antes de salir.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Prepara un kit de trabajo portátil para espacios compartidos
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Lleva adaptadores y equipo de audio que puedas probar antes de salir.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Prepara un kit de trabajo portátil para espacios compartidos
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-remote-work-travel-kit"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Empieza por el portátil, su cargador y unos auriculares compactos. Añade un adaptador de viaje para los puertos que vayas a necesitar. Si tienes que presentar, prueba antes el cable de vídeo y el adaptador con tu portátil y guárdalos juntos.</p>
         <p>Ensaya una llamada de cinco minutos con la batería y comprueba el micrófono, la cámara y las opciones para compartir pantalla. Descarga los archivos de la presentación para poder continuar si la red de invitados va lenta.</p>
         <p>Prepara el kit la noche anterior y pruébalo lejos de tu escritorio habitual. Haz una videollamada con la batería y luego conecta una pantalla usando solo los adaptadores de la bolsa. Guarda siempre en el mismo bolsillo lo que utilizas primero y retira aquello que hayas llevado tres veces sin usarlo.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Prepara un kit de trabajo portátil para espacios compartidos
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Lleva adaptadores y equipo de audio que puedas probar antes de salir.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Bolsa abierta con material de oficina portátil sobre una mesa de tren

@@ -1,0 +1,32 @@
+---
+ID: "c96e35b9-9145-489b-8774-103c22c0354d"
+Parent: "610b6a62-bcaa-412c-ac6f-30382dd50bcb"
+Template: "d75cc3fb-ef71-4163-aa5d-63a743717e02"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/FAQ Questions/Shared Desk or Meeting Room"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "ab7e01b8-2656-4807-8314-e26fb839f74a"
+      Hint: Question
+      Value: "Where should I start when equipping a shared desk or meeting room?"
+    - ID: "14cead70-9224-4f90-a912-950e35d0b04b"
+      Hint: Answer
+      Value: "<p>Start with one pilot desk or room. List the equipment you need, check the connections, and test the setup before repeating it. For a meeting room, include someone joining remotely in the test call.</p>"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "ab7e01b8-2656-4807-8314-e26fb839f74a"
+      Hint: Question
+      Value: "¿Por dónde empiezo para equipar un escritorio compartido o una sala de reuniones?"
+    - ID: "14cead70-9224-4f90-a912-950e35d0b04b"
+      Hint: Answer
+      Value: "<p>Empieza con un escritorio o una sala piloto. Haz una lista del equipo, comprueba las conexiones y prueba la configuración antes de repetirla. Si preparas una sala, pide a alguien que se conecte a distancia durante la llamada de prueba.</p>"

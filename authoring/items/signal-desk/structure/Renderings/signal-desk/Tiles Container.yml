@@ -1,4 +1,4 @@
----
+﻿---
 ID: "e4c69824-43c4-46df-9347-de4c8b4af1a3"
 Parent: "62c6d932-cb3d-4c33-816c-00eb7857ccae"
 Template: "04646a89-996f-4ee7-878a-ffdbf1f0ef0d"
@@ -6,22 +6,25 @@ Path: "/sitecore/layout/Renderings/Project/signal-desk/Tiles Container"
 SharedFields:
 - ID: "037fe404-dd19-4bf7-8e30-4dadf68b27b0"
   Hint: componentName
-  Value: "TilesContainer"
+  Value: TilesContainer
 - ID: "069a8361-b1cd-437c-8c32-a3be78941446"
   Hint: Placeholders
   Value: "{66FAC305-1CC7-4134-AF08-82624F709FF1}"
-- ID: "a77e8568-1ab3-44f1-a664-b7c37ec7810d"
-  Hint: Parameters Template
-  Value: "{D0B7659E-7CB0-4B60-A914-045BEFCEB7B4}"
-- ID: "e829c217-5e94-4306-9c48-2634b094fdc2"
-  Hint: OtherProperties
-  Value: "IsRenderingsWithDynamicPlaceholders=true&UsePlaceholderDatasourceContext=true"
 - ID: "1a7c85e5-dc0b-490d-9187-bb1dbcb4c72f"
   Hint: Datasource Template
   Value: "/sitecore/templates/Project/signal-desk/Tiles Container"
+- ID: "a77e8568-1ab3-44f1-a664-b7c37ec7810d"
+  Hint: Parameters Template
+  Value: "{D0B7659E-7CB0-4B60-A914-045BEFCEB7B4}"
 - ID: "b5b27af1-25ef-405c-87ce-369b3a004016"
   Hint: Datasource Location
   Value: "/sitecore/content/signal-desk/signal-desk/Data/Tile Sections"
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "389d0e6e-1037-440c-8fca-5ca0f8bfd0bf"
+- ID: "e829c217-5e94-4306-9c48-2634b094fdc2"
+  Hint: OtherProperties
+  Value: IsRenderingsWithDynamicPlaceholders=true&UsePlaceholderDatasourceContext=true
 Languages:
 - Language: en
   Versions:
@@ -29,11 +32,31 @@ Languages:
     Fields:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
-      Value: "20261201T200000Z"
-- Language: es-ES
+      Value: 20261201T200000Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "2835f81a-c968-466f-bc4d-4c88a3632ae6"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261201T155333Z
+- Language: "es-ES"
   Versions:
   - Version: 1
     Fields:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
-      Value: "20261201T200000Z"
+      Value: 20261201T200000Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "1e4141bf-538e-436a-b34d-ccc603275219"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261201T155333Z

@@ -1,83 +1,85 @@
----
-ID: 29958524-f974-499f-be56-adbfa2677785
-Parent: 543f20d6-14cd-4610-91e3-90fa4a84899d
-Template: a0886284-50e2-4612-aa41-1048547d18ef
-Path: /sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms/plan-a-meeting-room-equipment-pilot
+﻿---
+ID: "29958524-f974-499f-be56-adbfa2677785"
+Parent: "543f20d6-14cd-4610-91e3-90fa4a84899d"
+Template: "a0886284-50e2-4612-aa41-1048547d18ef"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms/plan-a-meeting-room-equipment-pilot"
 SharedFields:
-- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |
     <r>
-      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
     </r>
 Languages:
 - Language: en
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
-    Value: Plan a meeting-room equipment pilot
+    Value: "Plan a meeting-room equipment pilot"
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-procurement-workbench
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Plan a meeting-room equipment pilot
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Compare equipment against a repeatable set of tasks before buying for multiple rooms.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Plan a meeting-room equipment pilot
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Compare equipment against a repeatable set of tasks before buying for multiple rooms.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Plan a meeting-room equipment pilot"
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-procurement-workbench"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Choose two real rooms with different constraints, such as a room with hard walls and a room with a large window. Set the same tasks for each equipment option, including joining a call, sharing a laptop screen and hearing someone at the back. Record failures and setup time.</p>
         <p>Evaluate all the pieces a team will need, including mounts, power, cables, and spares. Keep the scoring notes and the exact model numbers in one place. Roll out to a small group of rooms first and fix recurring problems before ordering in volume.</p>
         <p>Include both a regular host and someone who has never used the room in the pilot. Give them the same meeting invitation and ask them to join without help. Compare time to join with the quality of the remote experience, and use the results to decide what needs clearer instructions and what needs different equipment.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Plan a meeting-room equipment pilot"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Compare equipment against a repeatable set of tasks before buying for multiple rooms.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Two colleagues reviewing sample workspace equipment and blank swatch cards at a table
-- Language: es-ES
+- Language: "es-ES"
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
     Value: Planifica una prueba piloto de equipamiento para salas
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-procurement-workbench
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Planifica una prueba piloto de equipamiento para salas
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Compara el equipo con las mismas tareas antes de comprar para varias salas.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Planifica una prueba piloto de equipamiento para salas
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Compara el equipo con las mismas tareas antes de comprar para varias salas.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Planifica una prueba piloto de equipamiento para salas
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-procurement-workbench"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Elige dos salas con condiciones distintas, por ejemplo una con paredes duras y otra con una ventana grande. Evalúa cada opción con las mismas tareas: entrar en una llamada, compartir la pantalla y escuchar a alguien al fondo. Registra los fallos y el tiempo de configuración.</p>
         <p>Revisa todo lo que necesitará el equipo, incluidos los soportes, la alimentación, los cables y los repuestos. Guarda juntos los resultados y los números exactos de los modelos. Instala el equipo en un primer grupo de salas y resuelve los problemas repetidos antes de comprar en volumen.</p>
         <p>Incluye en la prueba a un anfitrión habitual y a una persona que nunca haya usado la sala. Envíales la misma invitación y pídeles que se conecten sin ayuda. Compara el tiempo que tardan en entrar con la calidad de la experiencia en remoto. Así podrás decidir qué se resuelve con mejores instrucciones y qué requiere otro equipo.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Planifica una prueba piloto de equipamiento para salas
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Compara el equipo con las mismas tareas antes de comprar para varias salas.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Dos personas revisan muestras de equipamiento y tarjetas de materiales sobre una mesa

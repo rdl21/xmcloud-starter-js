@@ -1,0 +1,32 @@
+---
+ID: "6d1a7bbf-7d79-4550-b665-c7c7398b3111"
+Parent: "610b6a62-bcaa-412c-ac6f-30382dd50bcb"
+Template: "d75cc3fb-ef71-4163-aa5d-63a743717e02"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/FAQ Questions/Setup Guides"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "ab7e01b8-2656-4807-8314-e26fb839f74a"
+      Hint: Question
+      Value: "Where can I find setup guides and checklists?"
+    - ID: "14cead70-9224-4f90-a912-950e35d0b04b"
+      Hint: Answer
+      Value: "<p>Browse <a href=\"/en/resources\">Resources</a> for advice on one-cable desks and hybrid meeting rooms, including downloadable checklists.</p>"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "ab7e01b8-2656-4807-8314-e26fb839f74a"
+      Hint: Question
+      Value: "¿Dónde puedo encontrar guías de configuración y listas de comprobación?"
+    - ID: "14cead70-9224-4f90-a912-950e35d0b04b"
+      Hint: Answer
+      Value: "<p>Visita <a href=\"/es/resources\">Recursos</a> para encontrar consejos sobre escritorios con un solo cable y salas de reuniones híbridas, además de listas de comprobación descargables.</p>"

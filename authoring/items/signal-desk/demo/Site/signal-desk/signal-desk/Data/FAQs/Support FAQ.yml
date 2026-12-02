@@ -1,0 +1,26 @@
+---
+ID: "2fc7bcac-d80a-4863-a6bf-f1498a9bf2e6"
+Parent: "3d698968-6fcb-415e-93b0-2ad25af4572b"
+Template: "9eab8c00-b21c-4853-b1a2-2c0517b73a83"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/FAQs/Support FAQ"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "4701d49f-1569-4143-b152-f5854c85af9c"
+      Hint: Heading
+      Value: "Frequently asked questions"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "4701d49f-1569-4143-b152-f5854c85af9c"
+      Hint: Heading
+      Value: "Preguntas frecuentes"

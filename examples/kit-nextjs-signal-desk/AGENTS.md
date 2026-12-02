@@ -26,6 +26,8 @@ Use [demo/SETUP.md](demo/SETUP.md) as the entry point for a new environment. Upd
 
 Start a new setup with the [accounts and MCP servers checklist](demo/SETUP.md#accounts-and-mcp-servers). Tell the user which account or tenant access is needed before setup, including the Auth0 administrator account. Verify each connection against the intended demo environment before creating resources.
 
+For Brand Context work, follow the [Signal & Desk setup workflow](demo/SETUP.md#configure-brand-context-and-the-brand-kit). Verify the context name, source, and file contents through Marketer MCP after edits in SitecoreAI.
+
 ## Demo accounts
 
 Keep demo account facts in [Auth0 user metadata](demo/DEMO-ACCOUNTS.md). Verify the read-only account page after a fresh sign-in. Buyer roles control access to business quoting. Configure promotional audiences in SitecoreAI from tracked behavior and approved profile traits.
@@ -46,6 +48,10 @@ Scope storefront element defaults to `.signal-desk-storefront` and apply button 
 
 Register new Page Builder renderings in the site's Signal Desk category under Available Renderings and allow them in the intended placeholder settings. Keep the grouping checkbox enabled on the parent Available Renderings item. Verify that the category appears and that the rendering can be added in English and Spanish.
 
+Use the shared Storefront Promos datasource for Promo Tile, Promo Row, and Call to Action. Keep Action available in Page Builder and show the public button only when it has a destination. Verify both languages and the empty Action example on For business.
+
+Use the FAQ rendering in Main or Footer for a reusable question group. Keep the Support FAQ first in Main so the footer link lands before the support form. Store the localized heading under Data → FAQs and each question and rich-text answer under Data → FAQ Questions. Use the nested FAQ Questions placeholder to manage order and membership. Preview both languages and check that each public disclosure opens with the keyboard.
+
 Use the collection-provisioned `Project/signal-desk` folders for custom rendering definitions, templates, and placeholder settings. Register the three root settings in the Signal & Desk Storefront Layout. Preserve item IDs when reorganizing presentation definitions so existing layouts and template references still resolve.
 
 Use `readCatalogProduct` for server-side product details cached by SKU and locale. Set `CONTENT_HUB_PRODUCT_CACHE_SECONDS` on the rendering host to control revalidation. Keep availability and cart calculations outside this cache. Verify that repeat requests for the same SKU and locale reuse the cached lookup.
@@ -54,6 +60,8 @@ Use `SitePageLink` for shared navigation to CMS pages. In Page Builder Edit mode
 
 Use `getShopPage` to resolve up to 12 cards per request, with the same category filter for the first and subsequent requests. Keep search and sitemap queries lightweight. Connected products use public Content Hub master renditions. Verify pagination, category resets, and the reserved image slot for a product without a public rendition.
 
-Use the shared server search in `src/lib/search.ts` for the modal and results page. The full results page uses 10 matches per page after applying the result type filter. An empty form submission browses the selected locale, and the modal shows up to four typeahead matches. Verify a real index response using the API's `source` field. Keep published DAM worksheet discovery in the sitemap and follow the [search setup guide](demo/SETUP.md#configure-the-storefront-search-source).
+Use the shared server search in `src/lib/search.ts` for the modal and results page. The full results page uses 10 matches per page after applying the result type filter. An empty form submission browses the selected locale, and the modal shows up to four typeahead matches. Use `readCatalogProductImages` to fill missing product thumbnails by SKU for the visible results in a single batch. Verify a real index response using the API's `source` field and compare missing indexed thumbnails with the public DAM previews on Shop. Keep published DAM worksheet discovery in the sitemap and follow the [search setup guide](demo/SETUP.md#configure-the-storefront-search-source).
+
+When the DAM Documents push source is configured, preserve the primary source's ranking in All results and append PDFs from the push source. Query the push source alone for the Documents filter. Seed it with `npm run search:seed-documents` using [the setup guide](demo/SETUP.md#seed-the-dam-documents-push-source).
 
 Reuse the shared Sitecore Product Details page and the common `/{locale}/shop/{sku}/{display-name-slug}` path builder. Content Hub owns product facts. Store editorial product and article selections on rendering datasource items so authors can change them in the Page Builder Content tab. Verify each card resolves its reference in both languages. Use `signal-desk-header`, `signal-desk-main`, and `signal-desk-footer` for the storefront roots. Verify the editor chrome and test component insertion in Page Builder. See the [Page Builder workflow](README.md#page-builder-demo-component-catalog).

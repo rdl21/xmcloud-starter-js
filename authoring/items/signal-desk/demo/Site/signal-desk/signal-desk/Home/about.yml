@@ -1,4 +1,4 @@
----
+﻿---
 ID: "b8060ca2-4f0c-432d-9535-a160fb726fc1"
 Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
 Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
@@ -8,10 +8,24 @@ SharedFields:
   Hint: __Renderings
   Value: |
     <r>
-      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}">
-        <r uid="{0A5D5349-BEAE-4FF2-BE07-15A33A7BCEFF}" ds="{56B2BEB2-7BEA-4E12-9121-D7862A4D6FB0}" id="{86D4978C-DA8A-4FFC-96EA-A2B300E9CED0}" ph="signal-desk-main" />
-        <r uid="{8E10046C-0B74-402E-9F38-D68671F45504}" ds="{4879796A-2C3D-494E-B582-E574C38873CA}" id="{86D4978C-DA8A-4FFC-96EA-A2B300E9CED0}" ph="signal-desk-main" />
-        <r uid="{70035B46-4B82-4C0C-90E4-5AB8D674A27A}" ds="{6BDA2162-3338-4DC6-90BF-6FBA3C4EEDE3}" id="{86D4978C-DA8A-4FFC-96EA-A2B300E9CED0}" ph="signal-desk-main" />
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}">
+        <r
+          uid="{0A5D5349-BEAE-4FF2-BE07-15A33A7BCEFF}"
+          ds="{56B2BEB2-7BEA-4E12-9121-D7862A4D6FB0}"
+          id="{86D4978C-DA8A-4FFC-96EA-A2B300E9CED0}"
+          ph="signal-desk-main" />
+        <r
+          uid="{8E10046C-0B74-402E-9F38-D68671F45504}"
+          ds="{4879796A-2C3D-494E-B582-E574C38873CA}"
+          id="{86D4978C-DA8A-4FFC-96EA-A2B300E9CED0}"
+          ph="signal-desk-main" />
+        <r
+          uid="{70035B46-4B82-4C0C-90E4-5AB8D674A27A}"
+          ds="{6BDA2162-3338-4DC6-90BF-6FBA3C4EEDE3}"
+          id="{86D4978C-DA8A-4FFC-96EA-A2B300E9CED0}"
+          ph="signal-desk-main" />
       </d>
     </r>
 Languages:
@@ -19,53 +33,73 @@ Languages:
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
-    Value: "About"
+    Value: About
   Versions:
   - Version: 1
     Fields:
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Explore the story behind Signal & Desk, a workspace equipment demo with audio, USB-C docks, meeting room gear, and practical setup guides."
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
-      Value: "20261201T200000Z"
+      Value: 20261201T200000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: About Signal & Desk
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
-      Value: "About Signal & Desk"
+      Value: About Signal & Desk
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "33897a69-ae14-48d2-99c3-dd327d281f4f"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
     - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
       Hint: Summary
       Value: "We help people choose equipment that works together, from a one-cable home desk to a hybrid meeting room."
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261201T172327Z
     - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
       Hint: Image
       Value: |
         <image src="https://signal-desk-dam.sitecoresandbox.cloud/api/public/content/signal-desk-team-outside-studio" dam-id="37980" dam-content-type="Image" alt="The Signal &amp; Desk team laughing together outside the studio" />
-    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
-      Hint: SeoTitle
-      Value: "About Signal & Desk"
-    - ID: "11244a22-8e87-442d-937d-766399d8c102"
-      Hint: SeoDescription
-      Value: "Explore the story behind Signal & Desk, a workspace equipment demo with audio, USB-C docks, meeting room gear, and practical setup guides."
-- Language: es-ES
+- Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
-    Value: "Nosotros"
+    Value: Nosotros
   Versions:
   - Version: 1
     Fields:
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Conoce la historia de Signal & Desk, una tienda de demostración con audio, bases USB-C, equipos para reuniones y guías de instalación."
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
-      Value: "20261201T200000Z"
+      Value: 20261201T200000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Sobre Signal & Desk
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
-      Value: "Sobre Signal & Desk"
+      Value: Sobre Signal & Desk
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "65babbee-3a5c-4d27-af8b-0666f0323940"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
     - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
       Hint: Summary
-      Value: "Te ayudamos a elegir equipos que funcionan juntos, desde un escritorio en casa con un solo cable hasta una sala de reuniones híbrida."
+      Value: Te ayudamos a elegir equipos que funcionan juntos, desde un escritorio en casa con un solo cable hasta una sala de reuniones híbrida.
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261201T172327Z
     - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
       Hint: Image
       Value: |
         <image src="https://signal-desk-dam.sitecoresandbox.cloud/api/public/content/signal-desk-team-outside-studio" dam-id="37980" dam-content-type="Image" alt="El equipo de Signal &amp; Desk ríe junto frente al estudio" />
-    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
-      Hint: SeoTitle
-      Value: "Sobre Signal & Desk"
-    - ID: "11244a22-8e87-442d-937d-766399d8c102"
-      Hint: SeoDescription
-      Value: "Conoce la historia de Signal & Desk, una tienda de demostración con audio, bases USB-C, equipos para reuniones y guías de instalación."
