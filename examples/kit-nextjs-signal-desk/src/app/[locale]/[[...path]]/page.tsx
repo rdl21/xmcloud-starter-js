@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AppPlaceholder, RichText, Text } from '@sitecore-content-sdk/nextjs';
+import { AppPlaceholder, CdpHelper, RichText, Text } from '@sitecore-content-sdk/nextjs';
 import { NavigationLink } from '../../../components/storefront/NavigationLink';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';
@@ -24,6 +24,7 @@ import { getCmsPage, getCmsPreview, getGuideKind, getGuideTree, getHeroFields, g
 import { findMatches } from '../../../lib/search';
 import { storefrontComponents } from '../../../lib/storefront-renderings';
 import { editCart, requestQuote } from '../actions';
+import sitecoreConfig from '../../../../sitecore.config';
 
 type PageProps = {
   params: Promise<{ locale: string; path?: string[] }>;
@@ -194,6 +195,17 @@ export default async function Page({ params, searchParams }: PageProps) {
     cta: t.feature, href: link('shop'),
   };
   const layoutRoute = page?.layout.sitecore.route;
+  const cmsLanguage = layoutRoute?.itemLanguage || sitecoreLanguages[locale];
+  const cmsPageView = layoutRoute?.itemId ? {
+    page: layoutRoute.name,
+    language: cmsLanguage,
+    pageVariantId: CdpHelper.getPageVariantId(
+      layoutRoute.itemId,
+      cmsLanguage,
+      page?.layout.sitecore.context.variantId as string ?? '',
+      sitecoreConfig?.personalize?.scope,
+    ),
+  } : undefined;
   const renderPlaceholder = (region: 'header' | 'main' | 'footer') => {
     if (!layoutRoute || !page) return null;
     const key = `signal-desk-${region}`;
@@ -349,7 +361,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       </section>{primaryContent}</>}
       {slug !== '' && bottomContent}
       {!preview && <DemoAnalytics locale={locale} page={slug || 'home'} visitorId={visitorId}
-        traits={traits} signal={signal} sku={product?.sku} />}
+        cmsPageView={cmsPageView} traits={traits} signal={signal} sku={product?.sku} />}
     </Storefront>
   );
   const hasForm = layoutRoute && Object.values(layoutRoute.placeholders).some((region) =>

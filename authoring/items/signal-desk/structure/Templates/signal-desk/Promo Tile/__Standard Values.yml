@@ -1,0 +1,52 @@
+﻿---
+ID: "8763fae0-ad10-4e78-9bdb-d88ac0dc8169"
+Parent: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Path: "/sitecore/templates/Project/signal-desk/Promo Tile/__Standard Values"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261202T185032Z
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: default
+    - ID: "70cf446f-fa9c-4e84-9c1c-3af0efa19f80"
+      Hint: PromoImageSide
+      Value: right
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "635a2544-dd4b-406f-a891-ccbd68d5276c"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261202T185032Z
+- Language: "es-ES"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261202T185032Z
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: default
+    - ID: "70cf446f-fa9c-4e84-9c1c-3af0efa19f80"
+      Hint: PromoImageSide
+      Value: right
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "3551b8a9-a542-4329-a5c0-8a2442a2a16b"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261202T185032Z

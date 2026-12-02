@@ -218,6 +218,29 @@ For an existing Brand Context, verify the name and source with `list_brand_conte
 3. In **Design → Brand kits → Signal & Desk → Knowledge**, upload the [bilingual brand guide](brand-kit/signal-desk-brand-guide.pdf) and confirm the upload. Choose **Process all changes**, select **Yes, try to populate sections**, and start processing. Once it shows **Published**, review the generated glossary and localization guidance against the [editable guide](brand-kit/signal-desk-brand-guide.md). [Manage Brand Kit sources](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/brand-kits/manage-a-brand-kit-and-its-sources.html#add-a-source-to-your-brand-kit)
 4. Assign the published kit in **Channels → Signal & Desk → Dashboard → Localization → Configuration → Brand kit** and save. Verify that an English-to-Spanish translation retains the brand name and uses the approved terms. [Assign a Brand Kit](https://doc.sitecore.com/sai/en/users/sitecoreai/ai-capabilities-in-sitecoreai/assign-a-brand-kit-to-a-site.html)
 
+### Import the Auth0 demo profiles
+
+Seed the four [demo accounts](DEMO-ACCOUNTS.md) first. Publish optional String extensions `account_type`, `workspace`, and `age_band` in **Optimization → Profile schema**. Confirm that **Identity rules** recognizes `SignalDeskAuth0`. Use the same `AUTH0_DOMAIN` value as the storefront so each import uses the same opaque account ID as sign-in.
+
+Run the importer from the storefront directory with Node.js 24. Set these values in its process environment.
+
+| Variable | Value |
+| --- | --- |
+| `AUTH0_DOMAIN` | The storefront's Auth0 domain. |
+| `AUTH0_MANAGEMENT_DOMAIN` | Optional Management API hostname if it differs from the storefront domain. |
+| `AUTH0_DEMO_CONNECTION` | The Auth0 database connection where the four demo users were seeded. |
+| `AUTH0_DEMO_EMAIL_DOMAIN` | Optional seed email domain. Defaults to `example.com`. |
+| `AUTH0_MANAGEMENT_ACCESS_TOKEN` | A short-lived Management API token authorized to look up users by email and list their assigned roles. |
+| `SITECORE_PROFILE_IMPORT_ENDPOINT` | The API endpoint shown under **Optimization → Profile import → Credentials**. Required for `--push`. |
+| `SITECORE_PROFILE_IMPORT_API_KEY` | A dedicated Profile Import credential. Required for `--push`. |
+
+```powershell
+node scripts/seed-demo-profiles.mjs
+node scripts/seed-demo-profiles.mjs --push
+```
+
+The first command prints the JSONL batch for review. It contains the opaque identifier, account type, workspace, and age band. The second command submits an upsert. Under **Profile import → Uploads**, find the batch ID and confirm that all four records completed successfully. Inspect a known profile and sign in with its demo account to verify identity matching. On later runs the script reads fresh Auth0 metadata and recalculates the band using the current UTC date. For a recurring refresh, supply a fresh Management API token each run, run one batch at a time, and check the final batch result. [Profile Import API](https://doc.sitecore.com/sai/en/developers/sitecoreai/profile-import/profile-import-api.html)
+
 ## Demo backlog
 
 - [ ] **Support and Contact forms.** Add separate English and Spanish Sitecore Forms to the existing Support and Contact pages. Give each form a localized confirmation. Capture a support category and message on Support, and an inquiry type and message on Contact. Use sample data when presenting. [Sitecore Forms](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/create-a-form.html)

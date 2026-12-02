@@ -17,12 +17,13 @@ export function readProfile(claim: unknown): Profile {
     const value = profile[key];
     return typeof value === 'string' ? value.trim().slice(0, limit) || undefined : undefined;
   };
-  const birthDate = string('birth_date', 10);
+  const birthDate = string('birth_date');
+  const birthday = birthDate && /^\d{4}-\d{2}-\d{2}$/.test(birthDate) ? new Date(birthDate) : undefined;
   const country = string('country', 2);
   const teamSize = profile.team_size;
   return {
-    birth_date: birthDate && /^\d{4}-\d{2}-\d{2}$/.test(birthDate) &&
-      !Number.isNaN(Date.parse(birthDate)) ? birthDate : undefined,
+    birth_date: birthday && !Number.isNaN(birthday.getTime()) &&
+      birthday.toISOString().slice(0, 10) === birthDate ? birthDate : undefined,
     city: string('city'),
     country: country && /^[A-Z]{2}$/.test(country) ? country : undefined,
     preferred_language: string('preferred_language', 12),
@@ -36,16 +37,16 @@ export function readProfile(claim: unknown): Profile {
   };
 }
 
-export function profileAge(birthDate?: string) {
+export function profileAge(birthDate?: string, asOf = new Date()) {
   if (!birthDate) return undefined;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = asOf.toISOString().slice(0, 10);
   if (birthDate > today) return undefined;
   const years = Number(today.slice(0, 4)) - Number(birthDate.slice(0, 4));
   return years - Number(today.slice(5) < birthDate.slice(5));
 }
 
-export function analyticsProfile(profile: Profile) {
-  const age = profileAge(profile.birth_date);
+export function analyticsProfile(profile: Profile, asOf?: Date) {
+  const age = profileAge(profile.birth_date, asOf);
   // Derive an audience signal at read time so it follows the shopper's birthday.
   const lower = age === undefined ? undefined : Math.floor(age / 10) * 10;
   return {

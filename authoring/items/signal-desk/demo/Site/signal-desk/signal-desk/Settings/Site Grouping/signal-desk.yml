@@ -37,7 +37,7 @@ SharedFields:
   Value: *
 - ID: "9eaf6dc9-b811-4cda-9edd-9697faba628a"
   Hint: POS
-  Value: "es-ES=signal-desk"
+  Value: "es-ES=signal-desk&en=signal-desk"
 - ID: "cb4e9e2e-2b66-43dc-ad3f-9caf363d28d3"
   Hint: SiteName
   Value: "signal-desk"
@@ -46,7 +46,7 @@ SharedFields:
   Value: *
 - ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
   Hint: __Shared revision
-  Value: "16e1be05-a273-444c-a196-297256d5cdae"
+  Value: "79c4bc1d-82e9-4413-b967-a8ccd7f4a1ac"
 - ID: "e5b5ccb5-17a1-429d-bd3e-6122b3216e52"
   Hint: TargetHostName
   Value: "signal-desk-zeta-olive.vercel.app"
@@ -77,14 +77,14 @@ Languages:
         sitecore\ruben.deleon@sitecore.com
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "b84b0cdc-1a3e-42ee-8879-4850ddb67ba5"
+      Value: "c19e1b45-72ce-4063-a5a8-2c8f81a575f2"
     - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
       Hint: __Updated by
       Value: |
         sitecore\ruben.deleon@sitecore.com
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
-      Value: 20261202T012715Z
+      Value: 20261202T155032Z
 - Language: "es-ES"
   Versions:
   - Version: 1

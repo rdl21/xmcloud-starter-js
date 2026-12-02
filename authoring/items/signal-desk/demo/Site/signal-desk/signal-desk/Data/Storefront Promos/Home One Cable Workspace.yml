@@ -1,4 +1,4 @@
----
+﻿---
 ID: "2dab2ced-85df-4037-9d39-075fbac81fd9"
 Parent: "e8b265b2-b46e-432f-9ccb-a119cfc2b1f9"
 Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
@@ -8,43 +8,80 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "70cf446f-fa9c-4e84-9c1c-3af0efa19f80"
+      Hint: PromoImageSide
+      Value: right
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
-      Value: "20261202T160000Z"
+      Value: 20261202T160000Z
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: |
+        <link text="Read the setup guide" linktype="internal" id="{009AC2C2-E4E8-418A-A912-96DA259538E0}" />
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: olive
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: "Set up a one-cable workspace"
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "f0eaefc0-42e7-473f-ae4a-532af172e172"
     - ID: "9617084f-d988-4adc-a403-4544e9347f3c"
       Hint: PromoBody
-      Value: "<p>Keep your display and peripherals connected through a dock. Before choosing one, check what your laptop’s USB-C port supports for video and charging.</p>"
-    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
-      Hint: Image
-      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Walnut desk with a monitor, keyboard, and graphite headphones\" />"
-    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
-      Hint: PromoTone
-      Value: "olive"
-    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
-      Hint: Action
-      Value: "<link text=\"Read the setup guide\" linktype=\"internal\" id=\"{009AC2C2-E4E8-418A-A912-96DA259538E0}\" />"
-- Language: es-ES
+      Value: "<p>Connect your display and peripherals through a USB-C dock. Use the guide to check whether your laptop supports video and charging through the same port.</p>"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261202T134635Z
+    - ID: "1c391117-d742-4420-ab86-d3365e1fa304"
+      Hint: DamCover
+      Value: signal-desk-article-cable-management-under-desk
+    - ID: "bd103f06-90fa-40b3-b99e-320050619d7b"
+      Hint: DamCoverAlt
+      Value: Cables held in a tray under a walnut desk
+- Language: "es-ES"
   Versions:
   - Version: 1
     Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
-      Value: "20261202T160000Z"
-    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
-      Hint: Title
-      Value: "Prepara un escritorio con un solo cable"
-    - ID: "9617084f-d988-4adc-a403-4544e9347f3c"
-      Hint: PromoBody
-      Value: "<p>Conecta la pantalla y los periféricos a través de una base. Antes de elegirla, comprueba si el puerto USB-C del portátil admite vídeo y carga.</p>"
-    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
-      Hint: Image
-      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Escritorio de nogal con monitor, teclado y auriculares de color grafito\" />"
-    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
-      Hint: PromoTone
-      Value: "olive"
+      Value: 20261202T160000Z
     - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
       Hint: Action
-      Value: "<link text=\"Leer la guía de configuración\" linktype=\"internal\" id=\"{009AC2C2-E4E8-418A-A912-96DA259538E0}\" />"
+      Value: |
+        <link text="Leer la guía de configuración" linktype="internal" id="{009AC2C2-E4E8-418A-A912-96DA259538E0}" />
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: olive
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Prepara un escritorio con un solo cable
+    - ID: "70cf446f-fa9c-4e84-9c1c-3af0efa19f80"
+      Hint: PromoImageSide
+      Value: right
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "ab5e99c4-74aa-4b1f-955a-a3d0b10881e4"
+    - ID: "9617084f-d988-4adc-a403-4544e9347f3c"
+      Hint: PromoBody
+      Value: "<p>Conecta la pantalla y los perif?ricos a una base USB-C. Consulta la gu?a para comprobar si tu port?til admite v?deo y carga por el mismo puerto.</p>"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261202T184629Z
+    - ID: "1c391117-d742-4420-ab86-d3365e1fa304"
+      Hint: DamCover
+      Value: signal-desk-article-cable-management-under-desk
+    - ID: "bd103f06-90fa-40b3-b99e-320050619d7b"
+      Hint: DamCoverAlt
+      Value: Cables ordenados en una bandeja bajo un escritorio de nogal

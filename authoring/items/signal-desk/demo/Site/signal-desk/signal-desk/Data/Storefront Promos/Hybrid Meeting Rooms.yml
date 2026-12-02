@@ -8,6 +8,12 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "70cf446f-fa9c-4e84-9c1c-3af0efa19f80"
+      Hint: PromoImageSide
+      Value: right
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: default
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: "20261130T200000Z"
@@ -27,6 +33,12 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "70cf446f-fa9c-4e84-9c1c-3af0efa19f80"
+      Hint: PromoImageSide
+      Value: right
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: default
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: "20261130T200000Z"

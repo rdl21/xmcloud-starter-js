@@ -72,8 +72,8 @@ Use the commerce placeholders or the main placeholder on Home, Resources, resour
 | Component | What authors can build |
 | --- | --- |
 | **Promo Tile** | An image, headline, summary, and call to action for a product or service. |
-| **Promo Row** | A side-by-side image, heading, rich-text body, and optional CTA. Set PromoImageSide to left or right and PromoTone to paper, olive, or ink on its datasource. Use a separate datasource for each personalized offer. |
-| **Call to Action** | A compact heading, summary, and optional link. Use PromoTone to select the background. An empty Action remains editable and has no public button. |
+| **Promo Row** | A side-by-side image, heading, rich-text body, and optional CTA. On the datasource in Content mode, choose **PromoImageSide** (Left or Right) and **PromoTone** (Default, Paper, Olive, or Ink). New promo datasources preselect Right and Default. Default uses the rendering's own background. Use a separate datasource for each personalized offer. |
+| **Call to Action** | A compact heading, summary, and optional link. Choose **PromoTone** on the datasource to select the background. An empty Action remains editable and has no public button. |
 | **Promo Grid** | A responsive multi-column display. Add Promo Tiles to its nested placeholder. |
 | **Promo Carousel** | A swipeable row with navigation buttons. Add Promo Tiles to its nested placeholder. |
 | **Article Section** | An article block with a heading, optional image, and rich text for paragraphs, lists, and links. |
@@ -81,7 +81,7 @@ Use the commerce placeholders or the main placeholder on Home, Resources, resour
 
 In the datasource picker, choose a sample from **Data → Storefront Promos** or **Data → Article Sections**. The examples include desk gear, meeting-room services, a link to Resources, and a USB-C checklist, each with English and Spanish content.
 
-For business has a bilingual Promo Row, a grid with two Promo Tiles, and a Call to Action. One grid tile has an empty Action for checking the editor-only link prompt. To test personalization, use the Promo Row as the component to vary and select a different localized promo datasource for the audience variant.
+For business has a bilingual Promo Row, a grid with two Promo Tiles, and a Call to Action. One grid tile has an empty Action for checking the editor-only link prompt. To test personalization, use the Promo Row as the component to vary and select a different localized promo datasource for the audience variant. Set **PromoLabel** on the targeted datasource for the localized demo marker. For DAM photography, enter the Content Hub public link alias in **DamCover** and localized alt text in **DamCoverAlt**.
 
 The [demo content module](../../authoring/items/signal-desk/SignalDesk.DemoContent.module.json) captures the collection and its site subtree. Pull the structure and content modules with `dotnet sitecore ser pull -n <environment> -i 'SignalDesk.*'`. Commit the resulting YAML and verify a restore in a clean demo environment.
 
@@ -89,7 +89,7 @@ The [demo content module](../../authoring/items/signal-desk/SignalDesk.DemoConte
 
 - **Sitecore Search.** Configure a locale-aware content widget with the product and guide URLs. Supply its Search REST endpoint, widget ID, and server-side API key. The demo uses local matching if Search is unavailable. The current filters separate products from guides in the results.
 - **Personalization.** Define audiences and variants in SitecoreAI. Start with a resource or product browsing journey, then verify which traits and events the sandbox exposes before authoring a condition. [SitecoreAI custom conditions](https://doc.sitecore.com/sai/en/users/sitecoreai/personalize-and-test/personalize/create-a-custom-condition.html)
-- **Analytics and CDP.** Configure the public Edge context and enable demo analytics. Click the opt-in button to send page views, resource and product events, and demo conversions. The signed-in identity includes an opaque Auth0-derived identifier and broad profile traits. Birth dates, email addresses, and company names stay in the account profile.
+- **Analytics and CDP.** Configure the public Edge context and enable demo analytics. When the demo flag is enabled, page views, resource and product events, and demo conversions send automatically outside editor and preview modes. The signed-in identity includes an opaque Auth0-derived identifier and broad profile traits. Birth dates, email addresses, and company names stay in the account profile.
 - **Scrunch.** Set the public site origin to generate canonical URLs, language alternates, and a sitemap. Connect the corresponding Scrunch brand to the SitecoreAI tenant when the public hostname is available. A starter prompt is “What equipment do I need for a six-person hybrid meeting room?”
 - **Send.** Configure a demo contact list and localized welcome automation in the demo tenant. Add the cart reminder after connecting Send's subscriber identity and cart tracking.
 

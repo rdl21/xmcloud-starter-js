@@ -32,6 +32,10 @@ For Brand Context work, follow the [Signal & Desk setup workflow](demo/SETUP.md#
 
 Keep demo account facts in [Auth0 user metadata](demo/DEMO-ACCOUNTS.md). Verify the read-only account page after a fresh sign-in. Buyer roles control access to business quoting. Configure promotional audiences in SitecoreAI from tracked behavior and approved profile traits.
 
+Use the shared storefront identity and age-band helpers when importing Auth0 demo profiles. Follow the [profile import setup](demo/SETUP.md#import-the-auth0-demo-profiles) and verify the batch results and identity match after sign-in.
+
+Keep fixed presentation choices in Sitecore Droplists when the storefront consumes stable string keys. Serialize the option items with the field definitions in `SignalDesk.Structure`. Keep the item names stable and localize their display names. Verify the picker and rendered result in both languages.
+
 ## Demo inventory
 
 Keep [demo/stock-seed.json](demo/stock-seed.json) keyed by Content Hub `ProductNumber` when changing the product seed. Reuse the server-side inventory helper for availability and checkout. Verify that completed checkout deducts stock and restarting the process restores it.

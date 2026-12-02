@@ -8,6 +8,9 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "70cf446f-fa9c-4e84-9c1c-3af0efa19f80"
+      Hint: PromoImageSide
+      Value: right
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: "20261202T160000Z"
@@ -27,6 +30,9 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "70cf446f-fa9c-4e84-9c1c-3af0efa19f80"
+      Hint: PromoImageSide
+      Value: right
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: "20261202T160000Z"

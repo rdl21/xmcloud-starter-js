@@ -1,13 +1,14 @@
-import { createHash } from 'node:crypto';
 import { Auth0Client } from '@auth0/nextjs-auth0/server';
 import type { Locale } from './content';
 import { analyticsProfile, readProfile } from './profile';
+import { auth0VisitorId } from './visitor-identity';
 
 const rolesClaim = 'https://signal-desk.example/roles';
 const profileClaim = 'https://signal-desk.example/profile';
 const appBaseUrl = process.env.APP_BASE_URL;
+const auth0Domain = process.env.AUTH0_DOMAIN;
 
-export const auth = process.env.AUTH0_DOMAIN && process.env.AUTH0_CLIENT_ID &&
+export const auth = auth0Domain && process.env.AUTH0_CLIENT_ID &&
   process.env.AUTH0_CLIENT_SECRET && process.env.AUTH0_SECRET && appBaseUrl
   ? new Auth0Client({
     includeIdTokenHintInOIDCLogoutUrl: false,
@@ -25,7 +26,7 @@ export const auth = process.env.AUTH0_DOMAIN && process.env.AUTH0_CLIENT_ID &&
 
 export async function getAccount() {
   const session = await auth?.getSession();
-  if (!session) return undefined;
+  if (!session || !auth0Domain) return undefined;
 
   const roles: unknown = session.user[rolesClaim];
   return {
@@ -33,7 +34,7 @@ export async function getAccount() {
     name: session.user.name,
     email: session.user.email,
     profile: readProfile(session.user[profileClaim]),
-    visitorId: createHash('sha256').update(`${process.env.AUTH0_DOMAIN}:${session.user.sub}`).digest('hex'),
+    visitorId: auth0VisitorId(auth0Domain, session.user.sub),
   };
 }
 

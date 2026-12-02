@@ -348,6 +348,17 @@ body:has(.search-dialog[open]) { overflow: hidden; }
 .demo-promo-tone-ink { background: var(--ink); color: var(--paper); }
 .demo-promo-tone-ink .demo-promo-copy p { color: inherit; }
 .demo-promo-tone-ink :focus-visible { outline-color: var(--green); }
+.demo-promo-marked { border-inline-start: 3px solid #6c783e; }
+.demo-promo .demo-promo-label {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  background: #e7efd5;
+  color: #303b20;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
 .demo-promo-row .demo-promo-copy > div a { text-decoration: underline; }
 @media (max-width: 720px) {
   .demo-promo-row > .asset { min-height: 0; aspect-ratio: 16 / 10; }
