@@ -1,4 +1,4 @@
----
+﻿---
 ID: "124afbea-21d5-4dde-9a4b-67495b244da3"
 Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
 Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
@@ -8,58 +8,140 @@ SharedFields:
   Hint: __Renderings
   Value: |
     <r>
-      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
     </r>
 Languages:
 - Language: en
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
-    Value: "For business"
+    Value: For business
   Versions:
   - Version: 1
     Fields:
-    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
-      Hint: __Created
-      Value: "20261130T170133Z"
-    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
-      Hint: Title
-      Value: "Workspace gear for teams"
-    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
-      Hint: Summary
-      Value: "Equip a six-person hybrid meeting room with a wide-angle camera, tabletop microphone, and shared display. Standardize individual desks with USB-C docks and wireless headsets, then use a business buyer account to request a demo quote by room count."
-    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
-      Hint: SeoTitle
-      Value: "Workspace gear for teams"
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{C767547D-A030-4829-8567-6DB4C57DD548}"
+              p:before="*"
+              s:ds="{5A20DBA7-D4D2-4E9F-8E97-703791558A17}"
+              s:id="{C89F6F04-CA26-4457-8D7E-503228E44021}"
+              s:ph="signal-desk-main" />
+            <r
+              uid="{D54B745A-292F-4B6D-A7DB-91716605C620}"
+              p:after="r[@uid='{C767547D-A030-4829-8567-6DB4C57DD548}']"
+              s:id="{852B118E-0DD0-46BE-9C6C-ACA14E4685B2}"
+              s:par="DynamicPlaceholderId=1"
+              s:ph="signal-desk-main" />
+            <r
+              uid="{09FA643A-EE1E-41BD-8D72-5F7C86380B46}"
+              p:after="r[@uid='{D54B745A-292F-4B6D-A7DB-91716605C620}']"
+              s:ds="{D0F1BF7F-6E88-4187-A16E-A7BABA17589C}"
+              s:id="{BD23CA8A-EFE6-4676-BA3E-8A283E725425}"
+              s:ph="/signal-desk-main/signal-desk-promo-items-1" />
+            <r
+              uid="{E5FB3DA0-1338-47DE-A944-CE1F657BCD03}"
+              p:after="r[@uid='{09FA643A-EE1E-41BD-8D72-5F7C86380B46}']"
+              s:ds="{52EAC755-0417-43F4-8641-D2B4CAB5CE5E}"
+              s:id="{BD23CA8A-EFE6-4676-BA3E-8A283E725425}"
+              s:ph="/signal-desk-main/signal-desk-promo-items-1" />
+            <r
+              uid="{529ACF67-8754-45A7-AE4E-AA432F97E1CA}"
+              p:after="r[@uid='{E5FB3DA0-1338-47DE-A944-CE1F657BCD03}']"
+              s:ds="{D803C14C-12FB-407A-9367-043E354373F5}"
+              s:id="{A8FA3F6D-D1F0-4450-9DBE-9D2E459AE8DF}"
+              s:ph="signal-desk-main" />
+          </d>
+        </r>
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: "Equip a six-person hybrid meeting room with a wide-angle camera, tabletop microphone, and shared display. Standardize individual desks with USB-C docks and wireless headsets, then use a business buyer account to request a demo quote by room count."
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261130T170133Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Workspace gear for teams
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Workspace gear for teams
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Equip a six-person hybrid meeting room with a wide-angle camera, tabletop microphone, and shared display. Standardize individual desks with USB-C docks and wireless headsets, then use a business buyer account to request a demo quote by room count."
     - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
       Hint: Image
-      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"A walnut desk with a monitor, keyboard, and graphite headphones\" />"
-- Language: es-ES
+      Value: |
+        <image mediaid="{17D48D41-BDC2-4A28-A532-38C8D602466F}" alt="A walnut desk with a monitor, keyboard, and graphite headphones" />
+- Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
-    Value: "Para empresas"
+    Value: Para empresas
   Versions:
   - Version: 1
     Fields:
-    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
-      Hint: __Created
-      Value: "20261130T170133Z"
-    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
-      Hint: Title
-      Value: "Equipamiento de oficina para equipos"
-    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
-      Hint: Summary
-      Value: "Equipa una sala de reuniones híbrida para seis personas con una cámara gran angular, un micrófono de mesa y una pantalla compartida. Estandariza los puestos con bases USB-C y auriculares inalámbricos, y solicita un presupuesto de demostración por número de salas con una cuenta de empresa."
-    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
-      Hint: SeoTitle
-      Value: "Equipamiento de oficina para equipos"
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{C767547D-A030-4829-8567-6DB4C57DD548}"
+              p:before="*"
+              s:ds="{5A20DBA7-D4D2-4E9F-8E97-703791558A17}"
+              s:id="{C89F6F04-CA26-4457-8D7E-503228E44021}"
+              s:ph="signal-desk-main" />
+            <r
+              uid="{D54B745A-292F-4B6D-A7DB-91716605C620}"
+              p:after="r[@uid='{C767547D-A030-4829-8567-6DB4C57DD548}']"
+              s:id="{852B118E-0DD0-46BE-9C6C-ACA14E4685B2}"
+              s:par="DynamicPlaceholderId=1"
+              s:ph="signal-desk-main" />
+            <r
+              uid="{09FA643A-EE1E-41BD-8D72-5F7C86380B46}"
+              p:after="r[@uid='{D54B745A-292F-4B6D-A7DB-91716605C620}']"
+              s:ds="{D0F1BF7F-6E88-4187-A16E-A7BABA17589C}"
+              s:id="{BD23CA8A-EFE6-4676-BA3E-8A283E725425}"
+              s:ph="/signal-desk-main/signal-desk-promo-items-1" />
+            <r
+              uid="{E5FB3DA0-1338-47DE-A944-CE1F657BCD03}"
+              p:after="r[@uid='{09FA643A-EE1E-41BD-8D72-5F7C86380B46}']"
+              s:ds="{52EAC755-0417-43F4-8641-D2B4CAB5CE5E}"
+              s:id="{BD23CA8A-EFE6-4676-BA3E-8A283E725425}"
+              s:ph="/signal-desk-main/signal-desk-promo-items-1" />
+            <r
+              uid="{529ACF67-8754-45A7-AE4E-AA432F97E1CA}"
+              p:after="r[@uid='{E5FB3DA0-1338-47DE-A944-CE1F657BCD03}']"
+              s:ds="{D803C14C-12FB-407A-9367-043E354373F5}"
+              s:id="{A8FA3F6D-D1F0-4450-9DBE-9D2E459AE8DF}"
+              s:ph="signal-desk-main" />
+          </d>
+        </r>
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: "Equipa una sala de reuniones híbrida para seis personas con una cámara gran angular, un micrófono de mesa y una pantalla compartida. Estandariza los puestos con bases USB-C y auriculares inalámbricos, y solicita un presupuesto de demostración por número de salas con una cuenta de empresa."
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261130T170133Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Equipamiento de oficina para equipos
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Equipamiento de oficina para equipos
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Equipa una sala de reuniones híbrida para seis personas con una cámara gran angular, un micrófono de mesa y una pantalla compartida. Estandariza los puestos con bases USB-C y auriculares inalámbricos, y solicita un presupuesto de demostración por número de salas con una cuenta de empresa."
     - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
       Hint: Image
-      Value: "<image mediaid=\"{17D48D41-BDC2-4A28-A532-38C8D602466F}\" alt=\"Escritorio de nogal con monitor, teclado y auriculares de color grafito\" />"
+      Value: |
+        <image mediaid="{17D48D41-BDC2-4A28-A532-38C8D602466F}" alt="Escritorio de nogal con monitor, teclado y auriculares de color grafito" />

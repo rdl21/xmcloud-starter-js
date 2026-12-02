@@ -1,4 +1,4 @@
----
+﻿---
 ID: "84886fce-33fa-4dbd-8fad-998d221e2dcc"
 Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
 Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
@@ -8,52 +8,122 @@ SharedFields:
   Hint: __Renderings
   Value: |
     <r>
-      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
     </r>
 Languages:
 - Language: en
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
-    Value: "Support"
+    Value: Support
   Versions:
   - Version: 1
     Fields:
-    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
-      Hint: __Created
-      Value: "20261201T200000Z"
-    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
-      Hint: Title
-      Value: "Signal & Desk support"
-    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
-      Hint: Summary
-      Value: "Get help choosing, connecting, and using your workspace gear. Browse Resources for help with USB-C docks, desk lighting, and hybrid meeting rooms."
-    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
-      Hint: SeoTitle
-      Value: "Signal & Desk support"
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{62823042-087A-48E1-A0F8-76A6D1401D4F}"
+              p:before="*"
+              s:ds="{2FC7BCAC-D80A-4863-A6BF-F1498A9BF2E6}"
+              s:id="{5F967931-C130-492B-B416-4A5B0F050028}"
+              s:par="DynamicPlaceholderId=1"
+              s:ph="signal-desk-main" />
+            <r
+              uid="{F71D8F28-967C-49E9-B829-AEFBABF3FDC6}"
+              p:after="r[@uid='{62823042-087A-48E1-A0F8-76A6D1401D4F}']"
+              s:ds="{E7C30744-FF31-4136-9C49-4A8DD989BF67}"
+              s:id="{9B10B0BC-DAF3-4D2C-B651-84F9A9146D48}"
+              s:ph="/signal-desk-main/signal-desk-faq-questions-1" />
+            <r
+              uid="{AFB341DC-7DEE-4E3E-A6E3-BA77848B7D43}"
+              p:after="r[@uid='{F71D8F28-967C-49E9-B829-AEFBABF3FDC6}']"
+              s:ds="{6D1A7BBF-7D79-4550-B665-C7C7398B3111}"
+              s:id="{9B10B0BC-DAF3-4D2C-B651-84F9A9146D48}"
+              s:ph="/signal-desk-main/signal-desk-faq-questions-1" />
+            <r
+              uid="{EAD662D2-F468-4342-A3D3-F5360A7C0F72}"
+              p:after="r[@uid='{AFB341DC-7DEE-4E3E-A6E3-BA77848B7D43}']"
+              s:ds="{C96E35B9-9145-489B-8774-103C22C0354D}"
+              s:id="{9B10B0BC-DAF3-4D2C-B651-84F9A9146D48}"
+              s:ph="/signal-desk-main/signal-desk-faq-questions-1" />
+          </d>
+        </r>
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: "Get help choosing, connecting, and using your workspace gear. Browse Resources for help with USB-C docks, desk lighting, and hybrid meeting rooms."
-- Language: es-ES
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T200000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Signal & Desk support
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Signal & Desk support
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Get help choosing, connecting, and using your workspace gear. Browse Resources for help with USB-C docks, desk lighting, and hybrid meeting rooms."
+- Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
-    Value: "Soporte"
+    Value: Soporte
   Versions:
   - Version: 1
     Fields:
-    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
-      Hint: __Created
-      Value: "20261201T200000Z"
-    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
-      Hint: Title
-      Value: "Soporte de Signal & Desk"
-    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
-      Hint: Summary
-      Value: "Encuentra ayuda para elegir, conectar y usar tu equipo. Consulta Recursos para resolver dudas sobre bases USB-C, iluminación de escritorio y salas de reuniones híbridas."
-    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
-      Hint: SeoTitle
-      Value: "Soporte de Signal & Desk"
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{62823042-087A-48E1-A0F8-76A6D1401D4F}"
+              p:before="*"
+              s:ds="{2FC7BCAC-D80A-4863-A6BF-F1498A9BF2E6}"
+              s:id="{5F967931-C130-492B-B416-4A5B0F050028}"
+              s:par="DynamicPlaceholderId=1"
+              s:ph="signal-desk-main" />
+            <r
+              uid="{F71D8F28-967C-49E9-B829-AEFBABF3FDC6}"
+              p:after="r[@uid='{62823042-087A-48E1-A0F8-76A6D1401D4F}']"
+              s:ds="{E7C30744-FF31-4136-9C49-4A8DD989BF67}"
+              s:id="{9B10B0BC-DAF3-4D2C-B651-84F9A9146D48}"
+              s:ph="/signal-desk-main/signal-desk-faq-questions-1" />
+            <r
+              uid="{AFB341DC-7DEE-4E3E-A6E3-BA77848B7D43}"
+              p:after="r[@uid='{F71D8F28-967C-49E9-B829-AEFBABF3FDC6}']"
+              s:ds="{6D1A7BBF-7D79-4550-B665-C7C7398B3111}"
+              s:id="{9B10B0BC-DAF3-4D2C-B651-84F9A9146D48}"
+              s:ph="/signal-desk-main/signal-desk-faq-questions-1" />
+            <r
+              uid="{EAD662D2-F468-4342-A3D3-F5360A7C0F72}"
+              p:after="r[@uid='{AFB341DC-7DEE-4E3E-A6E3-BA77848B7D43}']"
+              s:ds="{C96E35B9-9145-489B-8774-103C22C0354D}"
+              s:id="{9B10B0BC-DAF3-4D2C-B651-84F9A9146D48}"
+              s:ph="/signal-desk-main/signal-desk-faq-questions-1" />
+          </d>
+        </r>
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
+      Value: "Encuentra ayuda para elegir, conectar y usar tu equipo. Consulta Recursos para resolver dudas sobre bases USB-C, iluminación de escritorio y salas de reuniones híbridas."
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T200000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Soporte de Signal & Desk
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Soporte de Signal & Desk
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
       Value: "Encuentra ayuda para elegir, conectar y usar tu equipo. Consulta Recursos para resolver dudas sobre bases USB-C, iluminación de escritorio y salas de reuniones híbridas."

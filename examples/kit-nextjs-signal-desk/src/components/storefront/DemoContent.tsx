@@ -5,29 +5,50 @@ import { NavigationLink } from './NavigationLink';
 import { Asset } from './Storefront';
 import type { DemoContentProps } from './DemoContent.props';
 
-export function PromoTile({ page, fields, compact }: DemoContentProps) {
+function Promo({ page, fields, compact, variant = 'tile' }: DemoContentProps & { variant?: 'tile' | 'row' | 'cta' }) {
   if (!fields && !page.mode.isEditing) return null;
   const editing = page.mode.isEditing;
   const title = readEditableText(fields, 'Title');
   const summary = readEditableText(fields, 'Summary');
+  const body = variant === 'row' ? readEditableText(fields, 'PromoBody') : undefined;
   const link = fields?.Action as LinkField | undefined;
-  const href = link?.value?.href;
+  const href = link?.value?.href?.trim();
   const locale = page.locale === 'es-ES' ? 'es' : 'en';
   const internalHref = href?.startsWith('/') && !href.startsWith('//')
     ? isLocale(href.split('/')[1]) ? href : `/${locale}${href === '/' ? '' : href}`
     : undefined;
   const Tag = compact ? 'h3' : 'h2';
+  const tone = readText(fields, 'PromoTone', '').toLowerCase().trim();
+  const toneClass = tone === 'paper' || tone === 'olive' || tone === 'ink' ? ` demo-promo-tone-${tone}` : '';
+  const imageLeft = readText(fields, 'PromoImageSide', '').toLowerCase().trim() === 'left';
+  const variantClass = variant === 'row' ? ` demo-promo-row${imageLeft ? ' demo-promo-image-left' : ''}`
+    : variant === 'cta' ? ' demo-promo-cta' : '';
 
-  return <section className={`demo-promo${compact ? ' demo-promo-compact' : ''}`}>
-    <Asset fields={fields} editing={editing} />
+  return <section className={`demo-promo${compact ? ' demo-promo-compact' : ''}${variantClass}${toneClass}`}>
+    {variant !== 'cta' && <Asset fields={fields} editing={editing} />}
     <div className="demo-promo-copy">
       {title && (editing || title.value) && <Text field={title} tag={Tag} />}
       {summary && (editing || summary.value) && <Text field={summary} tag="p" />}
-      {editing && link ? <Link field={link} className="button" />
+      {body && (editing || body.value) && <RichText field={body} />}
+      {editing && link ? <Link field={link} className="button" renderChildrenWhenEmpty>
+          {!href && (locale === 'es' ? 'Añadir enlace' : 'Add link')}
+        </Link>
         : internalHref ? <NavigationLink href={internalHref} className="button">{link?.value.text || readText(fields, 'Title', '')}</NavigationLink>
           : href && link && <Link field={link} className="button" />}
     </div>
   </section>;
+}
+
+export function PromoTile(props: DemoContentProps) {
+  return <Promo {...props} />;
+}
+
+export function PromoRow(props: DemoContentProps) {
+  return <Promo {...props} variant="row" />;
+}
+
+export function CallToAction(props: DemoContentProps) {
+  return <Promo {...props} variant="cta" />;
 }
 
 export function ArticleSection({ page, fields }: DemoContentProps) {

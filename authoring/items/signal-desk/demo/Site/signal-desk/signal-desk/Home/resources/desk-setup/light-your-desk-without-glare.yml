@@ -1,83 +1,85 @@
----
-ID: e7f72637-49b9-4373-b571-705081650b0f
-Parent: 4b38edb7-9f28-4828-8b1d-1e543e998797
-Template: a0886284-50e2-4612-aa41-1048547d18ef
-Path: /sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/light-your-desk-without-glare
+﻿---
+ID: "e7f72637-49b9-4373-b571-705081650b0f"
+Parent: "4b38edb7-9f28-4828-8b1d-1e543e998797"
+Template: "a0886284-50e2-4612-aa41-1048547d18ef"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/desk-setup/light-your-desk-without-glare"
 SharedFields:
-- ID: f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |
     <r>
-      <d id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}" l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
     </r>
 Languages:
 - Language: en
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
     Value: Light your desk without screen glare
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-desk-lighting-daylight
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Light your desk without screen glare
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Use window placement and task lighting to keep your monitor readable.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Light your desk without screen glare
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Use window placement and task lighting to keep your monitor readable.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Light your desk without screen glare
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-desk-lighting-daylight"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Sit where you normally work and switch the monitor off. A dark screen exposes reflections from windows and lamps. Start with the monitor perpendicular to the window, then move the task light so its beam falls on your work surface without shining into the screen.</p>
         <p>Check the setup in the morning and again late in the day. If the room gets significantly darker, add soft light behind or beside the display and lower screen brightness to a comfortable level. Keep a separate setting for video calls if the camera needs more light.</p>
         <p>Use two different tests for reading and for calls. Open a long document and look for bright patches that make you lose your place as you scroll. Then open your camera preview and check whether your face is evenly lit. If one lamp position works for reading and another for calls, mark both positions with removable tape.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Light your desk without screen glare
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Use window placement and task lighting to keep your monitor readable.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Sunlit desk beside a tall window with a reading lamp, notebook and olive wall
-- Language: es-ES
+- Language: "es-ES"
   Fields:
-  - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
     Value: Ilumina el escritorio sin reflejos en la pantalla
   Versions:
   - Version: 1
     Fields:
-    - ID: 5b091a7d-102e-4349-853a-ee2427a3296d
-      Hint: DamCover
-      Value: signal-desk-article-desk-lighting-daylight
-    - ID: 25bed78c-4957-4165-998a-ca1b52f67497
-      Hint: __Created
-      Value: 20261201T220000Z
-    - ID: 6ec147cc-6191-4708-94db-e563a9946c18
-      Hint: Title
-      Value: Ilumina el escritorio sin reflejos en la pantalla
-    - ID: c357260d-7059-4bc5-8fd0-58c3ec597266
-      Hint: Summary
-      Value: Ajusta la posición de la pantalla y la luz de trabajo para evitar reflejos.
-    - ID: 54faa412-190f-47df-abf0-8af5033cb776
-      Hint: SeoTitle
-      Value: Ilumina el escritorio sin reflejos en la pantalla
-    - ID: 11244a22-8e87-442d-937d-766399d8c102
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Ajusta la posición de la pantalla y la luz de trabajo para evitar reflejos.
-    - ID: 643765c1-9379-483f-a3e6-23b8744c9db0
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261201T220000Z
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: Ilumina el escritorio sin reflejos en la pantalla
+    - ID: "5b091a7d-102e-4349-853a-ee2427a3296d"
+      Hint: DamCover
+      Value: "signal-desk-article-desk-lighting-daylight"
+    - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
-      Value: |-
+      Value: |
         <p>Siéntate donde trabajas habitualmente y apaga el monitor. La pantalla oscura deja ver los reflejos de ventanas y lámparas. Coloca primero el monitor perpendicular a la ventana y orienta la lámpara hacia la mesa sin iluminar directamente la pantalla.</p>
         <p>Comprueba la iluminación por la mañana y al final del día. Si la habitación se oscurece mucho, añade una luz suave detrás o al lado del monitor y baja el brillo hasta que resulte cómodo. Si la cámara necesita más luz, guarda un ajuste para las videollamadas.</p>
         <p>Haz dos pruebas distintas, una para leer y otra para las videollamadas. Abre un documento largo y busca reflejos que te hagan perder el hilo al desplazarte. Después, abre la vista previa de la cámara y comprueba si la luz se reparte de forma uniforme por tu cara. Si necesitas mover la lámpara entre tareas, marca ambas posiciones con cinta removible.</p>
-    - ID: fe63d8fd-48d3-4b81-a96f-d059ca0ed06f
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Ilumina el escritorio sin reflejos en la pantalla
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Ajusta la posición de la pantalla y la luz de trabajo para evitar reflejos.
+    - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Escritorio junto a una ventana alta con lámpara, cuaderno y pared verde oliva

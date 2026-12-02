@@ -70,11 +70,16 @@ Use the commerce placeholders or the main placeholder on Home, Resources, resour
 | Component | What authors can build |
 | --- | --- |
 | **Promo Tile** | An image, headline, summary, and call to action for a product or service. |
+| **Promo Row** | A side-by-side image, heading, rich-text body, and optional CTA. Set PromoImageSide to left or right and PromoTone to paper, olive, or ink on its datasource. Use a separate datasource for each personalized offer. |
+| **Call to Action** | A compact heading, summary, and optional link. Use PromoTone to select the background. An empty Action remains editable and has no public button. |
 | **Promo Grid** | A responsive multi-column display. Add Promo Tiles to its nested placeholder. |
 | **Promo Carousel** | A swipeable row with navigation buttons. Add Promo Tiles to its nested placeholder. |
 | **Article Section** | An article block with a heading, optional image, and rich text for paragraphs, lists, and links. |
+| **FAQ** | Add the container to Main or Footer and select its heading datasource from **Data → FAQs**. Its **FAQ Questions** placeholder accepts individual **FAQ Question** components. Select or create each question under **Data → FAQ Questions** and edit its question and rich-text answer in each language. Support starts with three bilingual questions in Main. Place the support form below the FAQ when it is ready. The site footer links to the FAQ in each language. |
 
 In the datasource picker, choose a sample from **Data → Storefront Promos** or **Data → Article Sections**. The examples include desk gear, meeting-room services, a link to Resources, and a USB-C checklist, each with English and Spanish content.
+
+For business has a bilingual Promo Row, a grid with two Promo Tiles, and a Call to Action. One grid tile has an empty Action for checking the editor-only link prompt. To test personalization, use the Promo Row as the component to vary and select a different localized promo datasource for the audience variant.
 
 The [demo content module](../../authoring/items/signal-desk/SignalDesk.DemoContent.module.json) captures the collection and its site subtree. Pull the structure and content modules with `dotnet sitecore ser pull -n <environment> -i 'SignalDesk.*'`. Commit the resulting YAML and verify a restore in a clean demo environment.
 

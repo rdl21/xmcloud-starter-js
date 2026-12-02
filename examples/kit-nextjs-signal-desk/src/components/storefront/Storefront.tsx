@@ -60,11 +60,13 @@ export function Storefront({ locale, path, audience, quantity, children, editorP
     { section: 'support', label: t.support },
     { section: 'about', label: t.about },
   ] as const;
-  const footerGroups = [
+  const footerGroups: { title: string; links: { section: string; label: string; anchor?: string }[] }[] = [
     { title: t.shop, links: [{ section: 'shop', label: locale === 'es' ? 'Ver todo el equipo' : 'Browse all gear' },
       { section: 'cart', label: t.cart }] },
     { title: t.resources, links: [{ section: 'resources', label: t.guides }, { section: 'business', label: t.business }] },
-    { title: t.helpAndAbout, links: [{ section: 'support', label: t.help }, { section: 'locations', label: t.locations },
+    { title: t.helpAndAbout, links: [{ section: 'support', label: t.help },
+      { section: 'support', anchor: '#faq', label: locale === 'es' ? 'Preguntas frecuentes' : 'FAQs' },
+      { section: 'locations', label: t.locations },
       { section: 'contact', label: t.contact }, { section: 'about', label: t.about }] },
   ];
   const editorHref = (section: string) => editorPaths ? editorPaths[section] ?? `/${section}` : undefined;
@@ -121,9 +123,9 @@ export function Storefront({ locale, path, audience, quantity, children, editorP
             <nav className="footer-nav" aria-label={locale === 'es' ? 'Enlaces del pie de página' : 'Footer navigation'}>
               {footerGroups.map(({ title, links }) => <section key={title}>
                 <h2>{title}</h2>
-                <ul>{links.map(({ section, label }) => <li key={section}>
-                  <SitePageLink href={`/${locale}/${section}`} editorHref={editorHref(section)}
-                    aria-current={path === section ? 'page' : undefined}>{label}</SitePageLink>
+                <ul>{links.map(({ section, label, anchor = '' }) => <li key={section + anchor}>
+                  <SitePageLink href={`/${locale}/${section}${anchor}`} editorHref={editorHref(section)}
+                    aria-current={path === section && !anchor ? 'page' : undefined}>{label}</SitePageLink>
                 </li>)}</ul>
               </section>)}
             </nav>

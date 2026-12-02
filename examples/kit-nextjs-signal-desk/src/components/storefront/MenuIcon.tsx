@@ -8,6 +8,8 @@ const paths = {
   profile: 'M15 8a3 3 0 1 0-6 0 3 3 0 0 0 6 0ZM5.5 19a6.5 6.5 0 0 1 13 0',
   signIn: 'M14 4h5v16h-5M3 12h12m-4-4 4 4-4 4',
   signOut: 'M10 4H5v16h5m-1-8h12m-4-4 4 4-4 4',
+  document: 'M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6',
+  download: 'M6 3h8l4 4v14H6zM14 3v5h4m-6 3v6m-3-3 3 3 3-3',
 };
 
 export function MenuIcon({ name }: { name: keyof typeof paths }) {

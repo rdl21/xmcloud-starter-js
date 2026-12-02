@@ -1,0 +1,38 @@
+---
+ID: "1f5ff776-422a-474c-8929-a4097636dec4"
+Parent: "e8b265b2-b46e-432f-9ccb-a119cfc2b1f9"
+Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Storefront Promos/Home Team Workspace CTA"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "Planning a workspace for your team?"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Start with one shared desk or meeting room. Check what fits, run a pilot, and use what you learn to plan the rest."
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: "<link text=\"Explore workspace gear for teams\" linktype=\"internal\" id=\"{124AFBEA-21D5-4DDE-9A4B-67495B244DA3}\" />"
+- Language: es-ES
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261202T160000Z"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: "¿Estás preparando un espacio de trabajo para tu equipo?"
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: "Empieza con un escritorio compartido o una sala de reuniones. Comprueba qué equipo encaja, haz una prueba y usa lo que aprendas para planificar el resto."
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: "<link text=\"Ver equipamiento para equipos\" linktype=\"internal\" id=\"{124AFBEA-21D5-4DDE-9A4B-67495B244DA3}\" />"

@@ -182,7 +182,7 @@ async function readImageEntities(
 const idFilter = (value: number): BulkFilter => ({ type: 'Id', operator: 'Equals', value });
 const previewProperties = ['Resource', 'RelativeUrl', 'ActivationDate', 'ExpirationDate', 'IsDisabled'];
 
-const readShopImages = unstable_cache(async (locale: Locale, productIds: number[]) => {
+async function loadProductImages(locale: Locale, productIds: number[]) {
   const culture = cultureFor(locale);
   const products = await readImageEntities(productIds.map(idFilter), culture, [],
     { name: 'PCMProductToMasterAsset', role: 'Parent' });
@@ -210,12 +210,33 @@ const readShopImages = unstable_cache(async (locale: Locale, productIds: number[
     const src = assetId === undefined ? undefined : urlByAsset.get(assetId);
     return src && assetId !== undefined ? { src, alt: altByAsset.get(assetId) ?? '' } : null;
   });
-}, ['signal-desk-shop-bulk-preview-images', CONTENT_HUB_ORIGIN ?? ''], cacheCatalogList);
+}
+
+const readProductImages = unstable_cache(
+  loadProductImages, ['signal-desk-shop-bulk-preview-images', CONTENT_HUB_ORIGIN ?? ''], cacheCatalogList,
+);
+
+export async function readCatalogProductImages(locale: Locale, skus: string[]) {
+  if (!catalogConnected || !skus.length) return new Map<string, string>();
+  const wanted = new Set(skus);
+  const products = (await cachedCatalogEntities(locale, undefined)).flatMap(({ id, properties }) => {
+    const sku = properties?.ProductNumber;
+    return typeof sku === 'string' && wanted.has(sku) ? [{ id, sku }] : [];
+  }).sort((left, right) => left.id - right.id);
+  if (!products.length) return new Map<string, string>();
+  const images = await readProductImages(locale, products.map(({ id }) => id));
+  const urls = new Map<string, string>();
+  for (const [index, { sku }] of products.entries()) {
+    const image = images[index];
+    if (image) urls.set(sku, image.src);
+  }
+  return urls;
+}
 
 export async function readShopCatalogPage(locale: Locale, offset: number, size: number, category?: number) {
   const entities = await cachedCatalogEntities(locale, category);
   const page = entities.sort((left, right) => left.id - right.id).slice(offset, offset + size);
-  const images = await readShopImages(locale, page.map(({ id }) => id)).catch(error => {
+  const images = await readProductImages(locale, page.map(({ id }) => id)).catch(error => {
     console.warn('Unable to load DAM previews for this Shop batch', error instanceof Error ? error.message : '');
     return [];
   });
@@ -237,29 +258,6 @@ function previewUrl(link: Entity) {
   }
 }
 
-async function publicImage(product: Entity, culture: string) {
-  const relation = product.relations?.PCMProductToMasterAsset;
-  const children = relation?.children ?? (relation?.href ? (await get<Relation>(relation.href, 0)).children : []);
-  const assetId = relatedId(children?.[0]);
-  if (assetId === undefined) return undefined;
-  const links = await query(`Definition.Name == "M.PublicLink" AND Parent('AssetToPublicLink').id == ${assetId}`, 10, 'en-US', 0, 0);
-  for (const match of links.items) {
-    if (!Number.isSafeInteger(match.id)) continue;
-    const link = match.properties && 'RelativeUrl' in match.properties
-      ? match : await get<Entity>('/api/entities/' + match.id, 0);
-    const src = previewUrl(link);
-    if (src) {
-      const asset = await get<Entity>('/api/entities/' + assetId + '?culture=' + culture, 0);
-      return { src, alt: localized(asset.properties?.['SC.Asset.AltText'], culture) };
-    }
-  }
-}
-
-const productImage = (product: Entity, culture: string) => publicImage(product, culture).catch(error => {
-  console.warn('Unable to load the DAM preview for product entity', product.id, error instanceof Error ? error.message : '');
-  return undefined;
-});
-
 async function loadProductDetails(sku: string, locale: Locale) {
   const culture = cultureFor(locale);
   const expression = `${await productFilter()} AND String("ProductNumber") == ${JSON.stringify(sku)}`;
@@ -270,10 +268,11 @@ async function loadProductDetails(sku: string, locale: Locale) {
   const product = result.items[0];
   const facts = productFacts(product, culture);
   if (facts.sku !== sku) throw new Error('Content Hub returned a different product number');
-  return {
-    ...facts,
-    image: await productImage(product, culture),
-  };
+  const images = await loadProductImages(locale, [id]).catch(error => {
+    console.warn('Unable to load the DAM preview for product entity', id, error instanceof Error ? error.message : '');
+    return [];
+  });
+  return { ...facts, image: images[0] ?? undefined };
 }
 
 // Cache localized product facts and public image metadata as one result.

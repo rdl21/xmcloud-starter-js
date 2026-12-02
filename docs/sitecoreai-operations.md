@@ -28,6 +28,12 @@ Use the tool names and input schemas returned in step 3 for later calls. An ephe
 
 [Codex App Server protocol](https://learn.chatgpt.com/docs/app-server) · [Sitecore Developer MCP](https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-developer-mcp-server.html)
 
+## Marketer MCP and Brand Context
+
+Register `sc-marketer` using the [demo MCP checklist](../examples/kit-nextjs-signal-desk/demo/SETUP.md#accounts-and-mcp-servers). If OAuth is missing, run `codex mcp login sc-marketer` and select the intended organization and tenant in the browser. Verify authoring access with `list_brand_contexts`. The local app-server sequence above also works with `sc-marketer` and the read-only Brand Context tools.
+
+Use the [Brand Context workflow](../examples/kit-nextjs-signal-desk/demo/SETUP.md#configure-brand-context-and-the-brand-kit) for the Signal & Desk file replacements. Marketer MCP and the public Agent API expose Brand Context reads. File edits use the SitecoreAI editor and require an organization administrator or owner. [Marketer MCP tool reference](https://doc.sitecore.com/sai/en/users/sitecoreai/sitecore-marketer-mcp-server/marketer-mcp-tool-reference-and-other-information.html#tool-reference) · [Brand Context API](https://api-docs.sitecore.com/sai/agent-api/brand-contexts)
+
 ## Provisioning and content
 
 - **Site and collection.** Use SitecoreAI Channels or the Sites API for site provisioning. The Sites API uses separate environment automation credentials. Developer MCP can discover sites and create content under an existing parent. Confirm the site exists before creating content and verify provisioning by listing the site again.
@@ -44,6 +50,12 @@ The Sitecore CLI (`dotnet sitecore`) and Developer MCP maintain separate login s
 2. Preview a scoped push with `dotnet sitecore ser push -n <verified-alias> -i SignalDesk.Structure --what-if`. Review the item paths and operations before applying the requested push.
 3. The [demo content module](../authoring/items/signal-desk/SignalDesk.DemoContent.module.json) scopes the snapshot to the Signal Desk collection. Pull it and its structure dependency with `dotnet sitecore ser pull -n <verified-alias> -i 'SignalDesk.*'`. Check the resulting YAML for page items, language versions, and the presentation and layout dependencies required for a restore.
 4. Verify reproducibility by validating the modules, restoring to a clean demo environment, publishing, and checking the storefront. The structure module alone restores templates and fields. A full restore also needs the site and content snapshot, required rendering items, and the rendering host configuration.
+
+### Restore an authoring baseline
+
+Use the `signal-desk-authoring-baseline-2026-12-02` Git tag for the December 2, 2026 demo checkpoint. It includes the storefront code and the authoring snapshot from `SignalDesk.Structure`, `SignalDesk.DemoContent`, and `SignalDesk.Media`. Validate those modules at the baseline, then preview the push with `dotnet sitecore ser push -n <verified-alias> -i 'SignalDesk.*' --what-if` and review the proposed changes. After applying a restore, verify Home, For business, and Support in both languages before publishing.
+
+The modules use create-and-update rules. Items created after the baseline can remain in the tenant after a push. Review those items separately when an exact reset is needed. Use the [demo setup guide](../examples/kit-nextjs-signal-desk/demo/SETUP.md) to rebuild service configuration outside these modules, including Content Hub DAM, Search, Auth0, Vercel, and the Brand Kit and Brand Context.
 
 [Sitecore CLI serialization reference](https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-command-line-interface/the-cli-serialization-command.html)
 

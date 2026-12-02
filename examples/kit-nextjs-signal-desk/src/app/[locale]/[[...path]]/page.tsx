@@ -244,7 +244,7 @@ export default async function Page({ params, searchParams }: PageProps) {
           {editableText('Title', readText(fields, 'Title', t[slug]), 'h1')}
           {editableText('Summary', readText(fields, 'Summary', t[`${slug}Intro`]), 'p')}
         </section>
-        {primaryContent}
+        {slug === 'support' ? <div id="faq">{primaryContent}</div> : primaryContent}
         {slug === 'locations' && <LocationsMap locale={locale} />}
       </>}
       {guide?.kind === 'category' && <section className="collection">

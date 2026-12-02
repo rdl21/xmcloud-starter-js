@@ -3,8 +3,11 @@ import type { ContainerRenderingProps } from './DemoContent.props';
 import { CarouselTrack } from './CarouselTrack';
 
 function PromoLayout({ page, params, rendering, componentMap, carousel }: ContainerRenderingProps & { carousel?: boolean }) {
-  const name = `signal-desk-promo-items-${params?.DynamicPlaceholderId ?? '0'}`;
-  const children = rendering.placeholders?.[name] ?? rendering.placeholders?.['signal-desk-promo-items-{*}'] ?? [];
+  const key = 'signal-desk-promo-items';
+  const dynamicName = `${key}-${params?.DynamicPlaceholderId ?? '0'}`;
+  const name = rendering.placeholders?.[`${key}-{*}`] && !rendering.placeholders[dynamicName]
+    ? `${key}-{*}` : dynamicName;
+  const children = rendering.placeholders?.[name] ?? [];
   const editing = page.mode.isEditing;
   if (!children.length && !editing) return null;
 

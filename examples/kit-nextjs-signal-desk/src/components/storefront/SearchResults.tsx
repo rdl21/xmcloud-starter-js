@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { MenuIcon } from './MenuIcon';
 import { NavigationLink } from './NavigationLink';
 import { formatPrice, type Locale } from '../../lib/content';
 import type { SearchMatch } from '../../lib/search';
@@ -7,6 +8,13 @@ const labels = {
   en: { product: 'Product', guide: 'Guide', page: 'Page', pdf: 'PDF' },
   es: { product: 'Producto', guide: 'Guía', page: 'Página', pdf: 'PDF' },
 };
+
+const resultIcons = {
+  product: 'shop',
+  guide: 'document',
+  page: 'document',
+  pdf: 'download',
+} as const;
 
 export function SearchResults({ locale, results, onSelect }: {
   locale: Locale;
@@ -20,7 +28,10 @@ export function SearchResults({ locale, results, onSelect }: {
           {result.imageSrc && <Image className="search-result-image" src={result.imageSrc} alt="" width={112} height={88}
             unoptimized={result.imageSrc.startsWith('https://')} />}
           <div className="search-result-copy">
-            <span className="search-result-kind">{labels[locale][result.kind]}</span>
+            <span className="search-result-kind" data-kind={result.kind}>
+              <MenuIcon name={resultIcons[result.kind]} />
+              {labels[locale][result.kind]}
+            </span>
             <strong>{result.title}</strong>
             {result.description && <p>{result.description}</p>}
           </div>

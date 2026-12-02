@@ -1,4 +1,4 @@
-import { resolveProduct } from '../../lib/products';
+import { products, resolveProduct } from '../../lib/products';
 import { readText } from '../../lib/sitecore';
 import { ListingCard } from './Storefront';
 import type { DemoContentProps } from './DemoContent.props';
@@ -15,5 +15,6 @@ export async function FeaturedProduct({ page, fields, params }: DemoContentProps
       ? 'Introduce un SKU válido del catálogo en la pestaña Contenido.'
       : 'Enter a valid catalog SKU on the Content tab.'}</p> : null;
   }
-  return <ListingCard {...product} locale={locale} fields={undefined} />;
+  const localAsset = product.image ? undefined : products.find((fixture) => fixture.sku === product.sku)?.asset;
+  return <ListingCard {...product} asset={product.asset ?? localAsset} locale={locale} fields={undefined} />;
 }
