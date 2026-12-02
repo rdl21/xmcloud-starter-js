@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AppPlaceholder, CdpHelper, RichText, Text } from '@sitecore-content-sdk/nextjs';
+import { AppPlaceholder, CdpHelper, normalizePersonalizedRewrite, RichText, Text } from '@sitecore-content-sdk/nextjs';
 import { NavigationLink } from '../../../components/storefront/NavigationLink';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';
@@ -33,8 +33,10 @@ type PageProps = {
 };
 
 async function route(params: PageProps['params']) {
-  const { locale, path = [] } = await params;
-  const slug = path.join('/');
+  const { locale, path: rewrittenPath = [] } = await params;
+  const cmsPath = rewrittenPath.join('/');
+  const slug = normalizePersonalizedRewrite(`/${cmsPath}`).slice(1);
+  const path = slug ? slug.split('/') : [];
   const guidePath = isGuidePath(slug);
   const resourceRoute = slug === 'resources' || guidePath;
   if (!isLocale(locale)) notFound();
@@ -48,7 +50,7 @@ async function route(params: PageProps['params']) {
     ? await resolveProduct(sku ?? products[0].sku, locale) : undefined;
   if (sku && !product) notFound();
   const resource = resourceRoute && !preview ? await getResourcePage(locale, slug) : undefined;
-  const page = preview ?? (contentRoute ? await getCmsPage(locale, commercePage ?? slug) : undefined);
+  const page = preview ?? (contentRoute ? await getCmsPage(locale, commercePage ?? cmsPath) : undefined);
   const item = page?.layout.sitecore.route;
   const kind = guidePath ? resource?.kind ?? getGuideKind(item?.templateId) : undefined;
   if (guidePath && (!kind || (kind === 'category' && path.length !== 2))) notFound();

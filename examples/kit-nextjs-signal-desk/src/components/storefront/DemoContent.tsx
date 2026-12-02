@@ -15,6 +15,7 @@ function Promo({ page, fields, compact, variant = 'tile' }: DemoContentProps & {
   const body = variant === 'row' ? readEditableText(fields, 'PromoBody') : undefined;
   const link = fields?.Action as LinkField | undefined;
   const href = link?.value?.href?.trim();
+  if (variant === 'cta' && !editing && !title?.value.trim() && !summary?.value.trim() && !href) return null;
   const locale = page.locale === 'es-ES' ? 'es' : 'en';
   const internalHref = href?.startsWith('/') && !href.startsWith('//')
     ? isLocale(href.split('/')[1]) ? href : `/${locale}${href === '/' ? '' : href}`
