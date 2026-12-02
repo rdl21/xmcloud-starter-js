@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
-import { isLocale } from '../../lib/content';
+import { isLocale, sitecoreLanguages } from '../../lib/content';
 import '../globals.css';
 
 export default async function RootLayout({ children, params }: {
@@ -9,5 +9,5 @@ export default async function RootLayout({ children, params }: {
 }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return <html lang={locale}><body>{children}</body></html>;
+  return <html lang={sitecoreLanguages[locale]}><body>{children}</body></html>;
 }

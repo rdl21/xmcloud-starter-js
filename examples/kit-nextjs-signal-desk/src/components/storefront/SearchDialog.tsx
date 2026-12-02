@@ -31,7 +31,7 @@ export function SearchDialog({ locale }: { locale: Locale }) {
   const [navigating, startNavigation] = useTransition();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [outcome, setOutcome] = useState<{ key: string; results: SearchMatch[] | null }>();
+  const [outcome, setOutcome] = useState<{ key: string; results: SearchMatch[] | null; suggestions: string[] }>();
   const term = query.trim();
   const key = `${locale}:${term}`;
   const current = outcome?.key === key ? outcome : undefined;
@@ -52,10 +52,10 @@ export function SearchDialog({ locale }: { locale: Locale }) {
         const params = new URLSearchParams({ locale, q: term });
         const reply = await fetch(`/api/search?${params}`, { signal: controller.signal });
         if (!reply.ok) throw new Error('Search request failed');
-        const { results }: { results: SearchMatch[] } = await reply.json();
-        if (!controller.signal.aborted) setOutcome({ key, results });
+        const { results, suggestions }: { results: SearchMatch[]; suggestions: string[] } = await reply.json();
+        if (!controller.signal.aborted) setOutcome({ key, results, suggestions });
       } catch {
-        if (!controller.signal.aborted) setOutcome({ key, results: null });
+        if (!controller.signal.aborted) setOutcome({ key, results: null, suggestions: [] });
       }
     }, 250);
     return () => {
@@ -70,6 +70,12 @@ export function SearchDialog({ locale }: { locale: Locale }) {
     dialog.current?.showModal();
     setOpen(true);
     input.current?.focus();
+  }
+
+  function submitSearch(value: string) {
+    if (!value || navigating) return;
+    submitted.current = true;
+    startNavigation(() => router.push(`/${locale}/search?${new URLSearchParams({ q: value })}`));
   }
 
   const status = term.length < 2 ? labels.starting
@@ -104,15 +110,21 @@ export function SearchDialog({ locale }: { locale: Locale }) {
       </div>
       <form className="lookup" action={`/${locale}/search`} role="search" onSubmit={(event) => {
         event.preventDefault();
-        if (!term || navigating) return;
-        submitted.current = true;
-        startNavigation(() => router.push(`/${locale}/search?${new URLSearchParams({ q: term })}`));
+        submitSearch(term);
       }}>
         <input ref={input} aria-label={t.searchPlaceholder} name="q" type="search"
           placeholder={t.searchPlaceholder} autoComplete="off" maxLength={100} required
           value={query} onChange={(event) => setQuery(event.target.value)} />
         <PendingButton disabled={!term} busy={navigating}>{labels.submit}</PendingButton>
       </form>
+      {!!current?.suggestions.length &&
+        <ul className="search-suggestions markets" aria-label={locale === 'es' ? 'Sugerencias de búsqueda' : 'Search suggestions'}>
+          {current.suggestions.map((suggestion) => <li key={suggestion}>
+            <button type="button" className="button" onClick={() => submitSearch(suggestion)} disabled={navigating}>
+              {suggestion}
+            </button>
+          </li>)}
+        </ul>}
       <p className="search-status" role="status">{searching && <Spinner />}{navigating ? t.loading : status}</p>
       {current?.results && current.results.length > 0 &&
         <SearchResults locale={locale} results={current.results.slice(0, 4)}

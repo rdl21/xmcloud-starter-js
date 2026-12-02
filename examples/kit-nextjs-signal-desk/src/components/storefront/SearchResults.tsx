@@ -4,8 +4,8 @@ import { formatPrice, type Locale } from '../../lib/content';
 import type { SearchMatch } from '../../lib/search';
 
 const labels = {
-  en: { product: 'Product', guide: 'Guide' },
-  es: { product: 'Producto', guide: 'Guía' },
+  en: { product: 'Product', guide: 'Guide', page: 'Page', pdf: 'PDF' },
+  es: { product: 'Producto', guide: 'Guía', page: 'Página', pdf: 'PDF' },
 };
 
 export function SearchResults({ locale, results, onSelect }: {
@@ -14,20 +14,25 @@ export function SearchResults({ locale, results, onSelect }: {
   onSelect?: () => void;
 }) {
   return <ul className="search-results">
-    {results.map((result) => (
-      <li key={result.path}>
-        <NavigationLink className="search-result" href={`/${locale}/${result.path}`} onNavigate={onSelect}>
-          {result.imageSrc ? <Image className="search-result-image" src={result.imageSrc} alt="" width={112} height={88}
-            unoptimized={result.imageSrc.startsWith('https://')} /> : <span aria-hidden="true" />}
+    {results.map((result) => {
+      const className = result.imageSrc ? 'search-result' : 'search-result search-result-without-image';
+      const card = <>
+          {result.imageSrc && <Image className="search-result-image" src={result.imageSrc} alt="" width={112} height={88}
+            unoptimized={result.imageSrc.startsWith('https://')} />}
           <div className="search-result-copy">
             <span className="search-result-kind">{labels[locale][result.kind]}</span>
             <strong>{result.title}</strong>
-            <p>{result.description}</p>
+            {result.description && <p>{result.description}</p>}
           </div>
           {result.kind === 'product' && result.price !== undefined &&
             <span className="search-result-price">{formatPrice(locale, result.price)}</span>}
-        </NavigationLink>
-      </li>
-    ))}
+      </>;
+      return <li key={result.path}>
+        {result.kind === 'pdf'
+          ? <a className={className} href={result.path} onClick={onSelect}>{card}</a>
+          : <NavigationLink className={className} href={`/${locale}${result.path ? '/' + result.path : ''}`}
+            onNavigate={onSelect}>{card}</NavigationLink>}
+      </li>;
+    })}
   </ul>;
 }
