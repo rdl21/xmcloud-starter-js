@@ -52,29 +52,27 @@ export function cartEventReporter(browserId: string | undefined, locale: Locale)
     }
 
     try {
-      if (change.type === 'quote') {
+      if (change.type === 'quote' || change.type === 'demo-abandon') {
+        const type = change.type === 'quote' ? 'SIGNAL_DESK.DEMO_QUOTE_COMPLETE' : 'SIGNAL_DESK.cart_abandoned';
+        const customData = change.type === 'quote'
+          ? { locale, lineCount: change.lineCount, itemCount: change.itemCount, demo: true }
+          : { cartId: change.cartId, locale, itemCount: change.itemCount, demo: true, source: 'cart-demo' };
         const result = await fetch(new URL('/v1/events/api/dp/v1/events', endpoint), {
           method: 'POST',
           headers,
           body: JSON.stringify({
-            type: 'SIGNAL_DESK.DEMO_QUOTE_COMPLETE',
+            type,
             clientKey: '',
             clientId: browserId,
             siteId: siteName,
             channel: 'WEB',
             language: locale.toUpperCase(),
-            name: 'quote',
-            customData: { locale, lineCount: change.lineCount, itemCount: change.itemCount, demo: true },
+            name: page,
+            customData,
           }),
           signal,
         });
-        if (!result.ok) throw new Error(`Quote conversion returned HTTP ${result.status}`);
-        return true;
-      }
-      if (change.type === 'demo-abandon') {
-        await send('SIGNAL_DESK.cart_abandoned', {
-          ext: { cartId: change.cartId, locale, itemCount: change.itemCount, demo: true, source: 'cart-demo' },
-        });
+        if (!result.ok) throw new Error(`${type} returned HTTP ${result.status}`);
         return true;
       }
       if (change.type === 'line') {

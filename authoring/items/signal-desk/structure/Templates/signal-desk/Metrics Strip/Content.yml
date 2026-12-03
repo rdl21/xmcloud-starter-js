@@ -1,0 +1,20 @@
+---
+ID: fc20ec1e-c332-59e6-a2bc-3042eff85ea1
+Parent: 6e2a7d53-952b-5cc3-88a7-7a70639e5f80
+Template: e269fbb5-3750-427a-9149-7aa950b49301
+Path: /sitecore/templates/Project/signal-desk/Metrics Strip/Content
+Languages:
+  - Language: en
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z
+  - Language: es-ES
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z

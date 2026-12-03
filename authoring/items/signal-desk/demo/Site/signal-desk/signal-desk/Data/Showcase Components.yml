@@ -1,0 +1,39 @@
+---
+ID: 0137ca3d-c707-543f-9099-74a2db4a4eaf
+Parent: c3ee503a-5962-4859-9fac-6866ebd0b8af
+Template: a87a00b1-e6db-45ab-8b54-636fec3b5523
+Path: /sitecore/content/signal-desk/signal-desk/Data/Showcase Components
+SharedFields:
+  - ID: 1172f251-dad4-4efb-a329-0c63500e4f1e
+    Hint: __Masters
+    Value: |-
+      {04A626AF-82C8-5A89-9AD3-3A6E640EED64}
+      {44F8799D-35AC-57DE-99CD-A6139C53AB9B}
+      {CD0C0B47-7948-5551-8DCF-01A0FEF56580}
+      {6E2A7D53-952B-5CC3-88A7-7A70639E5F80}
+      {939DF4CF-7AD1-5329-83C8-DD88FBCB0E04}
+      {D051C848-56BC-583B-AD40-09C19731AB38}
+      {99692E61-37FE-5958-AFB1-C313030F291D}
+      {7FE68759-974D-5341-8161-50409C0DAAE1}
+      {EB51026C-1112-5BBF-A73E-6FF70CC8FC50}
+      {3DD7D632-D40B-5145-A62D-ED5538BE1FC0}
+      {3C768F92-4D35-504B-B5A8-CBB522F0FD6C}
+Languages:
+  - Language: en
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z
+  - Language: es-ES
+    Fields:
+      - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+        Hint: __Display name
+        Value: Componentes de muestra
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z

@@ -1,0 +1,20 @@
+---
+ID: c3544468-77ea-5b39-b979-6e1a221ac7c4
+Parent: 939df4cf-7ad1-5329-83c8-dd88fbcb0e04
+Template: e269fbb5-3750-427a-9149-7aa950b49301
+Path: /sitecore/templates/Project/signal-desk/Metric/Content
+Languages:
+  - Language: en
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z
+  - Language: es-ES
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z

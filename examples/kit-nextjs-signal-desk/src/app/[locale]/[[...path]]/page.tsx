@@ -347,6 +347,7 @@ export default async function Page({ params, searchParams }: PageProps) {
         </nav>}
       </section>}
       {slug === 'cart' && <CartDetails locale={locale} lines={cartLines} total={total}
+        abandonmentStatus={query.abandonment} demoCartId={query.demoCartId}
         businessBuyer={businessBuyer} stockShortage={stockShortage} showStockMessage={query.stock === '1' || stockShortage} />}
       {slug === 'quote' && <section className="quote-page">
         {!quoteComplete && <h1>{t.quote}</h1>}

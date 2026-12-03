@@ -1,0 +1,67 @@
+﻿---
+ID: "34c230c7-5723-5882-a379-8fd938f48cb2"
+Parent: "b0cfbb7c-a481-4108-8465-92e9604ba84f"
+Template: "5c547d4e-7111-4995-95b0-6b561751bf2e"
+Path: "/sitecore/layout/Placeholder Settings/Project/signal-desk/Section Content"
+SharedFields:
+- ID: "7256bdab-1fd2-49dd-b205-cb4873d2917c"
+  Hint: Placeholder Key
+  Value: "showcase-section-content-{*}"
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "fa0e5b27-ed14-4b88-82dc-012303cb5f1d"
+- ID: "e391b526-d0c5-439d-803e-17512eae6222"
+  Hint: Allowed Controls
+  Value: |
+    {69FEB6B5-2AC9-43E8-93A1-CB0895E8C5D7}
+    {BD23CA8A-EFE6-4676-BA3E-8A283E725425}
+    {C89F6F04-CA26-4457-8D7E-503228E44021}
+    {A8FA3F6D-D1F0-4450-9DBE-9D2E459AE8DF}
+    {852B118E-0DD0-46BE-9C6C-ACA14E4685B2}
+    {FB19B975-9C4A-47A3-B2B8-7B3837159146}
+    {86D4978C-DA8A-4FFC-96EA-A2B300E9CED0}
+    {A2BB3198-28A4-8703-943E-65DEB39F5C7D}
+    {105A89A5-2BDC-4A7D-8E57-1541482D45A1}
+    {E4C69824-43C4-46DF-9347-DE4C8B4AF1A3}
+    {5F967931-C130-492B-B416-4A5B0F050028}
+    {6A4FA476-F7FF-5E1D-897E-B331E0E10073}
+    {37E851B4-A324-5DB4-8317-83C2CD1658C8}
+    {3EE4BF87-3A2E-5B7F-ACE3-EC0B320B7069}
+    {5F3DA819-EEEC-50B6-ADBF-1D49EA6E3AD4}
+    {5338C53D-9AC9-5867-AC25-1AD2550C3B54}
+    {C05A7E71-8130-5436-B16C-FF5E4161F958}
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261203T193053Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "babb7f9a-568b-4bdb-8e86-dedc3abd1d91"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261203T193440Z
+- Language: "es-ES"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261203T193053Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "94a4d81c-da51-43bf-a7e9-d2a0b2baf32c"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261203T193440Z

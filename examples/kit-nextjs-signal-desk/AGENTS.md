@@ -24,6 +24,8 @@ Keep article photos and worksheets in the DAM seed manifest and reference copies
 
 Use [demo/SETUP.md](demo/SETUP.md) as the entry point for a new environment. Update it when adding a demo integration or changing the restore sequence. Record the seed data or script, tenant-specific configuration, and a verification step. For DAM imagery, seed English and Spanish descriptions and alt text, retain the localized titles in the manifest, and reuse the controlled tag vocabulary. Verify one image in both locales and check its linked tags before running a full seed against a new sandbox.
 
+Use the [Sitecore Connect handoff](demo/SITECORE-CONNECT-HANDOFF.md) to resume the Support and abandoned-cart recipes or the scheduled Auth0 profile refresh. Check which recipe steps passed before starting a new test.
+
 Start a new setup with the [accounts and MCP servers checklist](demo/SETUP.md#accounts-and-mcp-servers). Tell the user which account or tenant access is needed before setup, including the Auth0 administrator account. Verify each connection against the intended demo environment before creating resources.
 
 For Brand Context work, follow the [Signal & Desk setup workflow](demo/SETUP.md#configure-brand-context-and-the-brand-kit). Verify the context name, source, and file contents through Marketer MCP after edits in SitecoreAI.
@@ -57,6 +59,8 @@ Reuse the storefront quantity selector for product detail and cart forms. Produc
 Scope storefront element defaults to `.signal-desk-storefront` and apply button styles through storefront classes such as `.button` and `.header-icon`. Sitecore Page Builder injects toolbar buttons into the canvas document. Global button padding made their background icons appear twice. After changing base styles, select a component in Page Builder and verify in DevTools that storefront padding applies only to storefront buttons.
 
 Register new Page Builder renderings in the site's Signal Desk category under Available Renderings and allow them in the intended placeholder settings. Keep the grouping checkbox enabled on the parent Available Renderings item. Verify that the category appears and that the rendering can be added in English and Spanish.
+
+Use the site-relative **Data → Showcase Components** location for shared renderings. Follow the [component catalog](README.md#page-builder-demo-component-catalog) for the allowed child renderings and observable Preview behavior. Serialize new green Media Library icons with their rendering references.
 
 On quote review, show product photos and quantities above the storefront quote simulation. Use sample products and a non-submitting form in Page Builder. Follow the [business quote rehearsal](demo/SETUP.md#b2b-quote) and verify the summary and localized confirmation in both languages.
 

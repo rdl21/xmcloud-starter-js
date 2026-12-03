@@ -3,7 +3,7 @@ import { copy, formatPrice, type Locale } from '../../lib/content';
 import { demoCartAbandonmentEnabled } from '../../lib/cart-events';
 import type { resolveProduct } from '../../lib/products';
 import { NavigationLink } from './NavigationLink';
-import { CartAbandonmentDemo } from './CartAbandonmentDemo';
+import { CartAbandonmentDemo, CartAbandonmentFeedback } from './CartAbandonmentDemo';
 import { PendingButton } from './PendingButton';
 import { QuantitySelect } from './QuantitySelect';
 import { Asset, CartIcon } from './Storefront';
@@ -22,9 +22,11 @@ export function CartProductThumbnail({ product, sizes }: { product: CartProductL
   </div>;
 }
 
-export function CartDetails({ locale, lines, total, businessBuyer, stockShortage, showStockMessage }: {
+export function CartDetails({ locale, lines, total, businessBuyer, stockShortage, showStockMessage, abandonmentStatus, demoCartId }: {
   locale: Locale; lines: (CartProductLine & { maxQuantity: number })[]; total: number;
   businessBuyer: boolean; stockShortage: boolean; showStockMessage: boolean;
+  abandonmentStatus?: string | string[];
+  demoCartId?: string | string[];
 }) {
   const t = copy[locale];
   const shop = `/${locale}/shop`;
@@ -69,11 +71,12 @@ export function CartDetails({ locale, lines, total, businessBuyer, stockShortage
           <dl><dt>{businessBuyer ? t.estimatedSubtotal : t.total}</dt><dd>{formatPrice(locale, total)}</dd></dl>
           {(businessBuyer || !stockShortage) && <NavigationLink className="button cart-checkout"
             href={`/${locale}/${businessBuyer ? 'quote' : 'checkout'}`}>{businessBuyer ? t.quote : t.checkout}</NavigationLink>}
-          {demoCartAbandonmentEnabled && <CartAbandonmentDemo locale={locale} />}
+          {demoCartAbandonmentEnabled && <CartAbandonmentDemo locale={locale} status={abandonmentStatus} />}
         </aside>
       </div> : (
         <div className="cart-empty">
           <CartIcon />
+          {demoCartAbandonmentEnabled && <CartAbandonmentFeedback locale={locale} status={abandonmentStatus} cartId={demoCartId} />}
           <p>{t.empty}</p>
           <NavigationLink className="button cart-checkout" href={shop}>{t.continueShopping}</NavigationLink>
         </div>

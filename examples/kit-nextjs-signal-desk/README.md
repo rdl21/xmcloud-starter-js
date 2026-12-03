@@ -65,6 +65,20 @@ For the DAM picker test, select the hero's Image field and choose an approved Co
 
 Use **Rich Text Block** for an editable heading or a mix of text, lists, and links. In the datasource dialog, select **Data → Rich Text Blocks**, then create a **Rich Text Block** item. Set the heading level in the **Text** field toolbar. For other live edits, use **Call to Action** to demonstrate changing the destination and **Promo Tile** to demonstrate replacing an image and updating copy.
 
+The reusable components below are available in the **Signal Desk** group. Select or create their datasources in **Data → Showcase Components**. The datasource location resolves from the current site, so a second site with the same folder can reuse the rendering definitions and supply its own content. The green icons are serialized in `SignalDesk.Media` with the other Page Builder icons.
+
+| Component | Authoring workflow |
+|---|---|
+| **Page Section** | Add an optional heading and introduction. Drop existing components into **Section Content**. Use **Accent background** and **Narrow width** when the section needs additional separation. |
+| **Content Tabs** | Add **Tab Panel** items to **Tab Items**, name the tabs, and drop content into each panel. The editor displays the panels in order for editing. In Preview, use the tab labels or the arrow, Home, and End keys to switch panels. |
+| **Metrics Strip** | Add **Metric** items under **Metric Items** and fill in the value, label, and optional context for each. |
+| **Comparison Table** | Name the options, then add **Comparison Row** items with one value for each option. Fill in the third option heading to show the third option column. |
+| **Testimonial** | Add a quote with an optional name and context. Combine multiple testimonials inside a Page Section. |
+| **Logo Strip** | Add **Logo** items, give each a name for its accessible label, and choose an image and optional link. |
+| **Announcement Banner** | Add a title, message, and optional CTA. Enable **Allow dismissal** to let visitors close it for the current page view. |
+
+For a cross-site rehearsal, add Page Section, Content Tabs, and Metrics Strip to **For business** in both languages. Verify the icon picker, empty drop zones, and runtime tabs in Page Builder. Use the same component types with a separate stylesheet and site datasources when assembling a second demo.
+
 Open **Shop**, **Search**, **Cart**, or **Product Details** under Home in Page Builder. Add components above or below the fixed storefront UI. Product Details shows a sample Relay product in the editor. Components on that page are shared across product URLs.
 
 On Home, select **Featured Product** and open **Content**. Select or create a Featured Product content item and set **Product SKU** to a Content Hub value such as `SD-RELAY-01`. The homepage starts with Relay in both languages. The storefront matches the SKU to `ProductNumber` within the Signal & Desk catalog and uses the localized product label to build `/{locale}/shop/{sku}/{display-name-slug}`.

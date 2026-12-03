@@ -2,7 +2,7 @@
 
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { randomUUID } from 'node:crypto';
+import { randomInt, randomUUID } from 'node:crypto';
 import { getAccount } from '../../lib/auth';
 import { cartCookie, maxCartQuantity, parseCart, parseQuantity, quoteCartKey } from '../../lib/cart';
 import { cartEventReporter, demoCartAbandonmentEnabled } from '../../lib/cart-events';
@@ -109,13 +109,20 @@ export async function requestQuote(
   redirect(`/${locale}/quote?complete=1`);
 }
 
-export async function simulateCartAbandonment(locale: string): Promise<'sent' | 'unavailable' | 'empty' | 'failed'> {
-  if (!demoCartAbandonmentEnabled || !isLocale(locale)) return 'unavailable';
+export async function simulateCartAbandonment(locale: string) {
+  if (!demoCartAbandonmentEnabled || !isLocale(locale)) return;
+  const cartPath = `/${locale}/cart`;
   const jar = await cookies();
-  const { items, revision } = parseCart(jar.get(cartCookie)?.value);
+  const { items } = parseCart(jar.get(cartCookie)?.value);
   const itemCount = Object.values(items).reduce((total, quantity) => total + quantity, 0);
-  if (!itemCount) return 'empty';
+  if (!itemCount) redirect(`${cartPath}?abandonment=empty`);
   const reportCart = cartEventReporter(jar.get('sc_cid')?.value, locale);
-  if (!reportCart) return 'unavailable';
-  return await reportCart({ type: 'demo-abandon', cartId: revision ?? randomUUID(), itemCount }) ? 'sent' : 'failed';
+  if (!reportCart) redirect(`${cartPath}?abandonment=unavailable`);
+  const cartId = `demo-cart-${randomInt(100_000_000, 1_000_000_000)}`;
+  const sent = await reportCart({ type: 'demo-abandon', cartId, itemCount });
+  if (!sent) redirect(`${cartPath}?abandonment=failed`);
+
+  jar.delete(cartCookie);
+  await reportCart({ type: 'replace', lines: [] });
+  redirect(`${cartPath}?abandonment=sent&demoCartId=${cartId}`);
 }

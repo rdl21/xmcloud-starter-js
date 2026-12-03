@@ -24,7 +24,7 @@ function localHref(href: string, locale: string) {
   return href === '/' ? prefix : `${prefix}${href}`;
 }
 
-function localizedLink(field: LinkField, locale: string, editing: boolean): LinkField {
+export function localizedLink(field: LinkField, locale: string, editing: boolean): LinkField {
   const href = field.value?.href;
   return !editing && href ? { ...field, value: { ...field.value, href: localHref(href, locale) } } : field;
 }

@@ -171,7 +171,7 @@ Use **Test request** and confirm that the inspector receives the POST and body. 
 
 ### Simulate the commerce event from the cart
 
-Set `ENABLE_DEMO_CART_ABANDONMENT=true` alongside `NEXT_PUBLIC_ENABLE_DEMO_ANALYTICS=true` on the demo storefront. Add a product and open **Carrito → Simular carrito abandonado**. The button sends `SIGNAL_DESK.cart_abandoned` with the cart reference, language, item count, and `demo=true`. The cart stays available for checkout.
+Set `ENABLE_DEMO_CART_ABANDONMENT=true` alongside `NEXT_PUBLIC_ENABLE_DEMO_ANALYTICS=true` on the demo storefront. Add a product and open **Carrito → Simular carrito abandonado**. The button sends `SIGNAL_DESK.cart_abandoned` with a new demo cart number, language, item count, and `demo=true`. After Sitecore accepts the event, the storefront clears the cart and shows the demo cart number. A failed send keeps the items available for retry.
 
 To rehearse the full event-to-webhook flow, publish the Custom Event experience with the temporary test webhook configured. Verify the incoming custom event in **Optimization → Profiles → Engagement → Events** and the POST in the webhook inspector. A storefront success message means Sitecore accepted the event. Check the webhook separately for action delivery.
 
