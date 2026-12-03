@@ -30,6 +30,15 @@
       "buildCommand": "build",
       "runCommand": "next:start"
     },
+    "kit-nextjs-signal-desk": {
+      "path": "./examples/kit-nextjs-signal-desk",
+      "nodeVersion": "24.22.3",
+      "packageManager": "npm",
+      "enabled": true,
+      "type": "sxa",
+      "buildCommand": "build",
+      "runCommand": "start"
+    },
     "kit-nextjs-location-starter": {
       "path": "./examples/kit-nextjs-location-finder",
       "nodeVersion": "24.22.3",

@@ -5,6 +5,8 @@ import sitecoreConfig from '../sitecore.config';
 import { auth } from './lib/auth';
 import { isLocale, sitecoreLanguages } from './lib/content';
 
+const personalizedPagePaths = new Set(['', 'shop', 'resources', 'business', 'support', 'about']);
+
 const personalize = sitecoreConfig && process.env.NEXT_PUBLIC_ENABLE_DEMO_ANALYTICS === 'true'
   ? new PersonalizeProxy({
     ...sitecoreConfig.api.edge,
@@ -21,7 +23,7 @@ export async function proxy(request: NextRequest) {
   if (!isLocale(locale) || request.method !== 'GET') return response;
   if (normalizePersonalizedRewrite(pathname) !== pathname) return new NextResponse(null, { status: 404 });
   const path = segments.join('/');
-  if (!personalize || (path !== '' && path !== 'business' && path !== 'resources') ||
+  if (!personalize || !personalizedPagePaths.has(path) ||
       response.status !== 200 || response.headers.get('x-middleware-next') !== '1' ||
       request.cookies.has('__prerender_bypass')) return response;
 

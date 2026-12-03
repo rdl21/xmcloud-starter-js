@@ -50,7 +50,7 @@ async function route(params: PageProps['params']) {
     ? await resolveProduct(sku ?? products[0].sku, locale) : undefined;
   if (sku && !product) notFound();
   const resource = resourceRoute && !preview ? await getResourcePage(locale, slug) : undefined;
-  const page = preview ?? (contentRoute ? await getCmsPage(locale, commercePage ?? cmsPath) : undefined);
+  const page = preview ?? (contentRoute ? await getCmsPage(locale, sku ? productDetailsPage : cmsPath) : undefined);
   const item = page?.layout.sitecore.route;
   const kind = guidePath ? resource?.kind ?? getGuideKind(item?.templateId) : undefined;
   if (guidePath && (!kind || (kind === 'category' && path.length !== 2))) notFound();
