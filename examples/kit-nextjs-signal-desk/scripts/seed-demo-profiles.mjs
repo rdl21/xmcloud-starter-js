@@ -28,11 +28,12 @@ async function requestJson(url, label, options) {
 }
 
 async function main(args) {
-  if (args.length > 1 || args.some((arg) => arg !== '--push')) {
-    throw new Error('Usage: node scripts/seed-demo-profiles.mjs [--push]');
+  if (args.length > 1 || args.some((arg) => !['--push', '--avatars'].includes(arg))) {
+    throw new Error('Usage: node scripts/seed-demo-profiles.mjs [--push | --avatars]');
   }
 
   const push = args.includes('--push');
+  const avatarsOnly = args.includes('--avatars');
   const domain = requiredEnv('AUTH0_DOMAIN');
   const managementHost = process.env.AUTH0_MANAGEMENT_DOMAIN || domain;
   const management = httpsUrl(`https://${managementHost}/api/v2/`, 'the Auth0 Management API');
@@ -46,8 +47,9 @@ async function main(args) {
   const asOf = new Date();
   const rows = [];
   const ids = new Set();
+  const avatars = [];
 
-  for (const { emailAlias } of accounts) {
+  for (const { emailAlias, avatar } of accounts) {
     const lookup = new URL('users-by-email', management);
     lookup.searchParams.set('email', `${emailAlias}@${emailDomain}`);
     const users = await requestJson(lookup, 'Auth0 user lookup', { headers: auth0Headers });
@@ -62,6 +64,13 @@ async function main(args) {
     const id = auth0VisitorId(domain, user.user_id);
     if (ids.has(id)) throw new Error('Two seed entries resolved to the same Auth0 account.');
     ids.add(id);
+    if (avatarsOnly) {
+      if (typeof avatar !== 'string' || !/^[a-z]+$/.test(avatar)) {
+        throw new Error(`Missing avatar key for ${emailAlias}.`);
+      }
+      avatars.push(`${id}:${avatar}`);
+      continue;
+    }
 
     const rolesUrl = new URL(`users/${encodeURIComponent(user.user_id)}/roles`, management);
     rolesUrl.searchParams.set('per_page', '100');
@@ -78,6 +87,11 @@ async function main(args) {
       identifiers: [{ provider: 'SignalDeskAuth0', id }],
       extensions: { account_type: accountType, workspace, age_band },
     });
+  }
+
+  if (avatarsOnly) {
+    console.log(avatars.join(','));
+    return;
   }
 
   const jsonl = rows.map((row) => JSON.stringify(row)).join('\n') + '\n';

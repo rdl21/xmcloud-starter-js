@@ -46,10 +46,11 @@ Use the [Brand Context workflow](../examples/kit-nextjs-signal-desk/demo/SETUP.m
 
 The Sitecore CLI (`dotnet sitecore`) and Developer MCP maintain separate login state. Run `dotnet sitecore env list` from the repo root and verify that the alias resolves to the intended authoring host before using it. The existing `authoring` alias may need its own reauthentication if the CLI reports an expired refresh token.
 
-1. Validate the structure locally with `dotnet sitecore ser validate -i SignalDesk.Structure`.
-2. Preview a scoped push with `dotnet sitecore ser push -n <verified-alias> -i SignalDesk.Structure --what-if`. Review the item paths and operations before applying the requested push.
-3. The [demo content module](../authoring/items/signal-desk/SignalDesk.DemoContent.module.json) scopes the snapshot to the Signal Desk collection. Pull it and its structure dependency with `dotnet sitecore ser pull -n <verified-alias> -i 'SignalDesk.*'`. Check the resulting YAML for page items, language versions, and the presentation and layout dependencies required for a restore.
-4. Verify reproducibility by validating the modules, restoring to a clean demo environment, publishing, and checking the storefront. The structure module alone restores templates and fields. A full restore also needs the site and content snapshot, required rendering items, and the rendering host configuration.
+1. Before changing Signal & Desk in Sitecore or editing its local files, pull the relevant serialization modules from the verified authoring environment. For templates, renderings, and placeholders, run `dotnet sitecore ser pull -n <verified-alias> -i SignalDesk.Structure`. If local YAML has pending edits, preview the pull with `--what-if` and reconcile any overlapping changes first. Review the pulled YAML before starting work.
+2. Validate the structure locally with `dotnet sitecore ser validate -i SignalDesk.Structure`.
+3. Preview a scoped push with `dotnet sitecore ser push -n <verified-alias> -i SignalDesk.Structure --what-if`. Review the item paths and operations before applying the requested push.
+4. For a full Signal & Desk snapshot, pull the [demo content module](../authoring/items/signal-desk/SignalDesk.DemoContent.module.json) and its dependencies with `dotnet sitecore ser pull -n <verified-alias> -i 'SignalDesk.*'`. Check the resulting YAML for page items, language versions, and the presentation and layout dependencies required for a restore.
+5. Verify reproducibility by validating the modules, restoring to a clean demo environment, publishing, and checking the storefront. The structure module alone restores templates and fields. A full restore also needs the site and content snapshot, required rendering items, and the rendering host configuration.
 
 ### Restore an authoring baseline
 

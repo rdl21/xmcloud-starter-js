@@ -8,15 +8,23 @@ import { PendingButton } from './PendingButton';
 import { QuantitySelect } from './QuantitySelect';
 import { Asset, CartIcon } from './Storefront';
 
-type CartLine = {
+export type CartProductLine = {
   sku: string;
   count: number;
-  maxQuantity: number;
   product: Awaited<ReturnType<typeof resolveProduct>>;
 };
 
-export function CartDetails({ locale, lines, total, stockShortage, showStockMessage }: {
-  locale: Locale; lines: CartLine[]; total: number; stockShortage: boolean; showStockMessage: boolean;
+export function CartProductThumbnail({ product, sizes }: { product: CartProductLine['product']; sizes: string }) {
+  return <div className="cart-thumbnail" aria-hidden="true">
+    {product?.asset || product?.image
+      ? <Asset fields={undefined} kind={product.asset} image={product.image} sizes={sizes} />
+      : <CartIcon />}
+  </div>;
+}
+
+export function CartDetails({ locale, lines, total, businessBuyer, stockShortage, showStockMessage }: {
+  locale: Locale; lines: (CartProductLine & { maxQuantity: number })[]; total: number;
+  businessBuyer: boolean; stockShortage: boolean; showStockMessage: boolean;
 }) {
   const t = copy[locale];
   const shop = `/${locale}/shop`;
@@ -27,7 +35,7 @@ export function CartDetails({ locale, lines, total, stockShortage, showStockMess
         <h1>{t.cart}</h1>
         {lines.length > 0 && <NavigationLink className="cart-shop-link" href={shop}>{t.continueShopping}</NavigationLink>}
       </div>
-      {showStockMessage && <p className="cart-notice" role="status">{t.stockChanged}</p>}
+      {showStockMessage && <p className="cart-notice" role="status">{businessBuyer ? t.quoteStockNotice : t.stockChanged}</p>}
       {lines.length ? <div className="cart-layout">
         <ul className="cart-lines">
           {lines.map(({ sku, count, maxQuantity, product }) => {
@@ -35,11 +43,7 @@ export function CartDetails({ locale, lines, total, stockShortage, showStockMess
             const price = product?.price;
             return (
               <li className="cart-line" key={sku}>
-                <div className="cart-thumbnail">
-                  {product?.asset || product?.image
-                    ? <Asset fields={undefined} kind={product.asset} image={product.image} />
-                    : <CartIcon />}
-                </div>
+                <CartProductThumbnail product={product} sizes="(max-width: 420px) 64px, 112px" />
                 <div className="cart-item">
                   <h2>{product ? <NavigationLink href={`/${locale}/${product.path}`}>{title}</NavigationLink> : title}</h2>
                   <p>{price === undefined ? t.itemUnavailable : `${formatPrice(locale, price)} ${t.unitPrice}`}</p>
@@ -62,8 +66,9 @@ export function CartDetails({ locale, lines, total, stockShortage, showStockMess
         </ul>
         <aside className="cart-summary">
           <h2>{t.orderSummary}</h2>
-          <dl><dt>{t.total}</dt><dd>{formatPrice(locale, total)}</dd></dl>
-          {!stockShortage && <NavigationLink className="button cart-checkout" href={`/${locale}/checkout`}>{t.checkout}</NavigationLink>}
+          <dl><dt>{businessBuyer ? t.estimatedSubtotal : t.total}</dt><dd>{formatPrice(locale, total)}</dd></dl>
+          {(businessBuyer || !stockShortage) && <NavigationLink className="button cart-checkout"
+            href={`/${locale}/${businessBuyer ? 'quote' : 'checkout'}`}>{businessBuyer ? t.quote : t.checkout}</NavigationLink>}
           {demoCartAbandonmentEnabled && <CartAbandonmentDemo locale={locale} />}
         </aside>
       </div> : (

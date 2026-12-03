@@ -2,15 +2,13 @@ import Image from 'next/image';
 import { Image as SitecoreImage, Text, type ImageField } from '@sitecore-content-sdk/nextjs';
 import { NavigationLink, SitePageLink } from './NavigationLink';
 import type { ReactNode } from 'react';
-import { auth, authLink, type getAudience } from '../../lib/auth';
+import { auth, authLink, type AccountAudience } from '../../lib/auth';
 import { copy, formatPrice, type AssetName, type Locale } from '../../lib/content';
 import { readEditableText, readImage, type CmsFields } from '../../lib/sitecore';
 import { SearchDialog } from './SearchDialog';
 import { AccountMenu } from './AccountMenu';
 import { MobileMenu } from './MobileMenu';
 import { MenuIcon } from './MenuIcon';
-
-type Audience = Awaited<ReturnType<typeof getAudience>>;
 
 function BrandLink({ locale, editorHref }: { locale: Locale; editorHref?: string }) {
   return <SitePageLink className="wordmark" href={`/${locale}`} editorHref={editorHref}>
@@ -26,9 +24,9 @@ export function CartIcon() {
   </svg>;
 }
 
-export function Asset({ fields, kind, eager, category, editing, image: suppliedImage }: {
+export function Asset({ fields, kind, eager, category, editing, image: suppliedImage, sizes }: {
   fields: CmsFields; kind?: AssetName; eager?: boolean; category?: boolean; editing?: boolean;
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string }; sizes?: string;
 }) {
   const image = readImage(fields);
   const src = suppliedImage?.src ?? image?.src ?? (kind && `/images/${kind}.webp`);
@@ -42,13 +40,14 @@ export function Asset({ fields, kind, eager, category, editing, image: suppliedI
       {editableImage ? <SitecoreImage field={image ? { ...editableImage, value: { ...editableImage.value, src: image.src } } : editableImage}
         className="editable-asset-image" />
         : src && <Image src={src} alt={suppliedImage?.alt || image?.alt || ''} fill
-          unoptimized={Boolean(suppliedImage || image)} preload={eager} sizes="(max-width: 720px) 100vw, 55vw" />}
+          unoptimized={Boolean(suppliedImage || image)} preload={eager}
+          sizes={sizes ?? '(max-width: 720px) 100vw, 55vw'} />}
     </div>
   );
 }
 
-export function Storefront({ locale, path, audience, quantity, children, editorLinks, isPreview }: {
-  locale: Locale; path: string; audience: Audience; quantity: number; children: ReactNode;
+export function Storefront({ locale, path, audience, avatar, quantity, children, editorLinks, isPreview }: {
+  locale: Locale; path: string; audience: AccountAudience | 'guest'; avatar?: string; quantity: number; children: ReactNode;
   editorLinks?: Record<string, string>;
   isPreview?: boolean;
 }) {
@@ -99,7 +98,7 @@ export function Storefront({ locale, path, audience, quantity, children, editorL
           </SitePageLink>
           {auth && <AccountMenu key={`${locale}:${path}:${audience}`} locale={locale}
             authHref={audience === 'guest' ? authLink(locale, false, 'account') : authLink(locale, true)}
-            signedIn={audience !== 'guest'} onProfile={path === 'account'} />}
+            audience={audience} avatar={avatar} onProfile={path === 'account'} />}
           <MobileMenu key={`${locale}:${path}`} label={navigationLabel}>
             {pageLinks(true)}
             <div className="mobile-menu-language">

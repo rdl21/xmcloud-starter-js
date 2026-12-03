@@ -1,5 +1,93 @@
 [
   {
+    "file": "avatars/maya-avatar.png",
+    "contentHubAssetId": 38012,
+    "title": "Signal & Desk Demo Avatar — Maya",
+    "titleEs": "Avatar de demostración de Signal & Desk — Maya",
+    "category": "Demo account imagery",
+    "description": "AI-generated headshot for Maya, a fictional Signal & Desk consumer demo persona.",
+    "descriptionEs": "Retrato generado con IA para Maya, consumidora del entorno de demostración de Signal & Desk.",
+    "altText": {
+      "en": "Portrait of Maya, a fictional demo account",
+      "es-ES": "Retrato de Maya, una cuenta de demostración ficticia"
+    },
+    "tags": [
+      "demo avatar",
+      "storefront profile"
+    ],
+    "damTags": [
+      "demo avatar"
+    ],
+    "source": "AI-generated demo account portrait",
+    "storefrontSource": "public/images/avatars/maya.webp"
+  },
+  {
+    "file": "avatars/sofia-avatar.png",
+    "contentHubAssetId": 38022,
+    "title": "Signal & Desk Demo Avatar — Sofia",
+    "titleEs": "Avatar de demostración de Signal & Desk — Sofia",
+    "category": "Demo account imagery",
+    "description": "AI-generated headshot for Sofia, a fictional Signal & Desk consumer demo persona.",
+    "descriptionEs": "Retrato generado con IA para Sofia, consumidora del entorno de demostración de Signal & Desk.",
+    "altText": {
+      "en": "Portrait of Sofia, a fictional demo account",
+      "es-ES": "Retrato de Sofia, una cuenta de demostración ficticia"
+    },
+    "tags": [
+      "demo avatar",
+      "storefront profile"
+    ],
+    "damTags": [
+      "demo avatar"
+    ],
+    "source": "AI-generated demo account portrait",
+    "storefrontSource": "public/images/avatars/sofia.webp"
+  },
+  {
+    "file": "avatars/john-avatar.png",
+    "contentHubAssetId": 38031,
+    "title": "Signal & Desk Demo Avatar — John",
+    "titleEs": "Avatar de demostración de Signal & Desk — John",
+    "category": "Demo account imagery",
+    "description": "AI-generated headshot for John, a fictional Signal & Desk business buyer demo persona.",
+    "descriptionEs": "Retrato generado con IA para John, comprador empresarial del entorno de demostración de Signal & Desk.",
+    "altText": {
+      "en": "Portrait of John, a fictional demo account",
+      "es-ES": "Retrato de John, una cuenta de demostración ficticia"
+    },
+    "tags": [
+      "demo avatar",
+      "storefront profile"
+    ],
+    "damTags": [
+      "demo avatar"
+    ],
+    "source": "AI-generated demo account portrait",
+    "storefrontSource": "public/images/avatars/john.webp"
+  },
+  {
+    "file": "avatars/alex-avatar.png",
+    "contentHubAssetId": 38040,
+    "title": "Signal & Desk Demo Avatar — Alex",
+    "titleEs": "Avatar de demostración de Signal & Desk — Alex",
+    "category": "Demo account imagery",
+    "description": "AI-generated headshot for Alex, a fictional Signal & Desk business buyer demo persona.",
+    "descriptionEs": "Retrato generado con IA para Alex, perfil de compras empresariales del entorno de demostración de Signal & Desk.",
+    "altText": {
+      "en": "Portrait of Alex, a fictional demo account",
+      "es-ES": "Retrato de Alex, una cuenta de demostración ficticia"
+    },
+    "tags": [
+      "demo avatar",
+      "storefront profile"
+    ],
+    "damTags": [
+      "demo avatar"
+    ],
+    "source": "AI-generated demo account portrait",
+    "storefrontSource": "public/images/avatars/alex.webp"
+  },
+  {
     "file": "about/team-outside-studio.png",
     "contentHubAssetId": 37980,
     "title": "Signal & Desk Team Outside the Studio",

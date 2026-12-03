@@ -32,6 +32,8 @@ For Brand Context work, follow the [Signal & Desk setup workflow](demo/SETUP.md#
 
 Keep demo account facts in [Auth0 user metadata](demo/DEMO-ACCOUNTS.md). Verify the read-only account page after a fresh sign-in. Buyer roles control access to business quoting. Configure promotional audiences in SitecoreAI from tracked behavior and approved profile traits.
 
+Match the four demo portrait keys to tenant-scoped Auth0 subject identifiers with the [demo profile lookup](demo/DEMO-ACCOUNTS.md#link-the-demo-portraits). Keep the portrait originals in the bulk DAM manifest and verify the profile badge against the signed-in role in both languages.
+
 Use the shared storefront identity and age-band helpers when importing Auth0 demo profiles. Follow the [profile import setup](demo/SETUP.md#import-the-auth0-demo-profiles) and verify the batch results and identity match after sign-in.
 
 Keep fixed presentation choices in Sitecore Droplists when the storefront consumes stable string keys. Serialize the option items with the field definitions in `SignalDesk.Structure`. Keep the item names stable and localize their display names. Verify the picker and rendered result in both languages.
@@ -46,6 +48,8 @@ Store cart quantities by SKU and normalize older cart cookies on read. Verify th
 
 Report commerce changes from successful cart server actions with the existing Sitecore browser ID. Follow the [abandoned-cart rehearsal](demo/PERSONALIZATION-HANDBOOK.md#abandoned-cart-email) and verify cart removal and checkout suppress abandonment before using an email action.
 
+Report the quote conversion from the accepted business quote server action. Match the reviewed cart to the current cart and send only aggregate counts and locale. Verify submission and refresh using the [business quote rehearsal](demo/SETUP.md#b2b-quote).
+
 Reuse the storefront quantity selector for product detail and cart forms. Product detail quantities start at one and account for units already in the cart. Cart quantities replace the current line count. Verify both forms against the same server-side stock and per-SKU limit.
 
 ## Commerce pages
@@ -54,11 +58,15 @@ Scope storefront element defaults to `.signal-desk-storefront` and apply button 
 
 Register new Page Builder renderings in the site's Signal Desk category under Available Renderings and allow them in the intended placeholder settings. Keep the grouping checkbox enabled on the parent Available Renderings item. Verify that the category appears and that the rendering can be added in English and Spanish.
 
+On quote review, show product photos and quantities above the storefront quote simulation. Use sample products and a non-submitting form in Page Builder. Follow the [business quote rehearsal](demo/SETUP.md#b2b-quote) and verify the summary and localized confirmation in both languages.
+
 Use the shared Storefront Promos datasource for Promo Tile, Promo Row, and Call to Action. Keep Action available in Page Builder and show the public button only when it has a destination. Verify both languages and the empty Action example on For business.
 
 Reuse the `personalized-content-label` style for any new personalized demo component. Follow the [visual marker guidance](demo/PERSONALIZATION-HANDBOOK.md#visual-marker-for-personalized-demo-content) and verify the label in both languages on each component background.
 
 Use the FAQ rendering in Main or Footer for a reusable question group. Keep the Support FAQ first in Main so the footer link lands before the support form. Store the localized heading under Data → FAQs and each question and rich-text answer under Data → FAQ Questions. Use the nested FAQ Questions placeholder to manage order and membership. Preview both languages and check that each public disclosure opens with the keyboard.
+
+Keep reusable native form styling in [the Sitecore Forms stylesheet](demo/forms/signal-desk.css). Apply it through the [Sitecore Forms style workflow](demo/SETUP.md#style-the-contact-and-support-forms). Use the generated form’s shared class names and verify keyboard focus, validation, and conditional field visibility in Preview.
 
 Use the collection-provisioned `Project/signal-desk` folders for custom rendering definitions, templates, and placeholder settings. Register the three root settings in the Signal & Desk Storefront Layout. Preserve item IDs when reorganizing presentation definitions so existing layouts and template references still resolve.
 

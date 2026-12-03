@@ -252,11 +252,78 @@ node scripts/seed-demo-profiles.mjs --push
 
 The first command prints the JSONL batch for review. It contains the opaque identifier, account type, workspace, and age band. The second command submits an upsert. Under **Profile import → Uploads**, find the batch ID and confirm that all four records completed successfully. Inspect a known profile and sign in with its demo account to verify identity matching. On later runs the script reads fresh Auth0 metadata and recalculates the band using the current UTC date. For a recurring refresh, supply a fresh Management API token each run, run one batch at a time, and check the final batch result. [Profile Import API](https://doc.sitecore.com/sai/en/developers/sitecoreai/profile-import/profile-import-api.html)
 
+## Rehearse forms and business quoting
+
+Use the [Contact Forms and Sitecore Connect presenter notes](CONTACT-FORMS-DEMO.md) and the [B2B quote presenter notes](B2B-QUOTE-DEMO.md) for the walkthrough. The steps below cover tenant setup and verification.
+
+Use native Sitecore Forms and a Connect recipe for Contact & Support. Use the storefront quote simulation to rehearse the business buying journey and its custom analytics event.
+
+### Contact & Support
+
+1. In **Design → Forms**, finish the English **Contact & Support** draft. From the Forms dashboard, open its row menu, choose **Duplicate**, and name the copy **Contact & Support (ES)**. On both forms, use visible labels above the inputs and make all four fields required. Translate the copy’s labels, topic prompt and options, validation text, button, and submit messages. [Create a form](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/create-a-form.html) · [Duplicate a form](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/working-with-forms-dashboards/work-with-the-forms-dashboard.html#duplicate-a-form)
+
+   | Field key | English | Spanish | Type |
+   | --- | --- | --- | --- |
+   | `name` | Name | Nombre | Short text |
+   | `email` | Email | Correo electrónico | Email |
+   | `topic` | Topic | Tema | Select |
+   | `message` | Message | Mensaje | Long text |
+
+   Give **Product support / Ayuda con un producto** the custom value `support` and **General inquiry / Consulta general** the value `general`. Keep these values and the field keys the same so both forms use the same recipe. [Configure select fields](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/designing-forms/work-with-field-items/configure-field-items.html)
+
+   | Form copy | English | Spanish (Spain) |
+   | --- | --- | --- |
+   | Topic prompt | Choose a topic | Elige un tema |
+   | Button | Send message | Enviar mensaje |
+   | Success | Thanks for reaching out. We’ve received your message. | Gracias por escribirnos. Hemos recibido tu mensaje. |
+   | Fail | We couldn’t send your message. Please try again. | No hemos podido enviar tu mensaje. Inténtalo de nuevo. |
+
+   Select **Success message** in **Settings → Choose submit action**. Edit both messages at the bottom of the Design canvas. [Edit form settings](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/edit-form-settings/edit-form-settings.html)
+
+   For the logic demo, add an optional **Select** field immediately after Topic in both forms. Set its internal **Name** to `product_sku` and its label to **Product (optional)** or **Producto (opcional)**. Use the prompt **Choose a product** or **Elige un producto** with no default selection. Add these catalog options with the same SKU as the custom value in both forms. [Catalog seed](product-catalog.json) · [Localized asset titles](asset-copies/asset-metadata.json)
+
+   | English option | Spanish option | Custom value |
+   | --- | --- | --- |
+   | Relay Wireless Headphones | Auriculares inalámbricos Relay | `SD-RELAY-01` |
+   | Quiet USB Microphone | Micrófono USB Quiet | `SD-QUIET-01` |
+   | Atlas Video Bar | Barra de videoconferencia Atlas | `SD-ATLAS-01` |
+   | Vista Webcam | Cámara web Vista | `SD-VISTA-01` |
+   | Anchor USB-C Dock | Base USB-C Anchor | `SD-ANCHOR-01` |
+   | Port Travel Hub | Concentrador USB-C de viaje Port | `SD-PORT-01` |
+   | Folio Laptop Stand | Soporte para portátil Folio | `SD-FOLIO-01` |
+   | Span Monitor Arm | Brazo para monitor Span | `SD-SPAN-01` |
+   | Arc Monitor Light | Barra de luz para monitor Arc | `SD-ARC-01` |
+   | Luma Desk Lamp | Lámpara de escritorio Luma | `SD-LUMA-01` |
+
+   To import the options in bulk, select the product field and use the database icon next to **Options** (**Map this field to a data source**). Supply a public JSON URL for the form’s language that returns an array such as `[{"value":"SD-RELAY-01","label":"Relay Wireless Headphones"}]`. The import saves the returned options on the field. Reimport and save the form after changing the list. The demo can use a catalog feed for this import while the submission webhook continues to start the Connect recipe. [Import options from an external data source](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/designing-forms/work-with-field-items/prefill-fields-values.html#prefill-fields-with-external-data-source)
+
+   In **Logic → Add logic**, set **Topic → is equal to → Product support** on the English form and **Tema → is equal to → Ayuda con un producto** on the Spanish form. Choose `support` if the picker displays custom values. Add the **Show field** action for the product selector and save. In Preview, check that it starts hidden, appears for product support, and disappears when you switch to a general inquiry. [Add logic to a form](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/designing-forms/add-logic-to-a-form.html)
+
+2. In the demo **Sitecore Connect** workspace, choose **Create → Recipe → Trigger from a webhook** and name it **Signal & Desk Contact & Support**. Select **PUT/POST with JSON payload**, copy the trigger URL, and use a sample from **Forms → Settings → Test webhook** to verify the keys and values against the trigger schema. Add **HTTP → Send request** to POST the submission to the receiving system. Include `product_sku` when `topic` is `support` and a product was selected. Then add **Send email** through the chosen mail connector. Use inboxes configured in the recipe and include the topic, submission details, and ticket ID if the receiving system returns one. Route the two topics to the appropriate recipients, or use one controlled test inbox with topic-specific subject lines for the first rehearsal. [Create a webhook-triggered recipe](https://doc.sitecore.com/cdp/en/users/sitecore-cdp/audience-export/create-a-recipe-in-sitecore-connect.html) · [HTTP webhook trigger](https://docs.workato.com/en/connectors/workato-webhooks/config.html)
+3. In **Forms → Settings → Manage webhooks**, create the HTTPS webhook for the recipe and select it in both forms. For an authenticated Connect endpoint, use API-key authentication if the workspace has **API Platform**. For a basic webhook during a sample-data rehearsal, keep the trigger URL private and use a shared header checked by the recipe before the outbound actions. Verify that requests without the expected header produce no ticket or email. Run **Test webhook** with sample values and confirm the Connect job, HTTP result, email delivery to the test inbox, and the Forms response. [Test a Forms webhook](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/edit-form-settings/work-with-webhooks.html#test-a-webhook) · [Forms custom headers](https://doc.sitecore.com/changelog/sitecoreai/28072026/add-custom-headers-to-forms-webhooks) · [Sitecore Connect API Platform](https://doc.sitecore.com/connect/en/users/sitecore-connect/api-platform.html)
+4. Use **Preview** in the Forms editor to inspect the draft while the recipe is being configured. For an in-page preview, activate each form with **Save and activate** after attaching its webhook. In Page Builder, select English on **Support** and **Contact**, then add **Form** to **Main** and select **Contact & Support**. Switch each page to Spanish (Spain) and select **Contact & Support (ES)** for that version. Place the form below the FAQ on Support and in the main content on Contact. Preview all four placements before publishing. [Activate a form](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/activate-a-form.html) · [Enable the Form rendering in Page Builder](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/enable-forms-in-the-page-builder.html)
+5. Apply the [shared Forms style](#style-the-contact-and-support-forms). Preview both languages on desktop and mobile. Publish the language placements when ready.
+6. Set the host's analytics identifier and public Edge Context ID, and enable `NEXT_PUBLIC_ENABLE_DEMO_ANALYTICS`. Submit a sample support request and a sample general inquiry across the two languages. Verify localized confirmations, the Connect jobs and HTTP payloads, and the delivered emails. In **Optimization → Analytics → Forms**, check views, interactions, submissions, and submission rate for each form ID. The existing SDK Form rendering records native engagement, and the submission webhook starts Connect. [Forms dashboard](https://doc.sitecore.com/sai/en/users/sitecoreai/get-performance-insights/forms-performance-dashboard.html)
+
+#### Style the Contact and Support forms
+
+In **Design → Forms → Styles**, click **Add style** and name it **Signal & Desk**. Choose **Edit style as CSS**, replace the editor contents with the [Signal & Desk Forms stylesheet](forms/signal-desk.css), and save. Sitecore lists the saved style as **Signal & Desk (Code)**. [Create a style](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/styling-forms/create-a-style.html)
+
+Open each form and select **Settings → Apply style to form → Signal & Desk (Code) → Save**. Use **Push changes** for active forms. Check the style in **Preview** and on the storefront in both languages. Check keyboard focus, field errors, and the product dropdown appearing only for the support topic. Clear template copy such as “Enter text” and “Help text…” in the field settings, or replace it with localized copy that helps the visitor. Keep the section heading and spacing around the form in Page Builder. [Apply a style](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/styling-forms/apply-a-style.html) · [Edit an active form](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/working-with-forms-dashboards/work-with-the-forms-dashboard.html#edit-a-form)
+
+To demonstrate a brand update, edit a color in the Sitecore Styles CSS editor, save the style, and reapply it to both form records. Open the storefront to show the changes in both languages without a storefront deployment. [Apply a style](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/styling-forms/apply-a-style.html)
+
+### B2B quote
+
+1. Sign in as John or Alex and point out the briefcase badge beside the portrait. From **For business → Start a quote**, an empty cart takes the buyer to Shop. With products selected, the shortcut opens quote review. The business cart shows **Request a quote**, and the consumer cart shows **Checkout** when the items are available.
+2. Add meeting-room equipment and open quote review. Check the product photos, names, quantities, estimated subtotal, and **Edit cart** link in the storefront summary. Verify the prefilled company and work email under **Project details**. Enter an optional room count and project notes, then select **Submit Quote Request**. The storefront validates the business role, form fields, and current cart. The simulated confirmation explains that a live workflow would send a confirmation email and follow up with pricing and availability. Verify that the cart is empty after success and that invalid or stale submissions preserve the current items.
+3. With analytics enabled and the Sitecore browser cookie established, check `SIGNAL_DESK.DEMO_QUOTE_COMPLETE` in **Optimization → Profiles → Engagement → Events**. The accepted submission sends the language, number of product lines, and quantity total. Check that loading the review page, refreshing, submitting an invalid form, and submitting a stale cart produce zero quote conversion events. Quote details stay within the simulation.
+4. Compare the personal account badge and consumer checkout, and verify the quote form in both languages. Use the [demo account guide](DEMO-ACCOUNTS.md#link-the-demo-portraits) to configure the four avatar mappings for the host.
+
+Page Builder shows sample cart items and the storefront form for a visual preview. Submit from the storefront while signed in as a business buyer to rehearse the simulation and its analytics event.
+
 ## Demo backlog
 
-- [ ] **Support and Contact forms.** Add separate English and Spanish Sitecore Forms to the existing Support and Contact pages. Give each form a localized confirmation. Capture a support category and message on Support, and an inquiry type and message on Contact. Use sample data when presenting. [Sitecore Forms](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/create-a-form.html)
-- [ ] **Sitecore Connect email routing.** Connect both forms to one webhook-triggered recipe. Route Support submissions to a demo support inbox and Contact submissions to a demo general inbox using a connected mail account. Configure recipients in Connect and use an authentication method supported by both the Forms webhook and recipe. Verify each branch with a test submission, a successful job in Connect, and the delivered email. Demonstrate the trigger payload, field mapping, branch condition, and job history. [Forms webhooks](https://doc.sitecore.com/sai/en/users/sitecoreai/design-components/forms/edit-form-settings/work-with-webhooks.html)
-- [ ] **B2B quote and conversion.** Use the existing business buyer and simulated quote journey as the starting point. Add a quote request form for room count, team size, and equipment needs. Route it to a demo sales inbox or CRM through Connect. Record a quote conversion after successful submission and verify it in analytics.
 - [ ] **Brand-aware localization.** Assign a brand kit with English and Spanish terminology, preserve product names, and translate a meeting-room campaign page. Review both languages, demonstrate editor and publisher roles, and publish the approved versions. [SitecoreAI translation](https://doc.sitecore.com/sai/en/users/sitecoreai/ai-capabilities-in-sitecoreai/translation-in-sitecoreai.html)
 - [ ] **DAM catalog update.** Edit a localized product label, description, or approved image in Content Hub. Verify the change on the shared product detail page after its configured cache refreshes. Restore the original value after the rehearsal.
 - [ ] **Scrunch Knowledge Studio.** Use the connected DAM source to generate a knowledge document from the one-cable workspace checklist. Review and approve the document, then select it as context for a Scrunch optimization when available. Verify the recommendation and its published update on the relevant SitecoreAI page. [Knowledge Studio](https://doc.sitecore.com/sai/en/users/sitecoreai/ai-discoverability-powered-by-scrunch/knowledge-studio/manage-knowledge-documents.html)

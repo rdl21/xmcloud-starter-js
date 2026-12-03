@@ -1,0 +1,24 @@
+---
+ID: "b8ad3d8f-e652-4baf-a64b-68ef892b214c"
+Parent: "306a5f5e-39bb-4f49-87ad-580ecf5d5468"
+Template: "e269fbb5-3750-427a-9149-7aa950b49301"
+Path: "/sitecore/templates/Project/signal-desk/Rich Text Block/Content"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261203T150000Z"
+- Language: es-ES
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Contenido"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261203T150000Z"

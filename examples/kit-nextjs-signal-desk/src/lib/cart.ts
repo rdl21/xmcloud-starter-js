@@ -39,3 +39,7 @@ export function parseCart(value?: string): Cart {
 export async function getCart() {
   return parseCart((await cookies()).get(cartCookie)?.value);
 }
+
+export function quoteCartKey({ items, revision }: Cart) {
+  return revision ?? JSON.stringify(Object.entries(items).sort());
+}

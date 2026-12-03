@@ -1,4 +1,4 @@
----
+﻿---
 ID: "5ffa6805-cec3-44bd-b069-2e5fe515cbc8"
 Parent: "85025e7b-066e-4644-908a-04aa23969dc7"
 Template: "76da0a8d-fc7e-42b2-af1e-205b49e43f98"
@@ -21,6 +21,10 @@ SharedFields:
     {5F967931-C130-492B-B416-4A5B0F050028}
     {C89F6F04-CA26-4457-8D7E-503228E44021}
     {A8FA3F6D-D1F0-4450-9DBE-9D2E459AE8DF}
+    {69FEB6B5-2AC9-43E8-93A1-CB0895E8C5D7}
+- ID: "dbbbeca1-21c7-4906-9dd2-493c1efa59a2"
+  Hint: __Shared revision
+  Value: "d6bab711-9747-4e8f-864e-5b9588714a73"
 Languages:
 - Language: en
   Versions:
@@ -28,11 +32,21 @@ Languages:
     Fields:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
-      Value: "20261130T192355Z"
-- Language: es-ES
+      Value: 20261130T192355Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "400220db-7da0-4a9b-af3a-90bcdf2b884b"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261203T161833Z
+- Language: "es-ES"
   Versions:
   - Version: 1
     Fields:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
-      Value: "20261130T192355Z"
+      Value: 20261130T192355Z

@@ -9,6 +9,9 @@ import { StorefrontFaq, StorefrontFaqQuestion } from '../components/storefront/S
 import { FeaturedProduct } from '../components/storefront/FeaturedProduct';
 import { FeaturedArticle } from '../components/storefront/FeaturedArticle';
 import { TilesContainer } from '../components/storefront/TilesContainer';
+import { StorefrontLinkList, StorefrontNavigation, StorefrontPageContent, StorefrontPromo,
+  StorefrontRichText, StorefrontTitle } from '../components/storefront/StandardContent';
+import { StorefrontColumnSplitter, StorefrontContainer, StorefrontRowSplitter } from '../components/storefront/StandardLayout';
 
 function StorefrontForm({ params, rendering, page }: ContainerRenderingProps) {
   if (params?.FormId) return createElement(Form, { rendering, params: { ...params, FormId: params.FormId } });
@@ -30,5 +33,15 @@ export const storefrontComponents = new Map<string, NonNullable<ReturnType<Compo
   ['FeaturedProduct', FeaturedProduct],
   ['FeaturedArticle', FeaturedArticle],
   ['TilesContainer', TilesContainer],
+  ['SignalDeskRichText', StorefrontRichText],
   ['Form', StorefrontForm],
+  ['Navigation', StorefrontNavigation],
+  ['LinkList', StorefrontLinkList],
+  ['PageContent', StorefrontPageContent],
+  ['Promo', StorefrontPromo],
+  ['RichText', StorefrontRichText],
+  ['Title', StorefrontTitle],
+  ['Container', StorefrontContainer],
+  ['ColumnSplitter', StorefrontColumnSplitter],
+  ['RowSplitter', StorefrontRowSplitter],
 ]);

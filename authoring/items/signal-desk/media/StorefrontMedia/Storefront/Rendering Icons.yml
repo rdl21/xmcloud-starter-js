@@ -1,0 +1,13 @@
+---
+ID: "cadd1048-79f2-4697-9b3b-8e5103c8ff6b"
+Parent: "af73d02a-1f40-4526-9d85-68c35031b65d"
+Template: "fe5dd826-48c6-436d-b87a-7c4210c7413b"
+Path: "/sitecore/media library/Project/signal-desk/signal-desk/Storefront/Rendering Icons"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261203T150000Z"

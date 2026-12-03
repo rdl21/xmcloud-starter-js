@@ -374,8 +374,9 @@ async function saveMetadata(asset, id, definitions, loadTag, spanishLabels) {
       Boolean(oldValue && typeof oldValue === 'object' && !Array.isArray(oldValue));
     if (!localized) {
       if (name !== 'Title') throw new Error('The asset schema must expose a multilingual ' + name + ' field.');
-      expected[name] = oldValue || translations[0];
-      if (!oldValue) properties[name] = expected[name];
+      const hasAuthoredTitle = oldValue && oldValue !== entity.properties.FileName;
+      expected[name] = hasAuthoredTitle ? oldValue : translations[0];
+      if (!hasAuthoredTitle) properties[name] = expected[name];
       continue;
     }
     const current = { ...oldValue, ...englishEntity.properties?.[name], ...spanishEntity.properties?.[name] };
@@ -383,7 +384,8 @@ async function saveMetadata(asset, id, definitions, loadTag, spanishLabels) {
       .map((culture, index) => [culture, translations[index]])
       .filter(([culture, value]) => {
         const saved = cultureValue(current, culture)?.trim();
-        return !saved || (document && name === 'Description' && saved === asset.descriptionEs && saved !== value);
+        return !saved || (name === 'Title' && saved === entity.properties.FileName) ||
+          (document && name === 'Description' && saved === asset.descriptionEs && saved !== value);
       }));
     expected[name] = Object.fromEntries(cultures.map((culture) => [
       culture, missing[culture] ?? cultureValue(current, culture),

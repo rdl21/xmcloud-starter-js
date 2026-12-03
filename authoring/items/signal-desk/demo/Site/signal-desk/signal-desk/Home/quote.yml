@@ -1,0 +1,43 @@
+---
+ID: "ec8903f9-86e1-4d87-bb0e-5f859366da24"
+Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
+Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/quote"
+SharedFields:
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: Request a quote
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Request a quote
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "1ef1829d-0166-4acb-b139-3a2a8f3361c0"
+- Language: "es-ES"
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: Solicitar una cotización
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Solicitar una cotización
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "72185cfb-7acc-44c7-abe1-0b4370706615"

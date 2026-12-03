@@ -45,7 +45,13 @@ The seeded Buying Guides use **DamCover** and **DamCoverAlt** for their cover im
 
 On **About**, edit the title, summary, and team photo on the page item. Select the approved **Signal & Desk Team Outside the Studio** asset through the **Content hub** image picker in both languages. Edit the company story through its three **Article Section** components. The Header and Footer placeholders accept additional components above and below the About content.
 
-On **Support** and **Contact**, add an activated Sitecore Form to **Main**. Configure the rendering host's public `NEXT_PUBLIC_SITECORE_EDGE_CONTEXT_ID` before testing the form. On **Locations**, the Header and Footer placeholders surround the map and Main accepts components above it.
+On **Support** and **Contact**, add the activated **Contact & Support** Sitecore Form to **Main** for English and **Contact & Support (ES)** for Spanish (Spain). On Support, insert **Signal Desk → Rich Text Block** between the FAQ and the form, then create a datasource. In its **Text** field, choose Heading 2 for **Still need help?** or **¿Necesitas más ayuda?**. Configure the rendering host's public `NEXT_PUBLIC_SITECORE_EDGE_CONTEXT_ID` before testing the form. Follow the [Contact & Support setup](demo/SETUP.md#contact--support) for styling, analytics, and Sitecore Connect. On **Locations**, the Header and Footer placeholders surround the map and Main accepts components above it.
+
+**Header**, **Main**, and **Footer** accept the standard **Navigation**, **Link List**, **Page Content**, **Promo**, **Rich Text**, **Title**, **Container**, **Column Splitter**, and **Row Splitter** components. Their rendering IDs come from the site's existing Page Content, Navigation, and Page Structure groups. When setting up a fresh environment, restore the updated `SignalDesk.Structure` placeholder rules alongside the storefront component map.
+
+The **Signal Desk** group uses green icons from **Media Library → Project → signal-desk → signal-desk → Storefront → Rendering Icons**. Restore `SignalDesk.Media` along with the structure and demo content modules so Page Builder can resolve the icon references.
+
+On **Request a quote**, the storefront supplies the cart summary and the form under **Project details**. Page Builder previews the layout with sample products and a non-submitting form. Rehearse a simulated submission and its analytics event as a signed-in buyer on the storefront. [B2B quote rehearsal](demo/SETUP.md#b2b-quote)
 
 Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and use the Live Context ID for `SITECORE_EDGE_CONTEXT_ID`. The [media module](../../authoring/items/signal-desk/SignalDesk.Media.module.json) carries the demo Media Library images. For authorable content, select an approved DAM asset that supplies an HTTPS URL in the Image field.
 
@@ -56,6 +62,8 @@ In Page Builder **Edit** mode, click **Shop** or **Resources** in the header to 
 For the DAM picker test, select the hero's Image field and choose an approved Content Hub asset. Content Hub remains the place to edit asset metadata, run approvals, and manage product records.
 
 ### Page Builder demo component catalog
+
+Use **Rich Text Block** for an editable heading or a mix of text, lists, and links. In the datasource dialog, select **Data → Rich Text Blocks**, then create a **Rich Text Block** item. Set the heading level in the **Text** field toolbar. For other live edits, use **Call to Action** to demonstrate changing the destination and **Promo Tile** to demonstrate replacing an image and updating copy.
 
 Open **Shop**, **Search**, **Cart**, or **Product Details** under Home in Page Builder. Add components above or below the fixed storefront UI. Product Details shows a sample Relay product in the editor. Components on that page are shared across product URLs.
 

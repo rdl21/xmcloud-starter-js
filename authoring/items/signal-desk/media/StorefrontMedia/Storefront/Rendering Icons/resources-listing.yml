@@ -1,0 +1,36 @@
+---
+ID: "e38a8aa5-bd16-4c47-a27e-3bd3cd0ea029"
+Parent: "cadd1048-79f2-4697-9b3b-8e5103c8ff6b"
+Template: "f1828a2c-7e5d-4bbd-98ca-320474871548"
+Path: "/sitecore/media library/Project/signal-desk/signal-desk/Storefront/Rendering Icons/resources-listing"
+SharedFields:
+- ID: "22eac599-f13b-4607-a89d-c091763a467d"
+  Hint: Width
+  Value: "96"
+- ID: "40e50ed9-ba07-4702-992e-a912738d32dc"
+  Hint: Blob
+  BlobID: "e38a8aa5-bd16-4c47-a27e-3bd3cd0ea029"
+  Value: "iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAB+1BMVEVMaXG0xIC9zYu4yobIyJHG1I2wwXyzxH+/z5+xw3y9zIuyw37C1pXC0pCwwXu0xYC4yIa4yITA0JDD1JDAz5G/0I/H15e4yIW4yYa/0JC+z4+/0I7Bz5LB0ZLA0ZHD0pazxX+1xoK2xYG1xoK3yYbC0pDB0JDCz5C9zYrB0JDI2prE05HK0pazxH23yIW3yYTA0ZDB05W9zo7AzpC9zY3MzJm+zo2yw3y9z423yIS4yIS+zo69zY2yxH27y4i8zIq6y4q7zIjB0Y+7zJnA0pK5yom8zIvA0ZO9zIq1x4HE1JS1xYG9z5TB0ZTF0JbD1ZTG1JvPz4+zxYC7y4rc6bWuwHg0SCNAUy3F1JaQoHPE05TG1pnV46+Km27b6LOwwXrc6bSwwnvZ5bGjsoPX5LDBz53I16SvwHm8ypmls4Wjs4PR36acrH3D1JXb6bTS36xugFXC0J5HWjRneU+/zZyNnnFoelBFWTJBVC7S4ai3yIOvwHjB0ZLC0pK+zo2vwXnR36fE05W1xoKuwHm9zo2uwXm0xYDQ36azxX/P3qXQ36Wxw32vwXrE05a2yIO6yojE1Ja7y4jQ3qW2x4PD05TT4KnP3aTO3KPO3aPP3aK3yIS+zY3S4Ke0xX+0xoHR3qbP3qS6yoe6y4m7zIm5yoe2x4G2x4Kyw32vwntad4GJAAAAVHRSTlMA+cnoDhL++hD9y/w/Lv756uqDHoeVIOvqmJeugXx7Efr09fXog4SGyogcIyL87e2WHa+UtA+y/bLs7LOw+9PS1NeAD3/S2C3Z9jD2Kz4sKxIQ+tWyBMEfAAAACXBIWXMAAAsTAAALEwEAmpwYAAACy0lEQVRoge2a51MaQRiHFxAW7L3G2NJ77733ui/xSAQuRUwImJ4gShUETOyJmt6TPzPDeCIcIHLszmjmnk/36fcMy3s/Zt4FIRkJrK/ML1UUWyALLMWKsjWrqxeSrq3b5ARTj6vPkBV9rvcmcO+r12aIV+/Xwed2j5FIwGgdCYJuj3q+/GUH4fuAmUjGHBkFfCxtfNMh+G0lOWIdhzNXUuefO+v0SjqbRIw2Z2tRqvxCzL8jVJjicWFy/mn85y2dfEIcg9eSPoP6PE8tnxAH3yae16NOSuczw6T/iGg+wUuoYoDGhAPC4xTmJx67rzn+kHaAh1AmAgfm8vMKftDOJ2R4d1NMUAcD9AVhqIoJNody6J90mIM1s/kb3O2EAd5AhSBYCx9ZCKywShDkmyjP6Ax2k1IQlPYQJvSoBAF2sRH0KwSBpo+NoFcnCCxv2AhsrwUBMJlSQtph6Qg6791mKujiuDtMBfc5jrvLUvCA47hbEgTdT590zDw9f3kjPa9ePJQo6NDr9c+iD4/18/NosQq6WR8R8y958YxpF+sXjbCuijQsJUGn3KYZkNuUyG0KcpsSuU0zIrdpJuQ2JXKbgtym5L9vUwvrZYiG9ToHs15IlbFaqa2ILQXtLPKNsaVgJf3NdZQvUC4Iqt0jhAG2wFZBgPYGWayWQ7Wz+ageIvQFX2F7TJBXMEpf8FMXd0OxC3K+oBMThoa5fKTGPupXLDjhHuoE2OgKJmB5fD5C151TNPOn/YcT85G2lXfQy3f8bckTCdAFPEjN4BjEl8X5CBU285N08qd5fDE5H6GiNr+BwizZJ/wtl1LlI3T8JPhyvu8a+wWnrqbORwg1Yhgey+XKPfwNsGg+RcO0rQBCXo+k3wej1fYJNjbsnC8/2ktbatxgGvrQa7iZBYbe/iETBGqrkqYzFRUrlaoSTXZ/3NCUqJTl6xaSLoNE/AM6wfZ8LnfWowAAAABJRU5ErkJggg=="
+- ID: "6954b7c7-2487-423f-8600-436cb3b6dc0e"
+  Hint: Size
+  Value: "1408"
+- ID: "6f47a0a5-9c94-4b48-abeb-42d38def6054"
+  Hint: Mime Type
+  Value: "image/png"
+- ID: "c06867fe-9a43-4c7d-b739-48780492d06f"
+  Hint: Extension
+  Value: "png"
+- ID: "cb09946f-3218-4823-87d2-d5007c199a96"
+  Hint: Dimensions
+  Value: "96 x 96"
+- ID: "de2ca9e4-c117-4c8a-a139-1ff4b199d15a"
+  Hint: Height
+  Value: "96"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261203T150000Z"

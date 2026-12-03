@@ -21,6 +21,24 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1"
+          s:xsd="http://www.w3.org/2001/XMLSchema">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{32D610ED-5B06-4193-B9FE-24BD390FD909}"
+              s:id="{62DD1639-9F28-4040-8738-C886480B2127}"
+              s:par="FormId=8d437de9a81848a2b12262dd20fdc9e3-sg&amp;GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;Include in schema"
+              s:ph="signal-desk-main" />
+          </d>
+        </r>
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Get in touch about partnerships, product questions, or plans for a new workspace.
@@ -35,7 +53,7 @@ Languages:
       Value: Contact Signal & Desk
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "6191e5cd-ba96-4648-8744-1d21b15af7e9"
+      Value: "d02bbc46-169a-4679-a0ce-2557e87f7355"
     - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
       Hint: __Updated by
       Value: |
@@ -45,7 +63,7 @@ Languages:
       Value: Get in touch about partnerships, product questions, or plans for a new workspace.
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
-      Value: 20261201T181007Z
+      Value: 20261203T154754Z
 - Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
@@ -54,6 +72,24 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1"
+          s:xsd="http://www.w3.org/2001/XMLSchema">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{9FEE0639-3163-4692-8017-05935CB0F490}"
+              s:id="{62DD1639-9F28-4040-8738-C886480B2127}"
+              s:par="FormId=03ed843cf93c4eac8b55f608bd19ae74-sg&amp;GridParameters=%7B7465D855-992E-4DC2-9855-A03250DFA74B%7D&amp;FieldNames&amp;Styles&amp;RenderingIdentifier&amp;CSSStyles&amp;Include in schema"
+              s:ph="signal-desk-main" />
+          </d>
+        </r>
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Escríbenos sobre colaboraciones, dudas de producto o planes para un nuevo espacio de trabajo.
@@ -68,14 +104,14 @@ Languages:
       Value: Contacta con Signal & Desk
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "dd61872f-fe95-4814-8781-af87adabcf4b"
+      Value: "4e270ea9-109c-4d64-9fca-99d063830f13"
     - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
       Hint: __Updated by
       Value: |
         sitecore\ruben.deleon@sitecore.com
     - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
       Hint: Summary
-      Value: Escríbenos sobre colaboraciones, dudas de producto o planes para un nuevo espacio de trabajo.
+      Value:
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
-      Value: 20261201T181007Z
+      Value: 20261203T155320Z
