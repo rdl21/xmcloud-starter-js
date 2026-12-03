@@ -1,0 +1,47 @@
+﻿---
+ID: "bdf3603d-bfcf-49a6-a075-daeb70464eaa"
+Parent: "dd43a70d-fa42-4702-b503-82eb58b5f7ed"
+Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/Data/Resources_Campaign_Pilot_Workspace_EN"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261202T222149Z
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: |
+        <link text="Explore workspace gear for teams" linktype="internal" id="{124AFBEA-21D5-4DDE-9A4B-67495B244DA3}" />
+    - ID: "3d1a7e95-bd50-4ab1-b942-59fbdaee3f82"
+      Hint: PromoTone
+      Value: paper
+    - ID: "4e641923-4c33-4c21-a8e1-49a8e1879962"
+      Hint: PromoLabel
+      Value: Personalized content
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Plan a pilot workspace
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "ff325636-13a5-463a-a02c-bd1f894c3351"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
+      Hint: Summary
+      Value: Start with one desk or meeting room. Check that your equipment works together before rolling out the setup.
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261202T222149Z

@@ -1,0 +1,45 @@
+﻿---
+ID: "1175023e-6e15-4a18-b3e9-95715df0e415"
+Parent: "e8b265b2-b46e-432f-9ccb-a119cfc2b1f9"
+Template: "09a5e3ce-3c53-4905-87ab-cdd8ed5f282d"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Storefront Promos/Elige donde colocar la camara"
+Languages:
+- Language: "es-ES"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261203T030829Z
+    - ID: "2926d5d8-5c14-42cb-bd50-290a993a1050"
+      Hint: Action
+      Value: |
+        <link linktype="external" url="https://signal-desk-zeta-olive.vercel.app/es/resources/meeting-rooms/choose-a-room-camera-position" target="" text="Ver cómo colocar la cámara" title="" class=""/>
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Elige dónde colocar la cámara
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "5e9fefca-9553-4f5f-bb83-4ad28e33acd6"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261203T030950Z
+    - ID: "e2467477-1151-4a8a-bcc2-876e4cd47bb7"
+      Hint: Image
+      Value: |
+        <Image src="https://signal-desk-dam.sitecoresandbox.cloud/api/public/content/9c97b3a5ff5b454e9418e5aba69aee84?v=228a745b" dam-id="VGqQ0IGQT5G7GR_Kwj2prw" width="1100" height="1100" dam-content-type="Image" thumbnailsrc="https://signal-desk-dam.sitecoresandbox.cloud/api/gateway/37248/thumbnail" alt="Cámara web compacta con lente de cristal y pinza de grafito sobre un monitor fino" />

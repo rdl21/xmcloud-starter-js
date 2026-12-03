@@ -24,18 +24,22 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
     - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
       Hint: __Final Renderings
       Value: |
         <r xmlns:p="p" xmlns:s="s"
-          p:p="1">
+          p:p="1"
+          s:xsd="http://www.w3.org/2001/XMLSchema">
           <d
             id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
             <r
               uid="{D7AA950B-A35C-4234-AF22-80A3BF772D00}"
-              p:before="*"
               s:ds="{101448BE-1B78-42EC-BEAC-4F70A85224FA}"
               s:id="{6CEA51B9-DB93-41A4-8E13-BC75D774132A}"
+              s:par=""
               s:ph="signal-desk-main" />
           </d>
         </r>
@@ -51,9 +55,19 @@ Languages:
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: Resources
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "1e32b390-a501-4053-8f42-b2a653bf8599"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
     - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
       Hint: Summary
       Value: Practical guides for choosing workspace gear and setting up hybrid meeting rooms.
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261202T223923Z
 - Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
@@ -62,18 +76,97 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
     - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
       Hint: __Final Renderings
       Value: |
         <r xmlns:p="p" xmlns:s="s"
-          p:p="1">
+          p:p="1"
+          s:xsd="http://www.w3.org/2001/XMLSchema">
           <d
             id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
             <r
-              uid="{D7AA950B-A35C-4234-AF22-80A3BF772D00}"
+              uid="{B4860A78-768A-4205-B633-9296A23DC1AA}"
               p:before="*"
+              s:ds="aefc9679-3650-4ccb-a480-bd6ab7c5dac1"
+              s:id="{A8FA3F6D-D1F0-4450-9DBE-9D2E459AE8DF}"
+              s:par="CSSStyles"
+              s:ph="signal-desk-main">
+              <rls>
+                <ruleset
+                  s:pet="true">
+                  <rule
+                    uid="{26E9CC93-DBF8-4CB2-B08E-B9BCDC5A720E}"
+                    s:name="b4860a78768a4205b6339296a23dc1aa_d07711d86e954b519177efd9b51b5d2a">
+                    <conditions>
+                      <condition
+                        uid="D3F118FDDD3040879CDD4EDD01DDD561"
+                        s:id="{8E7426A4-12ED-4C44-8625-E7191860E726}"
+                        s:VariantName="b4860a78768a4205b6339296a23dc1aa_d07711d86e954b519177efd9b51b5d2a" />
+                    </conditions>
+                    <actions>
+                      <action
+                        uid="{9EC2BFC3-A758-4BDC-AE46-979D67697851}"
+                        s:id="{25F351A1-712D-45F8-857D-8AD95BB2ACE9}" />
+                    </actions>
+                  </rule>
+                  <rule
+                    uid="{796372A2-6A49-4071-8EE3-90EAE88D1B21}"
+                    s:name="b4860a78768a4205b6339296a23dc1aa_c76e8108094a4f7d922262ecce4e5399">
+                    <conditions>
+                      <condition
+                        uid="1C4158986C2D4E6C8A00CA01CF01278A"
+                        s:id="{8E7426A4-12ED-4C44-8625-E7191860E726}"
+                        s:VariantName="b4860a78768a4205b6339296a23dc1aa_c76e8108094a4f7d922262ecce4e5399" />
+                    </conditions>
+                    <actions>
+                      <action
+                        uid="{0BDF798A-0058-4A52-87DC-443B79A1D1D8}"
+                        s:id="{25F351A1-712D-45F8-857D-8AD95BB2ACE9}" />
+                    </actions>
+                  </rule>
+                  <rule
+                    uid="{7D0D5274-E36D-4BF3-BCF5-E17B61662FED}"
+                    s:name="b4860a78768a4205b6339296a23dc1aa_d12475900b074eb18ee81cc5d95e63b8">
+                    <conditions>
+                      <condition
+                        uid="D954D73453684708A1D652D88ABC7DA3"
+                        s:id="{8E7426A4-12ED-4C44-8625-E7191860E726}"
+                        s:VariantName="b4860a78768a4205b6339296a23dc1aa_d12475900b074eb18ee81cc5d95e63b8" />
+                    </conditions>
+                    <actions>
+                      <action
+                        uid="{6ADED269-988C-461E-908D-3DC31A11E240}"
+                        s:id="{0F3C6BEC-E56B-4875-93D7-2846A75881D2}"
+                        s:DataSource="56f75504-55c1-452e-97b6-6fbe3201c282" />
+                    </actions>
+                  </rule>
+                  <rule
+                    uid="{00000000-0000-0000-0000-000000000000}"
+                    s:name="Default">
+                    <conditions>
+                      <condition
+                        uid="EDE550DD33164CEA8FB9193AD8E90A8A"
+                        s:id="{4888ABBB-F17D-4485-B14B-842413F88732}" />
+                    </conditions>
+                  </rule>
+                </ruleset>
+              </rls>
+            </r>
+            <r
+              uid="{D7AA950B-A35C-4234-AF22-80A3BF772D00}"
+              p:after="*[1=2]"
               s:ds="{101448BE-1B78-42EC-BEAC-4F70A85224FA}"
               s:id="{6CEA51B9-DB93-41A4-8E13-BC75D774132A}"
+              s:par=""
+              s:ph="signal-desk-main" />
+            <r
+              uid="{2AD28979-899F-494A-A7CA-7F0EB90BBB6B}"
+              p:after="r[@uid='{D7AA950B-A35C-4234-AF22-80A3BF772D00}']"
+              s:ds="{3210E653-E2CE-40B5-9FBE-738117C32CC9}"
+              s:id="{C89F6F04-CA26-4457-8D7E-503228E44021}"
               s:ph="signal-desk-main" />
           </d>
         </r>
@@ -89,6 +182,16 @@ Languages:
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: Recursos
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "7c1692cf-a5a4-4633-a76e-a17173f17f72"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
     - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
       Hint: Summary
       Value: Guías prácticas para elegir equipos de oficina y preparar salas de reuniones híbridas.
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261202T223615Z
