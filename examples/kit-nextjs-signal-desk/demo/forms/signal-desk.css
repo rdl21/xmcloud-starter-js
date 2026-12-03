@@ -1,0 +1,209 @@
+/* Paste into the Sitecore Forms CSS editor as the Signal & Desk style. */
+form.content[data-formid] {
+  --sd-form-ink: #20241e;
+  --sd-form-muted: #50594c;
+  --sd-form-border: #d8ddd2;
+  --sd-form-control-border: #84917f;
+  --sd-form-focus: #64802b;
+  --sd-form-error: #943732;
+  --sd-form-highlight: #e7efd5;
+  --sd-form-radius: 0.5rem;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--sd-form-border);
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--sd-form-ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+/* Fill the page content area, including rows with a Forms width limit. */
+form.content[data-formid] :is(.inner-row-div, .landing-page-slot) {
+  max-width: 100%;
+}
+
+form.content[data-formid] .text-component:has(> h2) {
+  margin-block-end: 0.875rem;
+  padding: 0;
+}
+
+form.content[data-formid] .text-component > h2 {
+  margin: 0;
+  color: var(--sd-form-ink);
+  font: 650 1.5rem/1.25 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+form.content[data-formid] .text-component > h2 strong {
+  font-weight: inherit;
+}
+
+form.content[data-formid] :is(.shared-input-field, .single-select-field, .multi-select-field) {
+  padding: 0;
+  margin-block-end: 1rem;
+}
+
+form.content[data-formid] .form-field-label {
+  min-height: 0;
+  margin-block-end: 0.35rem;
+  color: var(--sd-form-ink);
+  font: 600 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+form.content[data-formid] .form-field-label .form-field-required {
+  color: var(--sd-form-error);
+}
+
+/* Text fields draw their border on a wrapper. Select fields draw it on the input. */
+form.content[data-formid] :is(.shared-input-field .form-input-wrapper-div, .form-input-element[role="combobox"]) {
+  border: 1px solid var(--sd-form-control-border);
+  border-radius: var(--sd-form-radius);
+  background: #fff;
+  box-shadow: none;
+}
+
+form.content[data-formid] :is(input, textarea).form-input-element {
+  min-height: 2.875rem;
+  padding: 0.65rem 0.875rem;
+  color: var(--sd-form-ink);
+  font: 400 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+form.content[data-formid] .form-input-element::placeholder {
+  color: var(--sd-form-muted);
+  font: inherit;
+  opacity: 1;
+}
+
+form.content[data-formid] textarea.form-input-element {
+  min-height: 7rem;
+  resize: vertical !important; /* Forms assigns resize: none inline. */
+}
+
+form.content[data-formid] .form-input-element[role="combobox"] {
+  padding-inline-end: 2.5rem;
+}
+
+form.content[data-formid] .form-input-select-element {
+  position: relative;
+}
+
+form.content[data-formid] .form-input-select-element > div:has(> .form-input-element[role="combobox"]) {
+  position: relative;
+}
+
+form.content[data-formid] .form-input-select-element > div:has(> .form-input-element[role="combobox"])::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 1rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid var(--sd-form-muted);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+  content: "";
+}
+
+form.content[data-formid] .form-select-option-container {
+  inset: calc(100% + 0.25rem) 0 auto;
+  padding: 0.25rem;
+  border: 1px solid var(--sd-form-control-border);
+  border-radius: var(--sd-form-radius);
+  background: #fff;
+  color: var(--sd-form-ink);
+  box-shadow: 0 0.45rem 1rem #20241e1a;
+  font: 400 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+  overscroll-behavior: contain;
+}
+
+form.content[data-formid] .form-select-option {
+  padding: 0.55rem 0.625rem;
+  border-radius: 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+form.content[data-formid] .form-select-option:is(:hover, .highlighted, [aria-selected="true"]) {
+  background: var(--sd-form-highlight);
+  color: var(--sd-form-ink);
+}
+
+/* Keep the message counter and native character limits. */
+form.content[data-formid] :is(.text_input-component, .email_input-component) .limit-counter {
+  display: none;
+}
+
+form.content[data-formid] :is(.limit-counter, .form-input-description, .form-input-error-message) {
+  color: var(--sd-form-muted);
+  font: 400 0.875rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+form.content[data-formid] .limit-counter {
+  padding: 0.25rem 0.875rem 0.5rem;
+}
+
+form.content[data-formid] .form-input-error-message {
+  position: static;
+  margin-block-start: 0.35rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--sd-form-error) !important; /* Forms sets its default error color as important. */
+}
+
+form.content[data-formid] .shared-input-field:has(.form-input-element[aria-invalid="true"]) .form-input-wrapper-div {
+  border-color: var(--sd-form-error);
+}
+
+form.content[data-formid] .global-button-wrapper[data-component-type="submit_button"] {
+  justify-content: flex-start;
+}
+
+form.content[data-formid] .submit-button {
+  min-height: 2.875rem;
+  margin: 0;
+  padding: 0.75rem 1.15rem;
+  border: 1px solid var(--sd-form-ink);
+  border-radius: var(--sd-form-radius);
+  background: var(--sd-form-ink);
+  color: #fff;
+  font: 650 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+form.content[data-formid] .submit-button:hover:enabled {
+  background: #354331;
+}
+
+form.content[data-formid] :is(.form-input-wrapper-div:focus-within, .form-input-element[role="combobox"]:focus, .submit-button:focus-visible) {
+  outline: 2px solid var(--sd-form-focus);
+  outline-offset: 3px;
+}
+
+form.content[data-formid] .message-popup {
+  margin-block-start: 0.875rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid currentColor;
+  border-radius: var(--sd-form-radius);
+  font: 500 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+form.content[data-formid] .success-popup {
+  background: var(--sd-form-highlight);
+  color: #354331;
+}
+
+form.content[data-formid] .fail-popup {
+  background: #fdf3f0;
+  color: var(--sd-form-error);
+}
+
+@media (max-width: 36rem) {
+  form.content[data-formid] .submit-button {
+    width: 100%;
+  }
+}

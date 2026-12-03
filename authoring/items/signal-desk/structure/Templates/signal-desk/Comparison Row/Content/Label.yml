@@ -1,0 +1,35 @@
+---
+ID: 8b0a9f0c-1a6b-55e7-b4ac-4b9e94f1978e
+Parent: 3251de81-0321-5782-bb97-e7ca0cddd504
+Template: 455a3e98-a627-4b40-8035-e683a0331ac7
+Path: /sitecore/templates/Project/signal-desk/Comparison Row/Content/Label
+SharedFields:
+  - ID: ab162cc0-dc80-4abf-8871-998ee5d7ba32
+    Hint: Type
+    Value: Single-Line Text
+  - ID: ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e
+    Hint: __Sortorder
+    Value: "100"
+Languages:
+  - Language: en
+    Fields:
+      - ID: 19a69332-a23e-4e70-8d16-b2640cb24cc8
+        Hint: Title
+        Value: Feature
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z
+  - Language: es-ES
+    Fields:
+      - ID: 19a69332-a23e-4e70-8d16-b2640cb24cc8
+        Hint: Title
+        Value: Característica
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z

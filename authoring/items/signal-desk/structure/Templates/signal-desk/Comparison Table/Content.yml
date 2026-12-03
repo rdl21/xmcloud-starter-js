@@ -1,0 +1,20 @@
+---
+ID: 86cbcadc-5144-500a-a613-84762514478d
+Parent: d051c848-56bc-583b-ad40-09c19731ab38
+Template: e269fbb5-3750-427a-9149-7aa950b49301
+Path: /sitecore/templates/Project/signal-desk/Comparison Table/Content
+Languages:
+  - Language: en
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z
+  - Language: es-ES
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z

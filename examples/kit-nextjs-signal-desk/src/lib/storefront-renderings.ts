@@ -9,6 +9,13 @@ import { StorefrontFaq, StorefrontFaqQuestion } from '../components/storefront/S
 import { FeaturedProduct } from '../components/storefront/FeaturedProduct';
 import { FeaturedArticle } from '../components/storefront/FeaturedArticle';
 import { TilesContainer } from '../components/storefront/TilesContainer';
+import {
+  ShowcaseAnnouncement, ShowcaseComparison, ShowcaseComparisonRow, ShowcaseLogo, ShowcaseLogos,
+  ShowcaseMetric, ShowcaseMetrics, ShowcaseSection, ShowcaseTabPanel, ShowcaseTabs, ShowcaseTestimonial,
+} from '../components/storefront/ShowcaseComponents';
+import { StorefrontLinkList, StorefrontNavigation, StorefrontPageContent, StorefrontPromo,
+  StorefrontRichText, StorefrontTitle } from '../components/storefront/StandardContent';
+import { StorefrontColumnSplitter, StorefrontContainer, StorefrontRowSplitter } from '../components/storefront/StandardLayout';
 
 function StorefrontForm({ params, rendering, page }: ContainerRenderingProps) {
   if (params?.FormId) return createElement(Form, { rendering, params: { ...params, FormId: params.FormId } });
@@ -30,5 +37,26 @@ export const storefrontComponents = new Map<string, NonNullable<ReturnType<Compo
   ['FeaturedProduct', FeaturedProduct],
   ['FeaturedArticle', FeaturedArticle],
   ['TilesContainer', TilesContainer],
+  ['ShowcaseSection', ShowcaseSection],
+  ['ShowcaseTabs', ShowcaseTabs],
+  ['ShowcaseTabPanel', ShowcaseTabPanel],
+  ['ShowcaseMetrics', ShowcaseMetrics],
+  ['ShowcaseMetric', ShowcaseMetric],
+  ['ShowcaseComparison', ShowcaseComparison],
+  ['ShowcaseComparisonRow', ShowcaseComparisonRow],
+  ['ShowcaseTestimonial', ShowcaseTestimonial],
+  ['ShowcaseLogos', ShowcaseLogos],
+  ['ShowcaseLogo', ShowcaseLogo],
+  ['ShowcaseAnnouncement', ShowcaseAnnouncement],
+  ['SignalDeskRichText', StorefrontRichText],
   ['Form', StorefrontForm],
+  ['Navigation', StorefrontNavigation],
+  ['LinkList', StorefrontLinkList],
+  ['PageContent', StorefrontPageContent],
+  ['Promo', StorefrontPromo],
+  ['RichText', StorefrontRichText],
+  ['Title', StorefrontTitle],
+  ['Container', StorefrontContainer],
+  ['ColumnSplitter', StorefrontColumnSplitter],
+  ['RowSplitter', StorefrontRowSplitter],
 ]);

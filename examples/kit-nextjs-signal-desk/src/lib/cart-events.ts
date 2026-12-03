@@ -7,6 +7,7 @@ type CartChange =
   | { type: 'line'; line: CartLine }
   | { type: 'replace'; lines: CartLine[] }
   | { type: 'checkout'; lines: CartLine[]; reference: string }
+  | { type: 'quote'; lineCount: number; itemCount: number }
   | { type: 'demo-abandon'; cartId: string; itemCount: number };
 
 export const demoCartAbandonmentEnabled = process.env.ENABLE_DEMO_CART_ABANDONMENT === 'true' &&
@@ -24,7 +25,7 @@ export function cartEventReporter(browserId: string | undefined, locale: Locale)
   return async (change: CartChange) => {
     const requestedAt = new Date().toISOString();
     const signal = AbortSignal.timeout(3500);
-    const page = change.type === 'checkout' ? 'checkout' : 'cart';
+    const page = change.type === 'quote' ? 'quote' : change.type === 'checkout' ? 'checkout' : 'cart';
 
     async function send(type: string, payload?: Record<string, unknown>) {
       const result = await fetch(endpoint, {
@@ -51,10 +52,27 @@ export function cartEventReporter(browserId: string | undefined, locale: Locale)
     }
 
     try {
-      if (change.type === 'demo-abandon') {
-        await send('SIGNAL_DESK.cart_abandoned', {
-          ext: { cartId: change.cartId, locale, itemCount: change.itemCount, demo: true, source: 'cart-demo' },
+      if (change.type === 'quote' || change.type === 'demo-abandon') {
+        const type = change.type === 'quote' ? 'SIGNAL_DESK.DEMO_QUOTE_COMPLETE' : 'SIGNAL_DESK.cart_abandoned';
+        const customData = change.type === 'quote'
+          ? { locale, lineCount: change.lineCount, itemCount: change.itemCount, demo: true }
+          : { cartId: change.cartId, locale, itemCount: change.itemCount, demo: true, source: 'cart-demo' };
+        const result = await fetch(new URL('/v1/events/api/dp/v1/events', endpoint), {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            type,
+            clientKey: '',
+            clientId: browserId,
+            siteId: siteName,
+            channel: 'WEB',
+            language: locale.toUpperCase(),
+            name: page,
+            customData,
+          }),
+          signal,
         });
+        if (!result.ok) throw new Error(`${type} returned HTTP ${result.status}`);
         return true;
       }
       if (change.type === 'line') {

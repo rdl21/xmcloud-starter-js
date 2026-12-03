@@ -2,6 +2,7 @@
   {
     "emailAlias": "maya-home-office",
     "displayName": "Maya",
+    "avatar": "maya",
     "role": "consumer",
     "user_metadata": {
       "birth_date": "1993-03-18",
@@ -15,6 +16,7 @@
   {
     "emailAlias": "sofia-hybrid-worker",
     "displayName": "Sofia",
+    "avatar": "sofia",
     "role": "consumer",
     "user_metadata": {
       "birth_date": "1986-09-24",
@@ -28,6 +30,7 @@
   {
     "emailAlias": "john-meeting-rooms",
     "displayName": "John",
+    "avatar": "john",
     "role": "business_buyer",
     "user_metadata": {
       "birth_date": "1979-05-12",
@@ -43,6 +46,7 @@
   {
     "emailAlias": "alex-procurement",
     "displayName": "Alex",
+    "avatar": "alex",
     "role": "business_buyer",
     "user_metadata": {
       "birth_date": "1971-11-05",

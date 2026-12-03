@@ -1,0 +1,35 @@
+---
+ID: d97d859a-a88a-5dfa-b93b-4cf6eecd3b8d
+Parent: 300f272d-9a06-53c6-9f8c-8ed730f8a249
+Template: 455a3e98-a627-4b40-8035-e683a0331ac7
+Path: /sitecore/templates/Project/signal-desk/Page Section/Content/Narrow
+SharedFields:
+  - ID: ab162cc0-dc80-4abf-8871-998ee5d7ba32
+    Hint: Type
+    Value: Checkbox
+  - ID: ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e
+    Hint: __Sortorder
+    Value: "400"
+Languages:
+  - Language: en
+    Fields:
+      - ID: 19a69332-a23e-4e70-8d16-b2640cb24cc8
+        Hint: Title
+        Value: Narrow width
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z
+  - Language: es-ES
+    Fields:
+      - ID: 19a69332-a23e-4e70-8d16-b2640cb24cc8
+        Hint: Title
+        Value: Ancho reducido
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z

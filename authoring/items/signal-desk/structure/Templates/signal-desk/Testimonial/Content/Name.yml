@@ -1,0 +1,35 @@
+---
+ID: 32d3bb11-a2a5-52d3-94be-8a969b5e723d
+Parent: b3a06ea4-9326-53f8-8da0-4ed0a9a516a9
+Template: 455a3e98-a627-4b40-8035-e683a0331ac7
+Path: /sitecore/templates/Project/signal-desk/Testimonial/Content/Name
+SharedFields:
+  - ID: ab162cc0-dc80-4abf-8871-998ee5d7ba32
+    Hint: Type
+    Value: Single-Line Text
+  - ID: ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e
+    Hint: __Sortorder
+    Value: "200"
+Languages:
+  - Language: en
+    Fields:
+      - ID: 19a69332-a23e-4e70-8d16-b2640cb24cc8
+        Hint: Title
+        Value: Name
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z
+  - Language: es-ES
+    Fields:
+      - ID: 19a69332-a23e-4e70-8d16-b2640cb24cc8
+        Hint: Title
+        Value: Nombre
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z

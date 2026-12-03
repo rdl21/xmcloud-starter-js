@@ -1,0 +1,29 @@
+---
+ID: "306a5f5e-39bb-4f49-87ad-580ecf5d5468"
+Parent: "b66bf86e-3a09-41db-8fdf-16cdd33839d5"
+Template: "ab86861a-6030-46c5-b394-e8f99e8b87db"
+Path: "/sitecore/templates/Project/signal-desk/Rich Text Block"
+SharedFields:
+- ID: "12c33f3f-86c5-43a5-aeb4-5598cec45116"
+  Hint: __Base template
+  Value: |
+    {BB51E036-D2F8-4D67-A4E8-C60A65F9858F}
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261203T150000Z"
+- Language: es-ES
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Bloque de texto enriquecido"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: "20261203T150000Z"

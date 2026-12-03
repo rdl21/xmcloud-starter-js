@@ -70,7 +70,7 @@ export default async function AccountPage({ params }: Props) {
     ...(business ? [[t.company, profile.company], [t.team, profile.team_size]] : []),
   ];
 
-  return <Storefront locale={locale} path="account" audience={account.audience} quantity={quantity}>
+  return <Storefront locale={locale} path="account" audience={account.audience} avatar={account.avatar} quantity={quantity}>
     <section className="panel account-page">
       <h1>{copy[locale].account}</h1>
       <p>{t.intro}</p>

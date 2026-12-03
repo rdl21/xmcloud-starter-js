@@ -11,20 +11,23 @@ import { ShopCatalog } from '../../../components/storefront/ShopCatalog';
 import { SetupAssistant } from '../../../components/storefront/SetupAssistant';
 import { PendingButton } from '../../../components/storefront/PendingButton';
 import { CartDetails } from '../../../components/storefront/CartDetails';
+import { QuoteRequest } from '../../../components/storefront/QuoteRequest';
+import { QuoteSummary } from '../../../components/storefront/QuoteSummary';
 import { QuantitySelect } from '../../../components/storefront/QuantitySelect';
 import { Asset, ListingCard, Storefront } from '../../../components/storefront/Storefront';
 import { ResourcesListing } from '../../../components/storefront/ResourcesListing';
 import { StorefrontHero } from '../../../components/storefront/StorefrontHero';
-import { auth, authLink, getVisitor } from '../../../lib/auth';
-import { getCart, maxCartQuantity } from '../../../lib/cart';
+import { auth, authLink, getAccount } from '../../../lib/auth';
+import { getCart, maxCartQuantity, quoteCartKey } from '../../../lib/cart';
 import { listShopCategories } from '../../../lib/content-hub-catalog';
 import { commercePages, copy, formatPrice, isGuidePath, isLocale, productDetailsPage, sitecoreLanguages, storefrontPaths } from '../../../lib/content';
 import { availableStock } from '../../../lib/demo-inventory';
 import { getShopPage, products, productSku, resolveProduct } from '../../../lib/products';
+import { analyticsProfile } from '../../../lib/profile';
 import { getCmsPage, getCmsPreview, getGuideKind, getGuideTree, getHeroFields, getPageBuilderNavigationLinks, getResourceEditingFields, getResourcePage, readEditableText, readText } from '../../../lib/sitecore';
 import { findMatches } from '../../../lib/search';
 import { storefrontComponents } from '../../../lib/storefront-renderings';
-import { editCart, requestQuote } from '../actions';
+import { editCart } from '../actions';
 import sitecoreConfig from '../../../../sitecore.config';
 
 type PageProps = {
@@ -50,7 +53,8 @@ async function route(params: PageProps['params']) {
     ? await resolveProduct(sku ?? products[0].sku, locale) : undefined;
   if (sku && !product) notFound();
   const resource = resourceRoute && !preview ? await getResourcePage(locale, slug) : undefined;
-  const page = preview ?? (contentRoute ? await getCmsPage(locale, sku ? productDetailsPage : cmsPath) : undefined);
+  const page = preview ?? (contentRoute && slug !== 'quote'
+    ? await getCmsPage(locale, sku ? productDetailsPage : cmsPath) : undefined);
   const item = page?.layout.sitecore.route;
   const kind = guidePath ? resource?.kind ?? getGuideKind(item?.templateId) : undefined;
   if (guidePath && (!kind || (kind === 'category' && path.length !== 2))) notFound();
@@ -69,7 +73,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const t = copy[locale];
   const titles: Record<string, string> = { '': t.title, shop: t.shop, resources: t.resources,
     business: t.business, about: t.about, support: t.support, contact: t.contact, locations: t.locations,
-    search: t.search, cart: t.cart, checkout: t.checkout, [productDetailsPage]: t.productDetails };
+    search: t.search, cart: t.cart, checkout: t.checkout, quote: t.quote, [productDetailsPage]: t.productDetails };
   const title = (product ? [product.title] : [readText(fields, 'SeoTitle', ''), readText(fields, 'Title', ''), guide?.title])
     .map((value) => value?.trim())
     .find((value) => value && value !== '$name') ?? titles[slug];
@@ -107,8 +111,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Page({ params, searchParams }: PageProps) {
   const { locale, slug, fields, preview, page, product, guide, commercePage } = await route(params);
   const t = copy[locale];
-  const [query, { audience, traits, visitorId }, { items: cart, revision }] =
-    await Promise.all([searchParams, getVisitor(), getCart()]);
+  const [query, account, cartState] = await Promise.all([searchParams, getAccount(), getCart()]);
+  const audience = account?.audience ?? 'guest';
+  const businessBuyer = audience === 'business_buyer';
+  const { items: cart, revision } = cartState;
   const setupPreview = process.env.NODE_ENV === 'development' && !preview &&
     (query.setupPreview === 'meeting-room' || query.setupPreview === 'desk' || query.setupPreview === 'chooser')
     ? query.setupPreview : undefined;
@@ -133,8 +139,12 @@ export default async function Page({ params, searchParams }: PageProps) {
     if (pageNumber > 1) params.set('page', String(pageNumber));
     return link(`search?${params}`);
   };
-  const isCartPage = slug === 'cart' || slug === 'checkout';
-  const cartLines = await Promise.all((isCartPage ? Object.entries(cart) : []).map(async ([sku, count]) => ({
+  const isCartPage = slug === 'cart' || slug === 'checkout' || (slug === 'quote' && businessBuyer);
+  const quotePreview = slug === 'quote' && Boolean(preview);
+  const cartEntries: [string, number][] = quotePreview
+    ? [[products[0].sku, 2], [products[1].sku, 1]]
+    : isCartPage ? Object.entries(cart) : [];
+  const cartLines = await Promise.all(cartEntries.map(async ([sku, count]) => ({
     sku, count, maxQuantity: Math.min(maxCartQuantity, availableStock(sku)),
     product: await resolveProduct(sku, locale).catch(error => {
       console.error('Unable to load cart product', sku, error);
@@ -166,6 +176,7 @@ export default async function Page({ params, searchParams }: PageProps) {
   const addLimit = product ? Math.min(productStock, maxCartQuantity) - (cart[product.sku] ?? 0) : 0;
   const stockShortage = cartLines.some(line => line.product?.price === undefined || line.count > line.maxQuantity);
   const checkoutRevision = slug === 'checkout' && cartLines.length ? revision ?? randomUUID() : undefined;
+  const quoteComplete = slug === 'quote' && businessBuyer && !quotePreview && query.complete === '1' && !cartLines.length;
   const quantity = Object.values(cart).reduce((sum, count) => sum + count, 0);
   const total = cartLines.reduce((sum, line) => sum + (line.product?.price ?? 0) * line.count, 0);
   const heading = readText(fields, 'Title', t.title);
@@ -181,7 +192,6 @@ export default async function Page({ params, searchParams }: PageProps) {
     : guide?.kind === 'article' ? 'ARTICLE_VIEW'
     : guide?.kind === 'category' ? 'RESOURCE_CATEGORY_VIEW'
     : slug === 'checkout' && query.complete === '1' ? 'DEMO_CHECKOUT_COMPLETE'
-    : slug === 'business' && audience === 'business_buyer' && query.complete === '1' ? 'DEMO_QUOTE_COMPLETE'
     : undefined;
 
   const editableText = (key: string, value: string, Tag: 'h1' | 'p' | 'span') => {
@@ -232,10 +242,11 @@ export default async function Page({ params, searchParams }: PageProps) {
     'componentName' in rendering && ['FeaturedProduct', 'FeaturedArticle'].includes(rendering.componentName));
 
   const storefront = (
-    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorLinks={editorLinks}
+    <Storefront locale={locale} path={slug} audience={audience} avatar={account?.avatar} quantity={quantity} editorLinks={editorLinks}
       isPreview={Boolean(preview)}>
       {renderPlaceholder('header')}
-      {commercePage && primaryContent}
+      {commercePage && slug !== 'quote' && primaryContent}
+      {slug === 'shop' && !preview && businessBuyer && query.quote === '1' && <p role="status">{t.quoteCartIntro}</p>}
       {slug === '' && <>
         {primaryContent ?? <StorefrontHero fields={heroFields} heroDefaults={heroDefaults} />}
         {legacyFeaturedTiles || fallbackTiles.length > 0
@@ -336,7 +347,38 @@ export default async function Page({ params, searchParams }: PageProps) {
         </nav>}
       </section>}
       {slug === 'cart' && <CartDetails locale={locale} lines={cartLines} total={total}
-        stockShortage={stockShortage} showStockMessage={query.stock === '1' || stockShortage} />}
+        abandonmentStatus={query.abandonment} demoCartId={query.demoCartId}
+        businessBuyer={businessBuyer} stockShortage={stockShortage} showStockMessage={query.stock === '1' || stockShortage} />}
+      {slug === 'quote' && <section className="quote-page">
+        {!quoteComplete && <h1>{t.quote}</h1>}
+        {quoteComplete ? (
+          <div className="submission-confirmation">
+            <span className="submission-confirmation-icon" aria-hidden="true" />
+            <div>
+              <div role="status">
+                <h1>{t.quoteDoneTitle}</h1>
+                <p>{t.quoteDone}</p>
+              </div>
+              <NavigationLink className="button" href={link('shop')}>{t.continueShopping}</NavigationLink>
+            </div>
+          </div>
+        ) : (businessBuyer || quotePreview) ? cartLines.length ? <>
+          <p>{t.quoteReviewIntro}</p>
+          <QuoteSummary locale={locale} lines={cartLines} total={total} isPreview={quotePreview} />
+          <section className="quote-details" aria-labelledby="quote-details-title">
+            <h2 id="quote-details-title">{t.quoteDetails}</h2>
+            <QuoteRequest key={quoteCartKey(cartState)} locale={locale} reviewedCart={quoteCartKey(cartState)}
+              company={quotePreview ? undefined : account?.profile.company}
+              email={quotePreview ? undefined : account?.email} isPreview={quotePreview} />
+          </section>
+        </> : <>
+          <p>{t.quoteCartIntro}</p>
+          <NavigationLink className="button" href={link('shop?quote=1')}>{t.continueShopping}</NavigationLink>
+        </> : <>
+          <p>{auth ? t.businessAccess : t.authUnavailable}</p>
+          {auth && audience === 'guest' && <a className="button" href={authLink(locale, false, 'quote')}>{t.signIn}</a>}
+        </>}
+      </section>}
       {slug === 'checkout' && <section className="panel">
         <h1>{t.checkout}</h1>
         {query.complete === '1' ? <p role="status">{t.confirmation}</p>
@@ -360,19 +402,16 @@ export default async function Page({ params, searchParams }: PageProps) {
           {editableText('Summary', readText(fields, 'Summary', t.businessIntro), 'p')}
           <p><NavigationLink href={link('resources')}>{t.resources}</NavigationLink></p>
           {!preview && <SetupAssistant locale={locale} scenario={setupPreview} />}
-          {audience === 'business_buyer' ? query.complete === '1' ? <p role="status">{t.quoteDone}</p>
-            : <form className="quote" action={requestQuote.bind(null, locale)}>
-              <label>{t.company}<input name="company" required maxLength={120} /></label>
-              <label>{t.rooms}<input name="rooms" type="number" min={1} max={99} defaultValue={1} required /></label>
-              <PendingButton>{t.quote}</PendingButton>
-            </form> : <><p>{auth ? t.businessAccess : t.authUnavailable}</p>
-              {auth && audience === 'guest' && <a className="button" href={authLink(locale, false)}>{t.signIn}</a>}
-            </>}
+          {!preview && (businessBuyer
+            ? <NavigationLink className="button" href={link(quantity ? 'quote' : 'shop?quote=1')}>{t.startQuote}</NavigationLink>
+            : <><p>{auth ? t.businessAccess : t.authUnavailable}</p>
+              {auth && audience === 'guest' && <a className="button" href={authLink(locale, false, 'quote')}>{t.signIn}</a>}
+            </>)}
         </div>
       </section>{primaryContent}</>}
       {slug !== '' && bottomContent}
-      {!preview && <DemoAnalytics locale={locale} page={slug || 'home'} visitorId={visitorId}
-        cmsPageView={cmsPageView} traits={traits} signal={signal} sku={product?.sku} />}
+      {!preview && <DemoAnalytics locale={locale} page={slug || 'home'} visitorId={account?.visitorId}
+        cmsPageView={cmsPageView} traits={account && analyticsProfile(account.profile)} signal={signal} sku={product?.sku} />}
     </Storefront>
   );
   const hasForm = layoutRoute && Object.values(layoutRoute.placeholders).some((region) =>

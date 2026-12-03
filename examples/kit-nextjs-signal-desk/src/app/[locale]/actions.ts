@@ -2,9 +2,9 @@
 
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { randomUUID } from 'node:crypto';
-import { getAudience } from '../../lib/auth';
-import { cartCookie, maxCartQuantity, parseCart, parseQuantity } from '../../lib/cart';
+import { randomInt, randomUUID } from 'node:crypto';
+import { getAccount } from '../../lib/auth';
+import { cartCookie, maxCartQuantity, parseCart, parseQuantity, quoteCartKey } from '../../lib/cart';
 import { cartEventReporter, demoCartAbandonmentEnabled } from '../../lib/cart-events';
 import { isLocale } from '../../lib/content';
 import { listProducts, productPrice, resolveProduct } from '../../lib/products';
@@ -71,22 +71,58 @@ export async function editCart(
   redirect(`/${locale}/cart`);
 }
 
-export async function requestQuote(locale: string, data: FormData) {
-  if (!isLocale(locale) || await getAudience() !== 'business_buyer') return;
-  const company = data.get('company');
-  const rooms = data.get('rooms');
-  if (typeof company !== 'string' || !company.trim() || company.length > 120 ||
-      typeof rooms !== 'string' || !parseQuantity(rooms)) return;
-  redirect(`/${locale}/business?complete=1`);
+export type QuoteState = {
+  status: 'ready' | 'invalid' | 'cartChanged' | 'restricted';
+  company: string;
+  email: string;
+  rooms: string;
+  notes: string;
+};
+
+export async function requestQuote(
+  locale: string, reviewedCart: string, previous: QuoteState, data: FormData,
+): Promise<QuoteState> {
+  if (!isLocale(locale) || (await getAccount())?.audience !== 'business_buyer') {
+    return { ...previous, status: 'restricted' };
+  }
+  const jar = await cookies();
+  const cart = parseCart(jar.get(cartCookie)?.value);
+  const quantities = Object.values(cart.items);
+  if (!quantities.length || quoteCartKey(cart) !== reviewedCart) return { ...previous, status: 'cartChanged' };
+
+  const readField = (key: string, maxLength: number) => {
+    const value = data.get(key);
+    return typeof value === 'string' ? value.trim().slice(0, maxLength + 1) : '';
+  };
+  const company = readField('company', 120);
+  const email = readField('email', 254);
+  const rooms = readField('rooms', 2);
+  const notes = readField('notes', 1000);
+  if (!company || company.length > 120 || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      (rooms && (!/^\d{1,2}$/.test(rooms) || !parseQuantity(rooms))) || notes.length > 1000) {
+    return { status: 'invalid', company, email, rooms, notes };
+  }
+
+  const report = cartEventReporter(jar.get('sc_cid')?.value, locale);
+  jar.delete(cartCookie);
+  await report?.({ type: 'quote', lineCount: quantities.length, itemCount: quantities.reduce((sum, count) => sum + count, 0) });
+  redirect(`/${locale}/quote?complete=1`);
 }
 
-export async function simulateCartAbandonment(locale: string): Promise<'sent' | 'unavailable' | 'empty' | 'failed'> {
-  if (!demoCartAbandonmentEnabled || !isLocale(locale)) return 'unavailable';
+export async function simulateCartAbandonment(locale: string) {
+  if (!demoCartAbandonmentEnabled || !isLocale(locale)) return;
+  const cartPath = `/${locale}/cart`;
   const jar = await cookies();
-  const { items, revision } = parseCart(jar.get(cartCookie)?.value);
+  const { items } = parseCart(jar.get(cartCookie)?.value);
   const itemCount = Object.values(items).reduce((total, quantity) => total + quantity, 0);
-  if (!itemCount) return 'empty';
+  if (!itemCount) redirect(`${cartPath}?abandonment=empty`);
   const reportCart = cartEventReporter(jar.get('sc_cid')?.value, locale);
-  if (!reportCart) return 'unavailable';
-  return await reportCart({ type: 'demo-abandon', cartId: revision ?? randomUUID(), itemCount }) ? 'sent' : 'failed';
+  if (!reportCart) redirect(`${cartPath}?abandonment=unavailable`);
+  const cartId = `demo-cart-${randomInt(100_000_000, 1_000_000_000)}`;
+  const sent = await reportCart({ type: 'demo-abandon', cartId, itemCount });
+  if (!sent) redirect(`${cartPath}?abandonment=failed`);
+
+  jar.delete(cartCookie);
+  await reportCart({ type: 'replace', lines: [] });
+  redirect(`${cartPath}?abandonment=sent&demoCartId=${cartId}`);
 }

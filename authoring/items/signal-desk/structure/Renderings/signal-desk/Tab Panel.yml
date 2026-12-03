@@ -1,0 +1,46 @@
+---
+ID: 2ac3951b-26ac-58cd-918b-af5d10085e97
+Parent: 62c6d932-cb3d-4c33-816c-00eb7857ccae
+Template: 04646a89-996f-4ee7-878a-ffdbf1f0ef0d
+Path: /sitecore/layout/Renderings/Project/signal-desk/Tab Panel
+SharedFields:
+  - ID: 06d5295c-ed2f-4a54-9bf2-26228d113318
+    Hint: __Icon
+    Value: "-/media/09851C1B3DDD5D41ADCD256771730692.ashx"
+  - ID: 037fe404-dd19-4bf7-8e30-4dadf68b27b0
+    Hint: componentName
+    Value: ShowcaseTabPanel
+  - ID: 1a7c85e5-dc0b-490d-9187-bb1dbcb4c72f
+    Hint: Datasource Template
+    Value: /sitecore/templates/Project/signal-desk/Tab Panel
+  - ID: b5b27af1-25ef-405c-87ce-369b3a004016
+    Hint: Datasource Location
+    Value: query:$site/*[@@name='Data']/*[@@name='Showcase Components']
+  - ID: 069a8361-b1cd-437c-8c32-a3be78941446
+    Hint: Placeholders
+    Value: "{49D3BD24-5268-5820-ABCE-B7A4F6AC790F}"
+  - ID: a77e8568-1ab3-44f1-a664-b7c37ec7810d
+    Hint: Parameters Template
+    Value: "{C8AE2415-6959-5EB9-8B03-A27F2647A6CA}"
+  - ID: e829c217-5e94-4306-9c48-2634b094fdc2
+    Hint: OtherProperties
+    Value: IsRenderingsWithDynamicPlaceholders=true&UsePlaceholderDatasourceContext=true
+Languages:
+  - Language: en
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z
+  - Language: es-ES
+    Fields:
+      - ID: b5e02ad9-d56f-4c41-a065-a133db87bdeb
+        Hint: __Display name
+        Value: Panel de pestaña
+    Versions:
+      - Version: 1
+        Fields:
+          - ID: 25bed78c-4957-4165-998a-ca1b52f67497
+            Hint: __Created
+            Value: 20261203T193053Z

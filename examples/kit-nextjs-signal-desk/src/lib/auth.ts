@@ -1,12 +1,18 @@
 import { Auth0Client } from '@auth0/nextjs-auth0/server';
 import type { Locale } from './content';
-import { analyticsProfile, readProfile } from './profile';
+import { readProfile } from './profile';
 import { auth0VisitorId } from './visitor-identity';
 
 const rolesClaim = 'https://signal-desk.example/roles';
 const profileClaim = 'https://signal-desk.example/profile';
 const appBaseUrl = process.env.APP_BASE_URL;
 const auth0Domain = process.env.AUTH0_DOMAIN;
+const demoAvatarKeys = new Map(
+  (process.env.SIGNAL_DESK_DEMO_AVATARS ?? '').split(',').flatMap(entry => {
+    const [id, key] = entry.trim().split(':');
+    return /^[a-f0-9]{64}$/.test(id) && /^(maya|sofia|john|alex)$/.test(key) ? [[id, key]] : [];
+  }),
+);
 
 export const auth = auth0Domain && process.env.AUTH0_CLIENT_ID &&
   process.env.AUTH0_CLIENT_SECRET && process.env.AUTH0_SECRET && appBaseUrl
@@ -29,29 +35,20 @@ export async function getAccount() {
   if (!session || !auth0Domain) return undefined;
 
   const roles: unknown = session.user[rolesClaim];
+  const visitorId = auth0VisitorId(auth0Domain, session.user.sub);
+  const avatarKey = demoAvatarKeys.get(visitorId);
   return {
     audience: Array.isArray(roles) && roles.includes('business_buyer') ? 'business_buyer' as const : 'consumer' as const,
     name: session.user.name,
     email: session.user.email,
     profile: readProfile(session.user[profileClaim]),
-    visitorId: auth0VisitorId(auth0Domain, session.user.sub),
+    visitorId,
+    avatar: avatarKey && `/images/avatars/${avatarKey}.webp`,
   };
 }
+export type AccountAudience = NonNullable<Awaited<ReturnType<typeof getAccount>>>['audience'];
 
-export async function getVisitor() {
-  const account = await getAccount();
-  return account ? {
-    audience: account.audience,
-    visitorId: account.visitorId,
-    traits: analyticsProfile(account.profile),
-  } : { audience: 'guest' as const };
-}
-
-export async function getAudience() {
-  return (await getVisitor()).audience;
-}
-
-export function authLink(locale: Locale, signedIn: boolean, page?: 'account') {
+export function authLink(locale: Locale, signedIn: boolean, page?: 'account' | 'quote') {
   if (signedIn) {
     const returnTo = appBaseUrl && new URL(`/${locale}`, appBaseUrl).href;
     return returnTo ? `/auth/logout?returnTo=${encodeURIComponent(returnTo)}` : '/auth/logout';
