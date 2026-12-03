@@ -1,7 +1,9 @@
 import { editCart } from '../../app/[locale]/actions';
 import { copy, formatPrice, type Locale } from '../../lib/content';
+import { demoCartAbandonmentEnabled } from '../../lib/cart-events';
 import type { resolveProduct } from '../../lib/products';
 import { NavigationLink } from './NavigationLink';
+import { CartAbandonmentDemo } from './CartAbandonmentDemo';
 import { PendingButton } from './PendingButton';
 import { QuantitySelect } from './QuantitySelect';
 import { Asset, CartIcon } from './Storefront';
@@ -62,6 +64,7 @@ export function CartDetails({ locale, lines, total, stockShortage, showStockMess
           <h2>{t.orderSummary}</h2>
           <dl><dt>{t.total}</dt><dd>{formatPrice(locale, total)}</dd></dl>
           {!stockShortage && <NavigationLink className="button cart-checkout" href={`/${locale}/checkout`}>{t.checkout}</NavigationLink>}
+          {demoCartAbandonmentEnabled && <CartAbandonmentDemo locale={locale} />}
         </aside>
       </div> : (
         <div className="cart-empty">

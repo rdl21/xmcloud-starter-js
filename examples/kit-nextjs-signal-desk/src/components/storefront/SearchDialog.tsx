@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useRef, useState, useTransition } from 'react';
 import { copy, type Locale } from '../../lib/content';
-import type { SearchMatch } from '../../lib/search';
+import type { SearchIndexMetrics, SearchMatch } from '../../lib/search';
 import { SearchResults } from './SearchResults';
 import { PendingButton } from './PendingButton';
 import { Spinner } from './Spinner';
@@ -19,7 +19,7 @@ const dialogCopy = {
     resultCount: (count: number) => count === 1 ? '1 resultado' : `${count} resultados` },
 };
 
-export function SearchDialog({ locale }: { locale: Locale }) {
+export function SearchDialog({ locale, isPreview }: { locale: Locale; isPreview?: boolean }) {
   const t = copy[locale];
   const labels = dialogCopy[locale];
   const dialog = useRef<HTMLDialogElement>(null);
@@ -31,7 +31,9 @@ export function SearchDialog({ locale }: { locale: Locale }) {
   const [navigating, startNavigation] = useTransition();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [outcome, setOutcome] = useState<{ key: string; results: SearchMatch[] | null; suggestions: string[] }>();
+  const [outcome, setOutcome] = useState<{
+    key: string; results: SearchMatch[] | null; suggestions: string[]; indexMetrics?: SearchIndexMetrics;
+  }>();
   const term = query.trim();
   const key = `${locale}:${term}`;
   const current = outcome?.key === key ? outcome : undefined;
@@ -52,8 +54,8 @@ export function SearchDialog({ locale }: { locale: Locale }) {
         const params = new URLSearchParams({ locale, q: term });
         const reply = await fetch(`/api/search?${params}`, { signal: controller.signal });
         if (!reply.ok) throw new Error('Search request failed');
-        const { results, suggestions }: { results: SearchMatch[]; suggestions: string[] } = await reply.json();
-        if (!controller.signal.aborted) setOutcome({ key, results, suggestions });
+        const data: Omit<NonNullable<typeof outcome>, 'key'> = await reply.json();
+        if (!controller.signal.aborted) setOutcome({ ...data, key });
       } catch {
         if (!controller.signal.aborted) setOutcome({ key, results: null, suggestions: [] });
       }
@@ -126,9 +128,12 @@ export function SearchDialog({ locale }: { locale: Locale }) {
           </li>)}
         </ul>}
       <p className="search-status" role="status">{searching && <Spinner />}{navigating ? t.loading : status}</p>
-      {current?.results && current.results.length > 0 &&
-        <SearchResults locale={locale} results={current.results.slice(0, 4)}
-          onSelect={() => dialog.current?.close()} />}
+      {open && current?.results &&
+        <SearchResults locale={locale} results={current.results}
+          analytics={!isPreview && current.indexMetrics ? {
+            ...current.indexMetrics, keyword: term, surface: 'dialog', resultSet: 'preview',
+          } : undefined}
+          onSelectAction={() => dialog.current?.close()} />}
     </dialog>
   </>;
 }

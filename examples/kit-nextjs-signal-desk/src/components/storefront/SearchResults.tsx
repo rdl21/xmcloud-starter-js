@@ -1,8 +1,11 @@
+'use client';
+
 import Image from 'next/image';
 import { MenuIcon } from './MenuIcon';
 import { NavigationLink } from './NavigationLink';
 import { formatPrice, type Locale } from '../../lib/content';
 import type { SearchMatch } from '../../lib/search';
+import { useSearchAnalytics, type SearchAnalyticsContext } from './useSearchAnalytics';
 
 const labels = {
   en: { product: 'Product', guide: 'Guide', page: 'Page', pdf: 'PDF' },
@@ -16,11 +19,15 @@ const resultIcons = {
   pdf: 'download',
 } as const;
 
-export function SearchResults({ locale, results, onSelect }: {
+export function SearchResults({ locale, results, analytics, onSelectAction }: {
   locale: Locale;
   results: SearchMatch[];
-  onSelect?: () => void;
+  analytics?: SearchAnalyticsContext;
+  onSelectAction?: () => void;
 }) {
+  const recordClick = useSearchAnalytics(locale, results.length, analytics);
+  if (!results.length) return null;
+
   return <ul className="search-results">
     {results.map((result) => {
       const className = result.imageSrc ? 'search-result' : 'search-result search-result-without-image';
@@ -40,9 +47,12 @@ export function SearchResults({ locale, results, onSelect }: {
       </>;
       return <li key={result.path}>
         {result.kind === 'pdf'
-          ? <a className={className} href={result.path} onClick={onSelect}>{card}</a>
+          ? <a className={className} href={result.path} onClick={() => {
+            recordClick();
+            onSelectAction?.();
+          }}>{card}</a>
           : <NavigationLink className={className} href={`/${locale}${result.path ? '/' + result.path : ''}`}
-            onNavigate={onSelect}>{card}</NavigationLink>}
+            onClick={recordClick} onNavigate={onSelectAction}>{card}</NavigationLink>}
       </li>;
     })}
   </ul>;

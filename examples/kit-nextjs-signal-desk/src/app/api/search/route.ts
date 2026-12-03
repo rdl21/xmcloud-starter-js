@@ -7,6 +7,6 @@ export async function GET(request: NextRequest) {
   if (!locale || !isLocale(locale)) return Response.json({ error: 'Invalid locale' }, { status: 400 });
 
   const term = request.nextUrl.searchParams.get('q')?.trim().slice(0, 100) ?? '';
-  const { results, suggestions, source } = await findMatches(locale, term.length >= 2 ? term : '', { preview: true });
-  return Response.json({ results, suggestions, source });
+  const { results, suggestions, source, indexMetrics } = await findMatches(locale, term.length >= 2 ? term : '', { preview: true });
+  return Response.json({ results, suggestions, source, indexMetrics });
 }

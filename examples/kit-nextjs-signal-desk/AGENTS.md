@@ -44,6 +44,8 @@ Keep simulated USD prices in [demo/price-seed.json](demo/price-seed.json), keyed
 
 Store cart quantities by SKU and normalize older cart cookies on read. Verify that a DAM product can be added in either language and that simulated checkout deducts the same SKU's inventory.
 
+Report commerce changes from successful cart server actions with the existing Sitecore browser ID. Follow the [abandoned-cart rehearsal](demo/PERSONALIZATION-HANDBOOK.md#abandoned-cart-email) and verify cart removal and checkout suppress abandonment before using an email action.
+
 Reuse the storefront quantity selector for product detail and cart forms. Product detail quantities start at one and account for units already in the cart. Cart quantities replace the current line count. Verify both forms against the same server-side stock and per-SKU limit.
 
 ## Commerce pages
@@ -69,5 +71,7 @@ Use `getShopPage` to resolve up to 12 cards per request, with the same category 
 Use the shared server search in `src/lib/search.ts` for the modal and results page. The full results page uses 10 matches per page after applying the result type filter. An empty form submission browses the selected locale, and the modal shows up to four typeahead matches. Use `readCatalogProductImages` to fill missing product thumbnails by SKU for the visible results in a single batch. Verify a real index response using the API's `source` field and compare missing indexed thumbnails with the public DAM previews on Shop. Keep published DAM worksheet discovery in the sitemap and follow the [search setup guide](demo/SETUP.md#configure-the-storefront-search-source).
 
 When the DAM Documents push source is configured, preserve the primary source's ranking in All results and append PDFs from the push source. Query the push source alone for the Documents filter. Seed it with `npm run search:seed-documents` using [the setup guide](demo/SETUP.md#seed-the-dam-documents-push-source).
+
+Use `useSearchAnalytics` for indexed keyword results in the storefront. Follow the [search analytics rehearsal](demo/SETUP.md#verify-search-analytics) to check populated results, empty results, and result clicks with the existing analytics session.
 
 Reuse the shared Sitecore Product Details page and the common `/{locale}/shop/{sku}/{display-name-slug}` path builder. Content Hub owns product facts. Store editorial product and article selections on rendering datasource items so authors can change them in the Page Builder Content tab. Verify each card resolves its reference in both languages. Use `signal-desk-header`, `signal-desk-main`, and `signal-desk-footer` for the storefront roots. Verify the editor chrome and test component insertion in Page Builder. See the [Page Builder workflow](README.md#page-builder-demo-component-catalog).

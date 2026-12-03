@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AppPlaceholder, CdpHelper, RichText, Text } from '@sitecore-content-sdk/nextjs';
+import { AppPlaceholder, CdpHelper, normalizePersonalizedRewrite, RichText, Text } from '@sitecore-content-sdk/nextjs';
 import { NavigationLink } from '../../../components/storefront/NavigationLink';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';
@@ -33,8 +33,10 @@ type PageProps = {
 };
 
 async function route(params: PageProps['params']) {
-  const { locale, path = [] } = await params;
-  const slug = path.join('/');
+  const { locale, path: rewrittenPath = [] } = await params;
+  const cmsPath = rewrittenPath.join('/');
+  const slug = normalizePersonalizedRewrite(`/${cmsPath}`).slice(1);
+  const path = slug ? slug.split('/') : [];
   const guidePath = isGuidePath(slug);
   const resourceRoute = slug === 'resources' || guidePath;
   if (!isLocale(locale)) notFound();
@@ -48,7 +50,7 @@ async function route(params: PageProps['params']) {
     ? await resolveProduct(sku ?? products[0].sku, locale) : undefined;
   if (sku && !product) notFound();
   const resource = resourceRoute && !preview ? await getResourcePage(locale, slug) : undefined;
-  const page = preview ?? (contentRoute ? await getCmsPage(locale, commercePage ?? slug) : undefined);
+  const page = preview ?? (contentRoute ? await getCmsPage(locale, sku ? productDetailsPage : cmsPath) : undefined);
   const item = page?.layout.sitecore.route;
   const kind = guidePath ? resource?.kind ?? getGuideKind(item?.templateId) : undefined;
   if (guidePath && (!kind || (kind === 'category' && path.length !== 2))) notFound();
@@ -180,7 +182,7 @@ export default async function Page({ params, searchParams }: PageProps) {
     : guide?.kind === 'category' ? 'RESOURCE_CATEGORY_VIEW'
     : slug === 'checkout' && query.complete === '1' ? 'DEMO_CHECKOUT_COMPLETE'
     : slug === 'business' && audience === 'business_buyer' && query.complete === '1' ? 'DEMO_QUOTE_COMPLETE'
-    : slug === 'search' && search ? 'SEARCH' : undefined;
+    : undefined;
 
   const editableText = (key: string, value: string, Tag: 'h1' | 'p' | 'span') => {
     const field = preview?.mode.isEditing ? readEditableText(fields, key) : undefined;
@@ -230,7 +232,8 @@ export default async function Page({ params, searchParams }: PageProps) {
     'componentName' in rendering && ['FeaturedProduct', 'FeaturedArticle'].includes(rendering.componentName));
 
   const storefront = (
-    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorLinks={editorLinks}>
+    <Storefront locale={locale} path={slug} audience={audience} quantity={quantity} editorLinks={editorLinks}
+      isPreview={Boolean(preview)}>
       {renderPlaceholder('header')}
       {commercePage && primaryContent}
       {slug === '' && <>
@@ -313,8 +316,11 @@ export default async function Page({ params, searchParams }: PageProps) {
             <NavigationLink key={type} href={searchHref(type)}
               aria-current={searchFilter.type === type ? 'true' : undefined}>{label}</NavigationLink>)}
         </nav>
-        {matches?.results.length ? <SearchResults locale={locale} results={matches.results} />
-          : <p className="search-page-message">{matches ? t.noResults : t.searchStart}</p>}
+        {matches && <SearchResults locale={locale} results={matches.results}
+          analytics={!preview && search && matches.indexMetrics ? {
+            ...matches.indexMetrics, keyword: search, surface: 'results', resultSet: `${searchFilter.type}:${matches.page}`,
+          } : undefined} />}
+        {!matches?.results.length && <p className="search-page-message">{matches ? t.noResults : t.searchStart}</p>}
         {matches && matches.pageCount > 1 && <nav className="search-pagination"
           aria-label={locale === 'es' ? 'Páginas de resultados' : 'Search results pages'}>
           {matches.page > 1 && <NavigationLink className="button" prefetch={false}
