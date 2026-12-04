@@ -1,0 +1,30 @@
+﻿---
+ID: "8ae51754-9ad8-45a3-ae5a-a8e3483f854b"
+Parent: "81b31d67-aa9a-4473-8735-ecc969579215"
+Template: "8ff2febf-f6d2-461d-9ed3-8b0cb5d9d86f"
+Path: /sitecore/system/Settings/Project/Signal Desk Starter/Signal Desk Setup/Configure Host
+SharedFields:
+- ID: "ba3f86a2-4a1c-4d78-b63d-91c2779c1b5e"
+  Hint: __Sortorder
+  Value: 300
+- ID: "c0a5bd91-e658-46ce-b631-77ce337d8e6e"
+  Hint: Script
+  Value: "{516066A8-FEB9-413E-B579-7DBF35932DBC}"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261204T143410Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "a4db1a53-6f25-497c-87ca-e7703bc9bd58"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261204T143410Z

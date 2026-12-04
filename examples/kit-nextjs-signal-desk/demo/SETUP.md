@@ -67,6 +67,18 @@ dotnet sitecore ser push -n $demoAuthoringAlias -i 'SignalDesk.*'
 
 The [serialization modules](../../../authoring/items/signal-desk) restore the templates, renderings, placeholders, media, and site items. Confirm `signal-desk` is listed in Channels, with the site root at `/sitecore/content/signal-desk/signal-desk`. If the environment needs channel registration, use the [site provisioning steps](../../../docs/sitecoreai-operations.md#provisioning-and-content) for that root. Review any existing collection before creating a site with the same name. Publish the site and its required dependencies.
 
+### Create a storefront from the site template
+
+To install just the [Channels site template](../../../authoring/items/signal-desk/SignalDesk.SiteTemplate.module.json) and its dependencies, run these commands with the verified authoring alias:
+
+```powershell
+dotnet sitecore ser validate -i SignalDesk.Structure SignalDesk.Media SignalDesk.SiteTemplate
+dotnet sitecore ser push -n $demoAuthoringAlias -i SignalDesk.Structure SignalDesk.Media SignalDesk.SiteTemplate --what-if
+dotnet sitecore ser push -n $demoAuthoringAlias -i SignalDesk.Structure SignalDesk.Media SignalDesk.SiteTemplate
+```
+
+In an empty collection, open **Create channel → Web → SitecoreAI Managed Web → Custom** and select **Signal & Desk**. The template scaffolds a Home page with a site-local Storefront Hero datasource and assigns the `kit-nextjs-signal-desk` editing host. In Page builder, verify that Home opens and that the hero fields can be edited. Reopen **Add site** in that collection and check that **Signal & Desk** is offered again. The existing demo storefront was provisioned separately and retains its original template association.
+
 In Page Builder, open Shop, Search, Cart, and Product Details under Home in both languages. Check the component areas above and below the fixed storefront UI. Product Details uses a sample product in Page Builder. Open the Featured Product from Home or a product from Shop to verify its public URL and structured data. The [commerce authoring instructions](../README.md#page-builder-demo-component-catalog) describe the shared page.
 
 On Home, verify the Featured Product and Featured Article datasources in the Content tab in English and Spanish.
