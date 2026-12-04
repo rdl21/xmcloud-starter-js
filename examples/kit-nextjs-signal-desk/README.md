@@ -57,6 +57,12 @@ Set `NEXT_PUBLIC_DEFAULT_SITE_NAME=signal-desk` and use the Live Context ID for 
 
 For local Page Builder, put the environment's Preview Context ID in `SITECORE_PREVIEW_CONTEXT_ID` and configure `SITECORE_EDITING_SECRET` from SitecoreAI Deploy. Run `npm run dev` and select **Local host** with the exact URL printed by Next.js. On **Home**, select **Storefront Hero** to edit its eyebrow, heading, summary, image, and **CtaLink** General Link. Set both the link text and destination in **CtaLink** for the active language. On **Resources**, select **Resources Listing** or select a category card field to edit the underlying category. About uses an **Article Section** for its body. Support has an authorable main placeholder for the future Sitecore form. The Storefront Layout registers Main, Header, and Footer under **Layout → Placeholder Settings → Project → signal-desk**. Use **Preview** to follow links as a visitor.
 
+### Try page approval
+
+Open **Workflow Approval Demo** under **Home → Resources → Desk setup** in Page Builder and use English. The demo page starts in **Draft** and has **Never publish** enabled. Edit its summary, then select **Actions → Submit**, enter a comment, and confirm. The page moves to **Awaiting Approval**. Select **Reject** to return it to Draft, or **Approve** to complete the workflow. For a regular page, publishing is a separate action after approval. [Page Builder workflow actions](https://doc.sitecore.com/sai/en/users/sitecoreai/build-pages/publishing-pages-and-referenced-items/move-an-item-through-the-workflow.html)
+
+Use a page field such as **Summary** for this rehearsal. Shared component datasources are separate content items and need their own workflow assignment when they require approval. See the [tenant workflow setup](../../docs/sitecoreai-operations.md#signal--desk-page-approval).
+
 In Page Builder **Edit** mode, click **Shop** or **Resources** in the header to open that Sitecore item in another editor tab. Repeat in Spanish to check the destination language, and use **Preview** to verify the localized storefront links.
 
 For the DAM picker test, select the hero's Image field and choose an approved Content Hub asset. Content Hub remains the place to edit asset metadata, run approvals, and manage product records.

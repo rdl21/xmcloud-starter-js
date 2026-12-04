@@ -4,6 +4,9 @@ Parent: "101448be-1b78-42ec-beac-4f70a85224fa"
 Template: "29caa682-0bfd-46ed-b1b5-1cea03380fde"
 Path: "/sitecore/content/signal-desk/signal-desk/Home/resources/meeting-rooms"
 SharedFields:
+- ID: "a4f985d9-98b3-4b52-aaaf-4344f6e747c6"
+  Hint: __Workflow
+  Value: "{AE3ACC73-7A09-4CD0-ACE5-A26B23BC10C5}"
 - ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |
@@ -23,6 +26,9 @@ Languages:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261130T171647Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Meeting Rooms
@@ -46,6 +52,9 @@ Languages:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261130T171647Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Salas de reuniones

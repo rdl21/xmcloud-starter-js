@@ -26,6 +26,8 @@ Use [demo/SETUP.md](demo/SETUP.md) as the entry point for a new environment. Upd
 
 Use the [Sitecore Connect handoff](demo/SITECORE-CONNECT-HANDOFF.md) to resume the Support and abandoned-cart recipes or the scheduled Auth0 profile refresh. Check which recipe steps passed before starting a new test.
 
+Use the [page approval rehearsal](README.md#try-page-approval) to verify workflow changes. Keep the rehearsal page unpublished and use a page-owned field to exercise the workflow from Page Builder.
+
 Start a new setup with the [accounts and MCP servers checklist](demo/SETUP.md#accounts-and-mcp-servers). Tell the user which account or tenant access is needed before setup, including the Auth0 administrator account. Verify each connection against the intended demo environment before creating resources.
 
 For Brand Context work, follow the [Signal & Desk setup workflow](demo/SETUP.md#configure-brand-context-and-the-brand-kit). Verify the context name, source, and file contents through Marketer MCP after edits in SitecoreAI.

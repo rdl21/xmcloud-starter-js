@@ -1,0 +1,20 @@
+---
+ID: "cf02b2ac-0b44-425d-b96a-9343cdd6ba14"
+Parent: "ded61465-392b-46e4-858d-efca5c71e049"
+Template: "cb01f9fc-c187-46b3-ab0b-97a8468d8303"
+Path: "/sitecore/system/Workflows/Signal Desk Page Approval/Draft/Submit"
+SharedFields:
+- ID: "dcbebc58-6124-4100-a248-fc717d6c78d5"
+  Hint: Next state
+  Value: "{089F272F-AD88-481F-8EB1-02A4F74E78D8}"
+- ID: "dec8d2d5-e3cf-48b6-a653-8e69e2716641"
+  Hint: __Security
+  Value: "ar|sitecore\\Sitecore Client Authoring|pd|+workflowCommand:execute|pe|+workflowCommand:execute|"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261204T153819Z

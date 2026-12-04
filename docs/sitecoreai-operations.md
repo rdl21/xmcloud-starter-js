@@ -60,6 +60,12 @@ The modules use create-and-update rules. Items created after the baseline can re
 
 [Sitecore CLI serialization reference](https://doc.sitecore.com/sai/en/developers/sitecoreai/sitecore-command-line-interface/the-cli-serialization-command.html)
 
+### Signal & Desk page approval
+
+[`SignalDesk.Workflows`](../authoring/items/signal-desk/SignalDesk.Workflows.module.json) serializes **Signal Desk Page Approval**. The Page, Storefront Page, and Resource Category standard values reference it. Draft can move to Awaiting Approval with **Submit**. Reviewers can return the page to Draft with **Reject** or advance it to the final Approved state with **Approve**. The workflow has no automatic publish action. A separate reviewer role can restrict approval commands when the demo needs distinct author and reviewer accounts. [Sitecore workflow configuration](https://developers.sitecore.com/learn/accelerate/sitecoreai/implementation/information-architecture/workflow)
+
+Use the [Page Builder rehearsal](../examples/kit-nextjs-signal-desk/README.md#try-page-approval) to check the command labels and verify the state changes on the unpublished fixture. For existing pages created before the default workflow was assigned, set the item workflow and the current language version's state. The Signal & Desk rollout enrolled 29 existing pages and started their 58 English and Spanish versions in Draft to preserve pending edits for review.
+
 ## Vercel production deployment
 
 The dedicated [signal-desk Vercel project](https://vercel.com/rdl12/signal-desk) is linked to `rdl21/xmcloud-starter-js` under the RDL team (`rdl12`). It uses Next.js, Node.js 24, and `examples/kit-nextjs-signal-desk` as its project root. Vercel deploys Production from `main` and serves it at [signal-desk-zeta-olive.vercel.app](https://signal-desk-zeta-olive.vercel.app).
@@ -70,6 +76,7 @@ For Vercel access, use the official user-wide `vercel` MCP at `https://mcp.verce
 - After merging to `main` in the fork, verify that the deployment reaches the production domain.
 - Configure the Production environment from the storefront's [environment variable example](../examples/kit-nextjs-signal-desk/.env.remote.example). Set the Sitecore site name, delivery context, and public storefront origin. Use the stable project domain for Auth0's `APP_BASE_URL`, callback, and localized logout URLs. See the [demo setup guide](../examples/kit-nextjs-signal-desk/demo/SETUP.md#register-the-auth0-mcp-server) for the Auth0 variables and verification steps.
 - Use the Live Context ID as the server-side `SITECORE_EDGE_CONTEXT_ID` for production delivery. Set `SITECORE_PREVIEW_CONTEXT_ID` as a server-side secret when the Vercel host serves Page Builder. Before enabling browser analytics, supply a separately scoped client Context ID in `NEXT_PUBLIC_SITECORE_EDGE_CONTEXT_ID`. Keep master Context IDs out of browser bundles. [Sitecore Context IDs](https://doc.sitecore.com/portal/en/developers/sitecore-cloud-portal/context-ids.html)
+- Verify the public deployment returns HTTP 404 for `/en/resources/desk-setup/workflow-approval-demo`. If the page renders, check the production delivery context before relying on the workflow to keep draft content off the public storefront.
 - Before deploying the Content Hub-backed catalog, verify `CONTENT_HUB_ORIGIN`, `CONTENT_HUB_CLIENT_ID`, and `CONTENT_HUB_CLIENT_SECRET` in **signal-desk → Settings → Environment Variables** for Production. Set all three for Preview too if it should use the live catalog. Use the read-only catalog OAuth client and mark its client secret as **Secret**. Start a new deployment and check the featured Relay product in both languages against Content Hub.
 - Verify the deployed Git commit, English and Spanish pages, the Sitecore-authored commerce layout, product facts and JSON-LD, Auth0 sign-in for both buyer roles, and simulated checkout over the production URL. Use the public origin for the Scrunch connection when ready.
 
