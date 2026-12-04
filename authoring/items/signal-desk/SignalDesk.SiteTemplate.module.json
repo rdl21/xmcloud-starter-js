@@ -1,0 +1,24 @@
+{
+  "namespace": "SignalDesk.SiteTemplate",
+  "references": [
+    "SignalDesk.Structure",
+    "SignalDesk.Media"
+  ],
+  "items": {
+    "path": "site-template",
+    "includes": [
+      {
+        "name": "Setup",
+        "path": "/sitecore/system/Settings/Project/Signal Desk Starter",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
+      },
+      {
+        "name": "Scripts",
+        "path": "/sitecore/system/Modules/PowerShell/Script Library/Signal Desk Starter",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
+      }
+    ]
+  }
+}
