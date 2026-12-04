@@ -4,6 +4,9 @@ Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
 Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
 Path: "/sitecore/content/signal-desk/signal-desk/Home/contact"
 SharedFields:
+- ID: "a4f985d9-98b3-4b52-aaaf-4344f6e747c6"
+  Hint: __Workflow
+  Value: "{AE3ACC73-7A09-4CD0-ACE5-A26B23BC10C5}"
 - ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |
@@ -45,6 +48,9 @@ Languages:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261201T200000Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Contact Signal & Desk
@@ -53,7 +59,7 @@ Languages:
       Value: Contact Signal & Desk
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "d02bbc46-169a-4679-a0ce-2557e87f7355"
+      Value: "cb103d6b-e7b7-4af9-9811-6d4f1554aa16"
     - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
       Hint: __Updated by
       Value: |
@@ -63,7 +69,7 @@ Languages:
       Value: Get in touch about partnerships, product questions, or plans for a new workspace.
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
-      Value: 20261203T154754Z
+      Value: 20261204T173340Z
 - Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
@@ -96,15 +102,18 @@ Languages:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261201T200000Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Contacta con Signal & Desk
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
-      Value: Contacta con Signal & Desk
+      Value: Contacta con Signal & Desk 1
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "4e270ea9-109c-4d64-9fca-99d063830f13"
+      Value: "92156f2b-76e3-4e3f-a59a-a0fe4e80d85e"
     - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
       Hint: __Updated by
       Value: |
@@ -114,4 +123,4 @@ Languages:
       Value:
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
-      Value: 20261203T155320Z
+      Value: 20261204T163936Z

@@ -1,9 +1,12 @@
----
+﻿---
 ID: "ec8903f9-86e1-4d87-bb0e-5f859366da24"
 Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
 Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
 Path: "/sitecore/content/signal-desk/signal-desk/Home/quote"
 SharedFields:
+- ID: "a4f985d9-98b3-4b52-aaaf-4344f6e747c6"
+  Hint: __Workflow
+  Value: "{AE3ACC73-7A09-4CD0-ACE5-A26B23BC10C5}"
 - ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |
@@ -21,12 +24,32 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261204T173545Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: Request a quote
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "1ef1829d-0166-4acb-b139-3a2a8f3361c0"
+      Value: "d2310bb4-064c-4f92-bcf2-f1a0643397a4"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261204T173550Z
 - Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
@@ -35,9 +58,29 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261204T173927Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: Solicitar una cotización
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "72185cfb-7acc-44c7-abe1-0b4370706615"
+      Value: "5422c0cb-5448-4954-b749-3f0430e96ab9"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261204T173933Z

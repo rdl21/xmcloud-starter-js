@@ -4,6 +4,9 @@ Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
 Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
 Path: "/sitecore/content/signal-desk/signal-desk/Home/locations"
 SharedFields:
+- ID: "a4f985d9-98b3-4b52-aaaf-4344f6e747c6"
+  Hint: __Workflow
+  Value: "{AE3ACC73-7A09-4CD0-ACE5-A26B23BC10C5}"
 - ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |
@@ -21,12 +24,18 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Explore our demo locations in New York and Madrid. The map illustrates a workspace studio and a meeting room showroom.
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261201T200000Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Signal & Desk locations
@@ -35,7 +44,7 @@ Languages:
       Value: Signal & Desk locations
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
-      Value: "5df410cf-da39-45fe-ae2b-2a2b3ea5eac1"
+      Value: "961b97ea-c9e5-4fb7-82af-9923b6a720fd"
     - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
       Hint: __Updated by
       Value: |
@@ -45,7 +54,7 @@ Languages:
       Value: Explore our demo locations in New York and Madrid. The map illustrates a workspace studio and a meeting room showroom.
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
-      Value: 20261201T181007Z
+      Value: 20261204T173357Z
 - Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
@@ -60,6 +69,9 @@ Languages:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261201T200000Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Ubicaciones de Signal & Desk

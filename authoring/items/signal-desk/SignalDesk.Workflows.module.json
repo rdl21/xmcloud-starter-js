@@ -1,0 +1,14 @@
+{
+  "namespace": "SignalDesk.Workflows",
+  "items": {
+    "path": "workflows",
+    "includes": [
+      {
+        "name": "PageApproval",
+        "path": "/sitecore/system/Workflows/Signal Desk Page Approval",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
+      }
+    ]
+  }
+}

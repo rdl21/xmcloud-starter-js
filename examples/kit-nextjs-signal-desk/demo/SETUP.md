@@ -77,7 +77,9 @@ dotnet sitecore ser push -n $demoAuthoringAlias -i SignalDesk.Structure SignalDe
 dotnet sitecore ser push -n $demoAuthoringAlias -i SignalDesk.Structure SignalDesk.Media SignalDesk.SiteTemplate
 ```
 
-In an empty collection, open **Create channel → Web → SitecoreAI Managed Web → Custom** and select **Signal & Desk**. The template scaffolds a Home page with a site-local Storefront Hero datasource and assigns the `kit-nextjs-signal-desk` editing host. In Page builder, verify that Home opens and that the hero fields can be edited. Reopen **Add site** in that collection and check that **Signal & Desk** is offered again. The existing demo storefront was provisioned separately and retains its original template association.
+In an empty collection, open **Create channel → Web → SitecoreAI Managed Web → Custom** and select **Signal & Desk**. The template scaffolds a Home page with a site-local Storefront Hero datasource and assigns the `kit-nextjs-signal-desk` editing host. In Page builder, verify that Home opens and that the hero fields can be edited. Reopen **Add site** in that collection and check that **Signal & Desk** is offered again.
+
+The serialized demo storefront's `SiteTemplate` field references this template so the existing **Signal Desk** collection can offer it too. If an environment already has the storefront with the previous template association, deploy the template first, then update only the `SiteTemplate` field on `/sitecore/content/signal-desk/signal-desk` to `{C7378F2A-50D9-4464-97FE-E370536206A7}`. Reopen **Add site** from the existing collection to verify the association.
 
 In Page Builder, open Shop, Search, Cart, and Product Details under Home in both languages. Check the component areas above and below the fixed storefront UI. Product Details uses a sample product in Page Builder. Open the Featured Product from Home or a product from Shop to verify its public URL and structured data. The [commerce authoring instructions](../README.md#page-builder-demo-component-catalog) describe the shared page.
 

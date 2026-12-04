@@ -4,6 +4,9 @@ Parent: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
 Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
 Path: /sitecore/templates/Project/signal-desk/Storefront Page/__Standard Values
 SharedFields:
+- ID: "ca9b9f52-4fb0-4f87-a79f-24dea62cda65"
+  Hint: __Default workflow
+  Value: "{AE3ACC73-7A09-4CD0-ACE5-A26B23BC10C5}"
 - ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
   Hint: __Renderings
   Value: |

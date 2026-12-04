@@ -1,5 +1,6 @@
 {
   "namespace": "SignalDesk.Structure",
+  "references": ["SignalDesk.Workflows"],
   "items": {
     "path": "structure",
     "includes": [
