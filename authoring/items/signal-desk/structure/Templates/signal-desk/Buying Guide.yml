@@ -1,4 +1,4 @@
----
+﻿---
 ID: "a0886284-50e2-4612-aa41-1048547d18ef"
 Parent: "b66bf86e-3a09-41db-8fdf-16cdd33839d5"
 Template: "ab86861a-6030-46c5-b394-e8f99e8b87db"
@@ -6,7 +6,10 @@ Path: "/sitecore/templates/Project/signal-desk/Buying Guide"
 SharedFields:
 - ID: "12c33f3f-86c5-43a5-aeb4-5598cec45116"
   Hint: __Base template
-  Value: "{BB51E036-D2F8-4D67-A4E8-C60A65F9858F}"
+  Value: |
+    {BB51E036-D2F8-4D67-A4E8-C60A65F9858F}
+    {47151711-26CA-434E-8132-D3E0B7D26683}
+    {6650FB34-7EA1-4245-A919-5CC0F002A6D7}
 Languages:
 - Language: en
   Versions:
@@ -15,3 +18,6 @@ Languages:
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261130T120000Z
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "f524e685-e069-4df2-a59d-9a975c54b0df"

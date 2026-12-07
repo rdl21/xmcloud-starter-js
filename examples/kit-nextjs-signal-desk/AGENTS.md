@@ -16,6 +16,8 @@ When a task establishes a repeatable convention for this storefront, update this
 
 For new Signal & Desk demo imagery, keep a reference copy and its marketing metadata under [demo/asset-copies](demo/asset-copies/README.md). Use Content Hub DAM or the SitecoreAI Media Library for assets selected by authors. Reuse the documented DAM importer for photo batches and verify the asset IDs and metadata after import.
 
+Use a warm-neutral thumbnail on the assigned Sitecore page design for each Page Builder template card. Keep the PNG under [page-template-icons](demo/asset-copies/page-template-icons), serialize the Media Library item and design mapping, and verify the card in **Select a page template**.
+
 Use the [product public link batch](demo/SETUP.md#create-public-product-previews) for approved catalog master images. Publish the existing Preview rendition and confirm it works without authentication before verifying Shop.
 
 Keep article photos and worksheets in the DAM seed manifest and reference copies. Use the [article public link batch](demo/SETUP.md#publish-article-covers-and-worksheets) for stable paths across sandboxes. Verify each PDF is publicly accessible and has selectable text in both languages.
