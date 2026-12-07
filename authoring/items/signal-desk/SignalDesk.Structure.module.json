@@ -21,6 +21,12 @@
         "allowedPushOperations": "CreateAndUpdate"
       },
       {
+        "name": "PageSeo",
+        "path": "/sitecore/templates/Project/signal-desk/Page/SEO",
+        "scope": "ItemAndDescendants",
+        "allowedPushOperations": "CreateAndUpdate"
+      },
+      {
         "name": "PageLayout",
         "path": "/sitecore/templates/Project/signal-desk/Page/__Standard Values",
         "scope": "SingleItem",

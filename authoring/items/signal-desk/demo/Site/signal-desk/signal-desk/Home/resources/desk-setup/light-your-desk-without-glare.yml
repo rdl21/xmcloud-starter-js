@@ -24,6 +24,9 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
+      Hint: __Lock
+      Value: <r />
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: Use window placement and task lighting to keep your monitor readable.
@@ -32,7 +35,10 @@ Languages:
       Value: 20261201T220000Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: desk lighting without glare, monitor reflections, desk lamp placement, home office lighting
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Light your desk without screen glare
@@ -48,9 +54,19 @@ Languages:
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: Light your desk without screen glare
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "356286a9-7e7c-4331-a81b-ce31b08da2b7"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
     - ID: "c357260d-7059-4bc5-8fd0-58c3ec597266"
       Hint: Summary
       Value: Use window placement and task lighting to keep your monitor readable.
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T140714Z
     - ID: "fe63d8fd-48d3-4b81-a96f-d059ca0ed06f"
       Hint: DamCoverAlt
       Value: Sunlit desk beside a tall window with a reading lamp, notebook and olive wall
@@ -70,7 +86,10 @@ Languages:
       Value: 20261201T220000Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: iluminación de escritorio sin reflejos, reflejos en el monitor, posición de la lámpara, iluminación para trabajar en casa
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Ilumina el escritorio sin reflejos en la pantalla

@@ -58,6 +58,16 @@ Reuse the storefront quantity selector for product detail and cart forms. Produc
 
 ## Commerce pages
 
+Keep `SeoTitle`, `SeoDescription`, and `SeoKeywords` versioned on the provisioned Page and Storefront Page templates. Resource Category and Buying Guide inherit from Storefront Page. Use the [SEO authoring workflow](README.md#author-page-seo) and verify the rendered metadata in both languages after publishing.
+
+Keep product recommendation tags in the [catalog manifest](demo/product-catalog.json) and sync them to Content Hub. Use the existing storefront crawl index to retrieve localized product links and apply the catalog tags by SKU. Follow the [recommended products setup](demo/SETUP.md#configure-recommended-products) for the Headless response contract. Verify distinct product sets with the hybrid consumer and business buyer in both locales, and confirm the account placement can be moved or removed in Page Builder.
+
+Expose recommendation audiences and use cases as product-only HTML meta tags using the cached Content Hub product details. Keep the meta tag names in the [Search source setup](demo/SETUP.md#configure-the-storefront-search-source) aligned with the storefront. Verify that Test Extraction shows each tag separately on a product in both languages.
+
+Use bilingual lookup items with stable Content Hub tag names for the recommendation preview pickers. Follow the [Page Builder checks](demo/SETUP.md#configure-recommended-products) to verify an audience-only preview and a narrower use-case preview. Keep the Friendly ID editable as text.
+
+Use the shared Sitecore route for **My account**. Place **Main** above the fixed Auth0 profile details and **Footer** below them. Verify both language versions in [Page Builder](README.md#page-builder-demo-component-catalog), and check the signed-out redirect and signed-in details on the storefront.
+
 Scope storefront element defaults to `.signal-desk-storefront` and apply button styles through storefront classes such as `.button` and `.header-icon`. Sitecore Page Builder injects toolbar buttons into the canvas document. Global button padding made their background icons appear twice. After changing base styles, select a component in Page Builder and verify in DevTools that storefront padding applies only to storefront buttons.
 
 Register new Page Builder renderings in the site's Signal Desk category under Available Renderings and allow them in the intended placeholder settings. Keep the grouping checkbox enabled on the parent Available Renderings item. Verify that the category appears and that the rendering can be added in English and Spanish.

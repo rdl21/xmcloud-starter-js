@@ -27,12 +27,21 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Practice editing a page and submitting it for editorial review in Sitecore."
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261204T153819Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
       Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "Sitecore page approval demo, editorial workflow rehearsal, page review"
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Page Approval Workflow Demo"
     - ID: "643765c1-9379-483f-a3e6-23b8744c9db0"
       Hint: Body
       Value: <p>Use this unpublished page to rehearse submit, reject, and approve in Page Builder.</p>

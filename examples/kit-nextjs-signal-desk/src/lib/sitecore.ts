@@ -214,6 +214,7 @@ const resourcePageQuery = `
       DamCoverAlt: field(name: "DamCoverAlt") { jsonValue }
       SeoTitle: field(name: "SeoTitle") { jsonValue }
       SeoDescription: field(name: "SeoDescription") { jsonValue }
+      SeoKeywords: field(name: "SeoKeywords") { jsonValue }
     }
   }
 `;

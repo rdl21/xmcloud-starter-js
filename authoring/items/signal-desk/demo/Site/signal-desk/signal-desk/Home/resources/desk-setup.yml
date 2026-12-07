@@ -28,7 +28,10 @@ Languages:
       Value: 20261130T171647Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "desk setup guides, home office ergonomics, desk cable management, monitor and laptop setup"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Desk Setup
@@ -54,7 +57,10 @@ Languages:
       Value: 20261130T171647Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "guías de configuración del escritorio, ergonomía en casa, organización de cables, instalación de monitor y portátil"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Configuración del escritorio

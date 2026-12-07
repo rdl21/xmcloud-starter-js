@@ -70,9 +70,9 @@ function asStorefrontProduct({ sku, title, summary, details, image }: ListingTex
 
 export async function resolveProduct(sku: string, locale: Locale) {
   const fixture = products.find((product) => product.sku === sku);
-  const facts = catalogConnected ? await readCatalogProduct(sku, locale)
-    : fixture && { sku, ...fixture[locale] };
-  return facts && asStorefrontProduct(facts);
+  const catalogProduct = catalogConnected ? await readCatalogProduct(sku, locale) : undefined;
+  const facts = catalogConnected ? catalogProduct : fixture && { sku, ...fixture[locale] };
+  return facts && { ...asStorefrontProduct(facts), recommendationTags: catalogProduct?.recommendationTags };
 }
 
 export async function listProducts(locale: Locale) {

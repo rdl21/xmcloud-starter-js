@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint src",
     "type-check": "tsc --noEmit",
-    "search:seed-documents": "node scripts/seed-search-documents.mjs"
+    "search:seed-documents": "node scripts/seed-search-documents.mjs",
+    "dam:sync-product-tags": "node scripts/sync-dam-product-tags.mjs"
   },
   "dependencies": {
     "@auth0/nextjs-auth0": "^4.0.0",

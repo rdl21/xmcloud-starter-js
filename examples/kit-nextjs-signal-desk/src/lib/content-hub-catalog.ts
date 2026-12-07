@@ -124,6 +124,28 @@ const cachedCatalogEntities = unstable_cache(
   ['signal-desk-catalog-entities', CONTENT_HUB_ORIGIN ?? ''], cacheCatalogList,
 );
 
+function parseRecommendationTags(value: unknown) {
+  return typeof value === 'string' ? value.split(',').map(tag => tag.trim()).filter(Boolean) : [];
+}
+
+function productRecommendationTags(properties: Entity['properties']) {
+  return {
+    audiences: parseRecommendationTags(properties?.SignalDeskRecommendationAudiences),
+    useCases: parseRecommendationTags(properties?.SignalDeskRecommendationUseCases),
+  };
+}
+
+export const readCatalogRecommendationTags = cache(async (locale: Locale) => {
+  const tags = new Map<string, ReturnType<typeof productRecommendationTags>>();
+  if (!catalogConnected) return tags;
+  for (const { properties } of await cachedCatalogEntities(locale, undefined)) {
+    const sku = properties?.ProductNumber;
+    if (typeof sku !== 'string' || !skuPattern.test(sku)) continue;
+    tags.set(sku, productRecommendationTags(properties));
+  }
+  return tags;
+});
+
 export const listCatalogProducts = cache(async (locale: Locale) => {
   const entities = await cachedCatalogEntities(locale, undefined);
   const products = entities.map(item => productFacts(item, cultureFor(locale)));
@@ -272,7 +294,7 @@ async function loadProductDetails(sku: string, locale: Locale) {
     console.warn('Unable to load the DAM preview for product entity', id, error instanceof Error ? error.message : '');
     return [];
   });
-  return { ...facts, image: images[0] ?? undefined };
+  return { ...facts, image: images[0] ?? undefined, recommendationTags: productRecommendationTags(product.properties) };
 }
 
 // Cache localized product facts and public image metadata as one result.

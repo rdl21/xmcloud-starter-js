@@ -93,7 +93,8 @@ export const copy = {
 export type AssetName = 'workspace' | 'relay' | 'anchor';
 export const storefrontPaths = ['', 'shop', 'resources', 'business', 'about', 'support', 'contact', 'locations'];
 export const productDetailsPage = 'product-details';
-export const commercePages: readonly string[] = ['shop', 'search', 'cart', 'quote', productDetailsPage];
+export const accountPage = 'account';
+export const commercePages: readonly string[] = ['shop', 'search', 'cart', 'quote', productDetailsPage, accountPage];
 
 export function isGuidePath(path: string) {
   return /^resources\/[^/]+(?:\/[^/]+)?$/i.test(path);

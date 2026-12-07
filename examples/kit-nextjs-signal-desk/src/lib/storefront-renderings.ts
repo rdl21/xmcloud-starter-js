@@ -7,6 +7,7 @@ import { ResourcesListing } from '../components/storefront/ResourcesListing';
 import { StorefrontHero } from '../components/storefront/StorefrontHero';
 import { StorefrontFaq, StorefrontFaqQuestion } from '../components/storefront/StorefrontFaq';
 import { FeaturedProduct } from '../components/storefront/FeaturedProduct';
+import { RecommendedProducts } from '../components/storefront/RecommendedProducts';
 import { FeaturedArticle } from '../components/storefront/FeaturedArticle';
 import { TilesContainer } from '../components/storefront/TilesContainer';
 import {
@@ -35,6 +36,7 @@ export const storefrontComponents = new Map<string, NonNullable<ReturnType<Compo
   ['PromoCarousel', PromoCarousel],
   ['ArticleSection', ArticleSection],
   ['FeaturedProduct', FeaturedProduct],
+  ['RecommendedProducts', RecommendedProducts],
   ['FeaturedArticle', FeaturedArticle],
   ['TilesContainer', TilesContainer],
   ['ShowcaseSection', ShowcaseSection],
