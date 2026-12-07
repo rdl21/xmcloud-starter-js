@@ -273,7 +273,7 @@ node scripts/seed-demo-profiles.mjs
 node scripts/seed-demo-profiles.mjs --push
 ```
 
-The first command prints the JSONL batch for review. It contains the opaque identifier, account type, workspace, and age band. The second command submits an upsert. Under **Profile import → Uploads**, find the batch ID and confirm that all four records completed successfully. Inspect a known profile and sign in with its demo account to verify identity matching. On later runs the script reads fresh Auth0 metadata and recalculates the band using the current UTC date. For a recurring refresh, supply a fresh Management API token each run, run one batch at a time, and check the final batch result. [Profile Import API](https://doc.sitecore.com/sai/en/developers/sitecoreai/profile-import/profile-import-api.html)
+The first command prints the JSONL batch for review. It contains the opaque identifier, the demo display name in `contact.firstName`, and the account type, workspace, and age band extensions. The second command submits an upsert. Under **Profile import → Uploads**, find the batch ID and confirm that all four records completed successfully. Verify that an existing profile shows its demo name and sign in with that account to check identity matching. On later runs the script reads fresh Auth0 metadata and recalculates the band using the current UTC date. For a recurring refresh, supply a fresh Management API token each run, run one batch at a time, and check the final batch result. [Profile Import API](https://doc.sitecore.com/sai/en/developers/sitecoreai/profile-import/profile-import-api.html)
 
 ## Rehearse forms and business quoting
 
