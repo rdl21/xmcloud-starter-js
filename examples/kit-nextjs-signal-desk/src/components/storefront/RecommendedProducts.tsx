@@ -35,12 +35,14 @@ export async function RecommendedProducts({ page, fields }: DemoContentProps) {
     const [audience] = lookupNames(fields?.PreviewAudience);
     const useCases = lookupNames(fields?.PreviewUseCases);
     const hasAudience = audience === 'consumer' || audience === 'business_buyer';
-    const samples = hasAudience ? await getRecommendationPreview(locale, { audience, useCases })
-      : products.map(product => {
-        const sample = localizeProduct(product, locale);
-        return { ...sample, path: productPath(sample.sku, sample.title) };
-      });
-    const cards = samples.map(product => <ListingCard key={product.sku} {...product} locale={locale} fields={undefined} />);
+    const matches = hasAudience ? await getRecommendationPreview(locale, { audience, useCases }) : [];
+    const showSamples = !hasAudience || (editing && !matches.length);
+    const previewProducts = showSamples ? products.map(product => {
+      const sample = localizeProduct(product, locale);
+      return { ...sample, path: productPath(sample.sku, sample.title) };
+    }) : matches;
+    const cards = previewProducts.map(product =>
+      <ListingCard key={product.sku} {...product} locale={locale} fields={undefined} />);
     const heading = headingText || recommended;
     return <section className="collection recommended-products">
       {editing && headingField ? <Text field={headingField} tag="h2" /> : <h2>{heading}</h2>}
@@ -48,10 +50,12 @@ export async function RecommendedProducts({ page, fields }: DemoContentProps) {
       {editing && !isRecommendationExperience(experience) && <p className="panel">{spanish
         ? 'Selecciona un origen de datos e introduce el Friendly ID de la experiencia Headless.'
         : 'Select a datasource and enter the Headless experience Friendly ID.'}</p>}
+      {hasAudience && !matches.length && <p className="panel">
+        {spanish ? 'No hay productos para la selección de vista previa.' : 'No products match the preview selection.'}
+        {editing && (spanish ? ' Se muestran productos de ejemplo.' : ' Showing sample products.')}
+      </p>}
       {cards.length > 1 ? <CarouselTrack spanish={spanish} label={heading}>{cards}</CarouselTrack>
-        : cards[0] ?? <p className="panel">{spanish
-          ? 'No hay productos para la selección de vista previa.'
-          : 'No products match the preview selection.'}</p>}
+        : cards[0]}
     </section>;
   }
 
@@ -59,13 +63,12 @@ export async function RecommendedProducts({ page, fields }: DemoContentProps) {
   const account = await getAccount();
   if (!account) return null;
   const browserId = (await cookies()).get('sc_cid')?.value ?? '';
-  const { items, personalized } = await getRecommendedProducts(locale, experience, browserId, account.audience, account.profile);
-  const bootstrap = !browserId && <RecommendationBrowser />;
-  if (!items.length) return bootstrap || null;
-  const heading = headingText || (personalized ? recommended : spanish ? 'Productos destacados' : 'Featured products');
+  if (!browserId) return <RecommendationBrowser />;
+  const items = await getRecommendedProducts(locale, experience, browserId, account.audience, account.profile);
+  if (!items.length) return null;
+  const heading = headingText || recommended;
   return <section className="collection recommended-products">
-    {bootstrap}
-    {personalized && <p className="personalized-content-label">{spanish ? 'Contenido personalizado' : 'Personalized content'}</p>}
+    <p className="personalized-content-label">{spanish ? 'Contenido personalizado' : 'Personalized content'}</p>
     <h2>{heading}</h2>
     {subheading}
     {items.length > 1 ? <CarouselTrack spanish={spanish} label={heading}>
