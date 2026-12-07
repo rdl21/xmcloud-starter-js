@@ -1509,6 +1509,31 @@
     ]
   },
   {
+    "file": "campaigns/signal-desk-atlas-campaign-thumbnail.png",
+    "title": "Atlas for Your First Hybrid Room",
+    "titleEs": "Tu primera sala híbrida con Atlas",
+    "category": "Meeting Rooms",
+    "description": "Square thumbnail for the Signal & Desk Atlas campaign, showing the video bar beneath a display in a small hybrid meeting room.",
+    "descriptionEs": "Miniatura cuadrada para la campaña de Atlas de Signal & Desk, con la barra de videoconferencia bajo la pantalla de una sala híbrida pequeña.",
+    "altText": {
+      "en": "Atlas video bar beneath a wall-mounted display in a small meeting room with walnut furniture",
+      "es-ES": "Barra de videoconferencia Atlas bajo una pantalla de pared en una sala de reuniones pequeña con muebles de nogal"
+    },
+    "tags": [
+      "Atlas",
+      "video bar",
+      "meeting room",
+      "campaign thumbnail"
+    ],
+    "damTags": [
+      "meeting rooms",
+      "hybrid meetings",
+      "video calls",
+      "business workspaces"
+    ],
+    "source": "AI-generated demo photography based on the Signal & Desk Atlas catalog photo"
+  },
+  {
     "file": "documents/one-cable-workspace-checklist.pdf",
     "contentHubAssetId": 37936,
     "title": "One-Cable Workspace Compatibility Checklist",

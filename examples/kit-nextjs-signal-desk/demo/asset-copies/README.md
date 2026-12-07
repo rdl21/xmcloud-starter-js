@@ -6,6 +6,7 @@ This folder keeps a copy of the demo imagery and documents for review, recovery,
 | --- | --- |
 | [products](products/) | Catalog photography and the original storefront images for Relay Headphones and Anchor Dock |
 | [articles](articles/) | Editorial photography for workspace guides, including the original workspace and meeting-room images |
+| [campaigns](campaigns/) | Campaign imagery, including the Atlas hybrid meeting room thumbnail |
 | [documents](documents/) | Printable workspace and meeting-room checklists with English and Spanish pages |
 | [catalog-covers](catalog-covers/) | The commerce catalog and five product family covers |
 | [branding](branding/) | The existing dashboard thumbnail, Content Hub logo, notification icon, and favicon |
