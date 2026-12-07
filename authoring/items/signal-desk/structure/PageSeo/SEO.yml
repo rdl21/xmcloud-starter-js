@@ -1,0 +1,13 @@
+---
+ID: "f894bb3b-43b0-4d6c-b2a2-26af70b87f38"
+Parent: "58baa2dd-5acd-4255-9d60-b24179756ef0"
+Template: "e269fbb5-3750-427a-9149-7aa950b49301"
+Path: "/sitecore/templates/Project/signal-desk/Page/SEO"
+Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T120000Z

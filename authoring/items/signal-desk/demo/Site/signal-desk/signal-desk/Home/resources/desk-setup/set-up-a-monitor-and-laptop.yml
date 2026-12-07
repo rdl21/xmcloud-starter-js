@@ -32,7 +32,10 @@ Languages:
       Value: 20261201T220000Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "monitor and laptop layout, dual screen desk setup, ergonomic monitor height, external monitor placement"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Set up a monitor and laptop side by side
@@ -70,7 +73,10 @@ Languages:
       Value: 20261201T220000Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "distribución de monitor y portátil, escritorio con dos pantallas, altura ergonómica del monitor, posición del monitor externo"
     - ID: "54faa412-190f-47df-abf0-8af5033cb776"
       Hint: SeoTitle
       Value: Organiza el monitor y el portátil en el escritorio

@@ -27,12 +27,21 @@ Languages:
     - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
       Hint: __Lock
       Value: <r />
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Review your equipment selection and request a demo quote for desks or meeting rooms with a business buyer account."
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261204T173545Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
       Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "business equipment quote, workspace project estimate, meeting room equipment pricing"
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Request a Business Equipment Quote"
     - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
       Hint: __Created by
       Value: |
@@ -61,12 +70,21 @@ Languages:
     - ID: "001dd393-96c5-490b-924a-b0f25cd9efd8"
       Hint: __Lock
       Value: <r />
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Revisa los equipos seleccionados y solicita una cotización de demostración para escritorios o salas de reuniones con una cuenta de empresa."
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261204T173927Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
       Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "cotización de equipamiento para empresas, presupuesto para oficinas, precios de equipos para salas de reuniones"
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Solicita una cotización de equipamiento"
     - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
       Hint: __Created by
       Value: |

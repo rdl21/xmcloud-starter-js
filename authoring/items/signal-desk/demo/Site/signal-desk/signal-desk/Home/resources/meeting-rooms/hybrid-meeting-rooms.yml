@@ -32,7 +32,10 @@ Languages:
       Value: 20261130T170133Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "six-person hybrid meeting room, video conferencing equipment, tabletop microphones, shared display setup"
     - ID: "4d7c7cd3-6e47-46d3-ae88-ce3b0c195a28"
       Hint: PdfLabel
       Value: "Six-Seat Hybrid Meeting Room Checklist"
@@ -92,7 +95,10 @@ Languages:
       Value: 20261130T170133Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "sala de reuniones híbrida para seis personas, equipos de videoconferencia, micrófonos de mesa, instalación de pantalla compartida"
     - ID: "4d7c7cd3-6e47-46d3-ae88-ce3b0c195a28"
       Hint: PdfLabel
       Value: Lista de verificación para una sala híbrida de seis plazas

@@ -39,6 +39,12 @@ The demo tenant has a dedicated `signal-desk` site in the Signal Desk collection
 
 In Content Editor, add a **Resource Category** under **Home → Resources**, then add **Buying Guide** items under the category. Set the title, summary, body, image, and SEO fields, add the Spanish version, and publish the relevant items. The storefront discovers these items for the resource listing, article routes, search, and sitemap. An article URL uses the Sitecore category and article slugs, for example `/en/resources/desk-setup/one-cable-workspace`. Use the same slugs for the English and Spanish versions. Keep the Sitecore category item ID as the identifier if you use the category for personalization or analytics.
 
+### Author page SEO
+
+In Content Editor, open the page's **SEO** section and set `SeoTitle`, `SeoDescription`, and `SeoKeywords` in each language version. Use a unique title, a description of what visitors will find, and a short comma-separated list of search phrases that match the page. The storefront uses those values for HTML metadata. Public pages also get social sharing tags and localized canonical and alternate links. Product URLs use the localized catalog title and description, plus the product name and SKU as keywords.
+
+Follow the page approval workflow before publishing. On the published English and Spanish URLs, inspect the HTML for the title, description, keywords, canonical URL, and `hreflang` links. Check that search, cart, checkout, quote, and the signed-in account page return `noindex`. The sitemap only lists public storefront content.
+
 Set a category's **Image** field in each language to show artwork on its Resources card and category page. Use Media Library assets or select a DAM asset after the connector is configured.
 
 The seeded Buying Guides use **DamCover** and **DamCoverAlt** for their cover image. In Page Builder, add PDF links directly in the article’s **Body** rich text. Select the link text and paste the public Content Hub URL. Links ending in `.pdf` display a download icon. For an opaque DAM URL, add `type="application/pdf"` to the anchor in the rich-text HTML editor to display the same icon. The [demo setup guide](demo/SETUP.md#publish-article-covers-and-worksheets) covers creating and verifying public links.

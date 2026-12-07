@@ -58,6 +58,8 @@ Reuse the storefront quantity selector for product detail and cart forms. Produc
 
 ## Commerce pages
 
+Keep `SeoTitle`, `SeoDescription`, and `SeoKeywords` versioned on the provisioned Page and Storefront Page templates. Resource Category and Buying Guide inherit from Storefront Page. Use the [SEO authoring workflow](README.md#author-page-seo) and verify the rendered metadata in both languages after publishing.
+
 Scope storefront element defaults to `.signal-desk-storefront` and apply button styles through storefront classes such as `.button` and `.header-icon`. Sitecore Page Builder injects toolbar buttons into the canvas document. Global button padding made their background icons appear twice. After changing base styles, select a component in Page Builder and verify in DevTools that storefront padding applies only to storefront buttons.
 
 Register new Page Builder renderings in the site's Signal Desk category under Available Renderings and allow them in the intended placeholder settings. Keep the grouping checkbox enabled on the parent Available Renderings item. Verify that the category appears and that the rendering can be added in English and Spanish.

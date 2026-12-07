@@ -222,7 +222,7 @@ Languages:
       Value: 20261130T152557Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
     - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
       Hint: __Owner
       Value: |
@@ -231,6 +231,9 @@ Languages:
       Hint: __Created by
       Value: |
         sitecore\ruben.deleon@sitecore.com
+    - ID: "749cae2a-86f1-449e-902c-0fc8d84f9f03"
+      Hint: SeoKeywords
+      Value: "workspace essentials, office audio, USB-C docks, hybrid meeting room equipment"
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
       Value: "c875eff4-82a2-4473-bc79-c5661e870872"
@@ -238,9 +241,15 @@ Languages:
       Hint: __Updated by
       Value: |
         sitecore\ruben.deleon@sitecore.com
+    - ID: "d373a184-8878-4576-892b-ca59f399718a"
+      Hint: SeoDescription
+      Value: "Explore Signal & Desk workspace gear, from wireless audio and USB-C docks to hybrid meeting room equipment and practical setup guides."
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
       Value: 20261203T043904Z
+    - ID: "f4df2c1a-1907-4219-a932-b9d4aa13c10a"
+      Hint: SeoTitle
+      Value: "Workspace Gear for Desks and Meeting Rooms"
 - Language: "es-ES"
   Versions:
   - Version: 1
@@ -439,7 +448,7 @@ Languages:
       Value: 20261130T152557Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
     - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
       Hint: __Owner
       Value: |
@@ -448,6 +457,9 @@ Languages:
       Hint: __Created by
       Value: |
         sitecore\ruben.deleon@sitecore.com
+    - ID: "749cae2a-86f1-449e-902c-0fc8d84f9f03"
+      Hint: SeoKeywords
+      Value: "accesorios de oficina, audio para el trabajo, bases USB-C, equipos para salas híbridas"
     - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
       Hint: __Revision
       Value: "7a6ab477-f116-48b6-92d5-2f589aca00fc"
@@ -455,6 +467,12 @@ Languages:
       Hint: __Updated by
       Value: |
         sitecore\ruben.deleon@sitecore.com
+    - ID: "d373a184-8878-4576-892b-ca59f399718a"
+      Hint: SeoDescription
+      Value: "Descubre el equipamiento de Signal & Desk: audio inalámbrico, bases USB-C, equipos para salas híbridas y guías prácticas de instalación."
     - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
       Hint: __Updated
       Value: 20261203T043255Z
+    - ID: "f4df2c1a-1907-4219-a932-b9d4aa13c10a"
+      Hint: SeoTitle
+      Value: "Equipos para escritorios y salas de reuniones"

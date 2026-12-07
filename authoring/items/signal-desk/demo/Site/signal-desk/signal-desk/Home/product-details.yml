@@ -24,12 +24,21 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Explore specifications and compatibility for the desk and meeting room products in the Signal & Desk catalog."
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261130T233509Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "workspace product details, equipment compatibility, product specifications, Signal & Desk catalog"
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Workspace Product Details"
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: Product Details
@@ -51,12 +60,21 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Consulta las especificaciones y la compatibilidad de los equipos para escritorios y salas de reuniones del catálogo de Signal & Desk."
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261130T233509Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "detalles de equipos de oficina, compatibilidad de equipos, especificaciones de producto, catálogo de Signal & Desk"
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Detalles de equipos de oficina"
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: Detalles del producto

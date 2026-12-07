@@ -24,12 +24,21 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Find workspace equipment, buying guides, and setup checklists by product name, SKU, or topic."
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261130T233509Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "Signal & Desk search, product and guide search, workspace equipment lookup"
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Search Products and Guides"
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: Search
@@ -51,12 +60,21 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "11244a22-8e87-442d-937d-766399d8c102"
+      Hint: SeoDescription
+      Value: "Encuentra equipos de oficina, guías de compra y listas de instalación por nombre de producto, referencia o tema."
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261130T233509Z
     - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
       Hint: __Workflow state
-      Value: "{DED61465-392B-46E4-858D-EFCA5C71E049}"
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "421608eb-4dbd-4028-b48b-5b80b54bfb98"
+      Hint: SeoKeywords
+      Value: "búsqueda en Signal & Desk, buscar productos y guías, encontrar equipamiento de oficina"
+    - ID: "54faa412-190f-47df-abf0-8af5033cb776"
+      Hint: SeoTitle
+      Value: "Busca productos y guías"
     - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
       Hint: Title
       Value: Buscar
