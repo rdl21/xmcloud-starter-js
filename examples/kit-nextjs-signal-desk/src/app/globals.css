@@ -314,7 +314,7 @@ body:has(:is(.search-dialog, .setup-preview-dialog)[open]) { overflow: hidden; }
 .markets a[aria-current] { background: var(--green); color: var(--ink); border-color: var(--green); }
 .collection { margin-block: 2.5rem; }
 .collection h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); }
-.tiles-subheading { margin: .55rem 0 0; color: var(--muted); }
+.tiles-subheading, .recommendation-subheading { margin: .55rem 0 0; color: var(--muted); }
 .search-page h1 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
 .search-page .lookup { max-width: 52rem; }
 .search-page .markets { margin-top: 1rem; }

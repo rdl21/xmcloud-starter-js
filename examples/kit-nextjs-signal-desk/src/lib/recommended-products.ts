@@ -73,10 +73,12 @@ export async function getRecommendationPreview(locale: Locale, decision: Decisio
 
 export async function getRecommendedProducts(locale: Locale, experience: string, browserId: string,
   audience: NonNullable<AccountAudience>, profile: Profile) {
-  const [products, decision] = await Promise.all([
-    findIndexedProducts(locale), getDecision(locale, experience, browserId, audience, profile),
-  ]);
-  const matches = decision && products.length ? await matchProducts(locale, products, decision) : [];
-  const items = await recommendationCards(locale, matches.length ? matches : products);
-  return { items, personalized: matches.length > 0 };
+  const decision = await getDecision(locale, experience, browserId, audience, profile);
+  if (!decision) return [];
+
+  const products = await findIndexedProducts(locale);
+  if (!products.length) return [];
+
+  const matches = await matchProducts(locale, products, decision);
+  return recommendationCards(locale, matches);
 }

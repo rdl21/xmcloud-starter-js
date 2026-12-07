@@ -24,6 +24,12 @@ Languages:
     - ID: "04e681cd-0cae-4ad7-8503-2ac5b307c1e3"
       Hint: PreviewUseCases
       Value: "{86566F2D-4CA5-4304-B179-711FE6394D94}"
+    - ID: "edbb47b5-658c-4e8d-8bd6-a58a74c478a1"
+      Hint: Heading
+      Value: "Recommended products"
+    - ID: "ee72e5a0-811b-4459-a424-1523f44a9acd"
+      Hint: Subheading
+      Value: "Explore products that fit how you work."
 - Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
@@ -44,3 +50,9 @@ Languages:
     - ID: "04e681cd-0cae-4ad7-8503-2ac5b307c1e3"
       Hint: PreviewUseCases
       Value: "{86566F2D-4CA5-4304-B179-711FE6394D94}"
+    - ID: "edbb47b5-658c-4e8d-8bd6-a58a74c478a1"
+      Hint: Heading
+      Value: "Productos recomendados"
+    - ID: "ee72e5a0-811b-4459-a424-1523f44a9acd"
+      Hint: Subheading
+      Value: "Explora productos que encajan con tu forma de trabajar."
