@@ -1,4 +1,5 @@
 import { SearchService, type SearchDocument } from '@sitecore-content-sdk/search';
+import { cache } from 'react';
 import { sitecoreLanguages, type Locale } from './content';
 import { readCatalogProductImages } from './content-hub-catalog';
 import { listProducts, productPrice, productSku } from './products';
@@ -19,6 +20,15 @@ export const searchPageSize = 10;
 export const searchPreviewSize = 4;
 
 export type SearchIndexMetrics = { indexId: string; pageSize: number; totalResults: number };
+
+// Signal & Desk Storefront (5ae38244-b65b-48e2-bb0f-e0a47e9235f3) crawls products, guides, and pages.
+// DAM Documents is the PDF push source. Recommendations use the crawl index's localized product URLs.
+export const findIndexedProducts = cache(async (locale: Locale) => {
+  const indexId = process.env.SITECORE_SEARCH_INDEX_ID;
+  const index = indexId ? await searchSitecore(locale, '', false, indexId) : undefined;
+  return (index?.results ?? []).filter((match): match is Extract<SearchMatch, { kind: 'product' }> =>
+    match.kind === 'product');
+});
 
 export async function findMatches(locale: Locale, term: string, {
   preview = false, page = 1, kind,

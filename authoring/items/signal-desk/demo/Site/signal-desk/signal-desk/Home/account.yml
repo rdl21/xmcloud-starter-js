@@ -1,0 +1,106 @@
+﻿---
+ID: "a79ba8d4-7aae-49b3-bb23-1268dc619d93"
+Parent: "ed09f427-a513-4a05-9d46-477b2f4f64d5"
+Template: "bb51e036-d2f8-4d67-a4e8-c60a65f9858f"
+Path: "/sitecore/content/signal-desk/signal-desk/Home/account"
+SharedFields:
+- ID: "a4f985d9-98b3-4b52-aaaf-4344f6e747c6"
+  Hint: __Workflow
+  Value: "{AE3ACC73-7A09-4CD0-ACE5-A26B23BC10C5}"
+- ID: "f1a1fe9e-a60c-4ddb-a3a0-bb5b29fe732e"
+  Hint: __Renderings
+  Value: |
+    <r>
+      <d
+        id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}"
+        l="{BACD21A7-3771-4EBF-809E-8C5499FAB977}" />
+    </r>
+Languages:
+- Language: en
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: My account
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1"
+          s:xsd="http://www.w3.org/2001/XMLSchema">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{C92774AD-DF10-4722-9D2A-5D6764444FEF}"
+              p:before="*"
+              s:id="{52E9954C-5430-4935-B9D5-9D338FC71089}"
+              s:ds="{66935EA3-2C31-4F8D-986B-EB19F02F3682}"
+              s:par=""
+              s:ph="signal-desk-footer" />
+          </d>
+        </r>
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T144413Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: My account
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "76e5468f-5922-4062-8411-8a710f61fd7c"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T144413Z
+- Language: "es-ES"
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: Mi cuenta
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1"
+          s:xsd="http://www.w3.org/2001/XMLSchema">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{C92774AD-DF10-4722-9D2A-5D6764444FEF}"
+              p:before="*"
+              s:id="{52E9954C-5430-4935-B9D5-9D338FC71089}"
+              s:ds="{66935EA3-2C31-4F8D-986B-EB19F02F3682}"
+              s:par=""
+              s:ph="signal-desk-footer" />
+          </d>
+        </r>
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T144413Z
+    - ID: "3e431de1-525e-47a3-b6b0-1ccbec3a8c98"
+      Hint: __Workflow state
+      Value: "{049CCD26-EBA7-491D-893E-4D5602EFA5D2}"
+    - ID: "6ec147cc-6191-4708-94db-e563a9946c18"
+      Hint: Title
+      Value: Mi cuenta
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "9acf75d6-f687-4d43-bec6-0bc5b0f53515"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T144413Z

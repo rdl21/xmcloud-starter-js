@@ -443,6 +443,8 @@ body:has(:is(.search-dialog, .setup-preview-dialog)[open]) { overflow: hidden; }
   padding-block: .25rem .75rem;
 }
 .demo-carousel-track > .demo-promo { grid-template-rows: auto 1fr; scroll-snap-align: start; }
+.recommended-products .demo-carousel-track > .card { scroll-snap-align: start; }
+.recommended-products > .card { max-inline-size: 24rem; }
 .demo-carousel-track .demo-promo-copy {
   display: flex;
   flex-direction: column;

@@ -1,11 +1,8 @@
-import type { Metadata } from 'next';
-import { notFound, redirect } from 'next/navigation';
-import { DemoAnalytics } from '../../../components/storefront/DemoAnalytics';
-import { Storefront } from '../../../components/storefront/Storefront';
-import { auth, authLink, getAccount } from '../../../lib/auth';
-import { getCart } from '../../../lib/cart';
-import { copy, isLocale } from '../../../lib/content';
-import { analyticsProfile, profileAge } from '../../../lib/profile';
+import { Text } from '@sitecore-content-sdk/nextjs';
+import type { getAccount } from '../../lib/auth';
+import { copy, type Locale } from '../../lib/content';
+import { profileAge } from '../../lib/profile';
+import { readEditableText, readText, type CmsFields } from '../../lib/sitecore';
 
 const profileCopy = {
   en: {
@@ -26,30 +23,23 @@ const profileCopy = {
   },
 };
 
-type Props = { params: Promise<{ locale: string }> };
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale } = await params;
-  if (!isLocale(locale)) notFound();
-  return { title: `${copy[locale].account} | Signal & Desk`, robots: { index: false, follow: false } };
-}
-
 function displayLabel(labels: Record<string, string>, value?: string) {
   if (value) return Object.hasOwn(labels, value) ? labels[value] : value;
 }
 
-export default async function AccountPage({ params }: Props) {
-  const { locale } = await params;
-  if (!isLocale(locale) || !auth) notFound();
-
-  const account = await getAccount();
-  if (!account) redirect(authLink(locale, false, 'account'));
-
-  const { items } = await getCart();
-  const quantity = Object.values(items).reduce((total, count) => total + count, 0);
-  const { profile } = account;
+export function AccountDetails({ locale, account, fields, editing }: {
+  locale: Locale;
+  account: Awaited<ReturnType<typeof getAccount>>;
+  fields: CmsFields;
+  editing?: boolean;
+}) {
+  const profile = account?.profile ?? {};
   const t = profileCopy[locale];
-  const business = account.audience === 'business_buyer';
+  const title = readText(fields, 'Title', copy[locale].account);
+  const summary = readText(fields, 'Summary', t.intro);
+  const titleField = editing ? readEditableText(fields, 'Title') : undefined;
+  const summaryField = editing ? readEditableText(fields, 'Summary') : undefined;
+  const business = account?.audience === 'business_buyer';
   const country = profile.country && new Intl.DisplayNames(locale, { type: 'region' }).of(profile.country);
   const language = profile.preferred_language && /^[a-z]{2}(?:-[A-Z]{2})?$/.test(profile.preferred_language)
     ? new Intl.DisplayNames(locale, { type: 'language' }).of(profile.preferred_language)
@@ -58,9 +48,9 @@ export default async function AccountPage({ params }: Props) {
     .format(new Date(profile.birth_date));
   const interests = profile.interests?.map(interest => displayLabel(t.topics, interest)).filter(Boolean).join(', ');
   const details = [
-    [t.name, account.name],
-    [t.email, account.email],
-    [t.type, business ? t.business : t.consumer],
+    [t.name, account?.name],
+    [t.email, account?.email],
+    [t.type, account && (business ? t.business : t.consumer)],
     [t.birthDate, birthDate],
     [t.age, profileAge(profile.birth_date)],
     [t.location, [profile.city, country].filter(Boolean).join(', ')],
@@ -70,19 +60,16 @@ export default async function AccountPage({ params }: Props) {
     ...(business ? [[t.company, profile.company], [t.team, profile.team_size]] : []),
   ];
 
-  return <Storefront locale={locale} path="account" audience={account.audience} avatar={account.avatar} quantity={quantity}>
-    <section className="panel account-page">
-      <h1>{copy[locale].account}</h1>
-      <p>{t.intro}</p>
-      <dl className="account-details">
-        {details.filter(([, value]) => value !== undefined && value !== '').map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-    <DemoAnalytics locale={locale} page="account" visitorId={account.visitorId} traits={analyticsProfile(profile)} />
-  </Storefront>;
+  return <section className="panel account-page">
+    {titleField ? <Text field={titleField} tag="h1" /> : <h1>{title}</h1>}
+    {summaryField ? <Text field={summaryField} tag="p" /> : <p>{summary}</p>}
+    {account && <dl className="account-details">
+      {details.filter(([, value]) => value !== undefined && value !== '').map(([label, value]) => (
+        <div key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>}
+  </section>;
 }

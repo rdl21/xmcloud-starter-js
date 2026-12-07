@@ -69,6 +69,77 @@ function verifyProperties(entity, properties) {
   }
 }
 
+const recommendationMembers = {
+  SignalDeskRecommendationAudiences: { 'en-US': 'Recommendation audiences', 'es-ES': 'Audiencias de recomendación' },
+  SignalDeskRecommendationUseCases: { 'en-US': 'Recommendation use cases', 'es-ES': 'Usos recomendados' },
+};
+
+function recommendationProperties(record) {
+  const tags = [record.recommendationAudiences, record.recommendationUseCases];
+  if (tags.some(list => !Array.isArray(list) || !list.length ||
+      list.some(tag => typeof tag !== 'string' || !/^[a-z]+(?:_[a-z]+)*$/.test(tag)))) {
+    throw new Error('Invalid recommendation tags for ' + record.sku);
+  }
+  return Object.fromEntries(Object.keys(recommendationMembers).map((key, index) => [key, tags[index].join(', ')]));
+}
+
+async function ensureRecommendationMembers(get, api) {
+  const path = definitionPath(productDefinition);
+  const schema = await get(path);
+  const existing = schemaMembers(schema);
+  const missing = Object.entries(recommendationMembers).filter(([key]) => !existing.has(key));
+  if (!missing.length) return;
+  const groupName = 'SignalDeskRecommendations';
+  const group = schema.member_groups?.find(({ name }) => name === groupName);
+  const members = missing.map(([name, labels]) => ({
+    name, labels, type: 'String', content_type: 'SingleLine', is_multilanguage: false,
+    is_mandatory: false, is_indexed: false, allow_updates: true,
+  }));
+  if (group) group.members.push(...members);
+  else schema.member_groups.push({
+    name: groupName, labels: { 'en-US': 'Recommendations', 'es-ES': 'Recomendaciones' }, members,
+  });
+  await api(path, 'PUT', schema);
+  const saved = schemaMembers(await get(path));
+  if (Object.keys(recommendationMembers).some(key => saved.get(key)?.type !== 'String')) {
+    throw new Error('Could not verify the Content Hub product recommendation fields.');
+  }
+}
+
+async function saveProductRecommendations({ get, api, entity, record }) {
+  const properties = recommendationProperties(record);
+  if (Object.entries(properties).every(([key, value]) => entity.properties?.[key] === value)) return entity;
+  const href = entityPath(entity.id);
+  await api(href, 'PUT', {
+    id: entity.id, identifier: entity.identifier, version: entity.version, entitydefinition: entity.entitydefinition,
+    cultures: entity.cultures, properties, relations: {},
+  });
+  const saved = await get(href);
+  verifyProperties(saved, properties);
+  return saved;
+}
+
+export async function syncDamProductRecommendations({ get, query, api, verifyOnly = false }) {
+  const groups = await readJson(manifest);
+  const seed = groups.flatMap(({ products }) => products);
+  const catalog = await findOne(query, catalogDefinition, 'CatalogName', 'Signal & Desk');
+  if (catalog?.identifier !== 'SignalDesk.Demo.Catalog') throw new Error('Signal & Desk catalog was not found.');
+  const { items } = await query(
+    `Definition.Name == "${productDefinition}" AND Parent('PCMCatalogToProduct').id == ${catalog.id}`, 100,
+  );
+  const bySku = new Map(items.map(item => [item.properties?.ProductNumber, item]));
+  if (bySku.size !== items.length || seed.some(({ sku }) => !bySku.has(sku))) {
+    throw new Error('The Content Hub product catalog is missing seed SKUs or contains duplicates.');
+  }
+  if (!verifyOnly) await ensureRecommendationMembers(get, api);
+  for (const record of seed) {
+    const product = await get(entityPath(bySku.get(record.sku).id));
+    if (verifyOnly) verifyProperties(product, recommendationProperties(record));
+    else await saveProductRecommendations({ get, api, entity: product, record });
+  }
+  return seed.length;
+}
+
 export async function seedDamProducts({ get, query, api, host, importImages, onProduct = () => {}, onCover = () => {} }) {
   const [groups, assets, categorySchema, familySchema, productSchema, brandSchema, catalogSchema] = await Promise.all([
     readJson(manifest), readJson(assetManifest),
@@ -77,6 +148,7 @@ export async function seedDamProducts({ get, query, api, host, importImages, onP
   ]);
   const products = groups.flatMap(({ products }) => products);
   if (new Set(products.map(({ sku }) => sku)).size !== products.length) throw new Error('Duplicate seed SKUs.');
+  await ensureRecommendationMembers(get, api);
   const assetByFile = new Map(assets.map((asset) => [asset.file, asset]));
   const files = new Set([
     coverFile('catalog'), ...groups.map(({ key }) => coverFile(key)), ...products.map(({ image }) => image),
@@ -191,6 +263,7 @@ export async function seedDamProducts({ get, query, api, host, importImages, onP
           ...linkRelation(productSchema, 'PCMCatalogToProduct', 'parents', entityLink(host, catalog)),
           ...linkRelation(productSchema, 'PCMProductToMasterAsset', 'children', image.href),
         });
+      await saveProductRecommendations({ get, api, entity: product, record });
       productIds.add(product.id);
       onProduct({ id: product.id, sku: record.sku, category: group.key, assetId: image.id });
     }

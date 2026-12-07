@@ -1,0 +1,46 @@
+---
+ID: "66935ea3-2c31-4f8d-986b-eb19f02f3682"
+Parent: "75ce4eb2-ceec-4675-89e7-18939bb29c73"
+Template: "57ef6acd-0e74-48a2-89a7-c45b6e3cc57d"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Recommended Products/Profile Recommendations"
+Languages:
+- Language: en
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Profile recommendations"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T180000Z
+    - ID: "344d99ea-b5ab-4cb6-ab2f-5d28ccd2386e"
+      Hint: PersonalizeFriendlyId
+      Value: "signal_desk_recommended_products"
+    - ID: "a0527296-a36b-4ab0-86e3-a44890ed3cb5"
+      Hint: PreviewAudience
+      Value: "{81FFC8C6-190C-49CE-AD73-728E25A70680}"
+    - ID: "04e681cd-0cae-4ad7-8503-2ac5b307c1e3"
+      Hint: PreviewUseCases
+      Value: "{86566F2D-4CA5-4304-B179-711FE6394D94}"
+- Language: "es-ES"
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Recomendaciones de perfil"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T180000Z
+    - ID: "344d99ea-b5ab-4cb6-ab2f-5d28ccd2386e"
+      Hint: PersonalizeFriendlyId
+      Value: "signal_desk_recommended_products"
+    - ID: "a0527296-a36b-4ab0-86e3-a44890ed3cb5"
+      Hint: PreviewAudience
+      Value: "{81FFC8C6-190C-49CE-AD73-728E25A70680}"
+    - ID: "04e681cd-0cae-4ad7-8503-2ac5b307c1e3"
+      Hint: PreviewUseCases
+      Value: "{86566F2D-4CA5-4304-B179-711FE6394D94}"

@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { AppPlaceholder, CdpHelper, normalizePersonalizedRewrite, RichText, Text } from '@sitecore-content-sdk/nextjs';
 import { NavigationLink } from '../../../components/storefront/NavigationLink';
-import { notFound, permanentRedirect } from 'next/navigation';
+import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { randomUUID } from 'node:crypto';
 import { DemoAnalytics } from '../../../components/storefront/DemoAnalytics';
+import { AccountDetails } from '../../../components/storefront/AccountDetails';
 import { SitecorePageContext } from '../../../components/storefront/EditingPreview';
 import { LocationsMap } from '../../../components/storefront/LocationsMap';
 import { SearchResults } from '../../../components/storefront/SearchResults';
@@ -20,7 +21,7 @@ import { StorefrontHero } from '../../../components/storefront/StorefrontHero';
 import { auth, authLink, getAccount } from '../../../lib/auth';
 import { getCart, maxCartQuantity, quoteCartKey } from '../../../lib/cart';
 import { listShopCategories } from '../../../lib/content-hub-catalog';
-import { commercePages, copy, formatPrice, isGuidePath, isLocale, productDetailsPage, sitecoreLanguages, storefrontPaths } from '../../../lib/content';
+import { accountPage, commercePages, copy, formatPrice, isGuidePath, isLocale, productDetailsPage, sitecoreLanguages, storefrontPaths } from '../../../lib/content';
 import { availableStock } from '../../../lib/demo-inventory';
 import { getShopPage, products, productSku, resolveProduct } from '../../../lib/products';
 import { analyticsProfile } from '../../../lib/profile';
@@ -48,6 +49,7 @@ async function route(params: PageProps['params'], { metadata = false } = {}) {
   const contentRoute = storefrontPaths.includes(slug) || guidePath || Boolean(commercePage);
   if (!contentRoute && slug !== 'checkout') notFound();
   const preview = contentRoute ? await getCmsPreview(locale) : undefined;
+  if (slug === accountPage && preview && preview.layout.sitecore.route?.name.toLowerCase() !== accountPage) notFound();
   if (slug === productDetailsPage && !preview) notFound();
   const product = sku || slug === productDetailsPage
     ? await resolveProduct(sku ?? products[0].sku, locale) : undefined;
@@ -71,6 +73,9 @@ async function route(params: PageProps['params'], { metadata = false } = {}) {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug, fields, preview, product, guide } = await route(params, { metadata: true });
   const t = copy[locale];
+  if (slug === accountPage) {
+    return { title: `${readText(fields, 'Title', t.account)} | Signal & Desk`, robots: { index: false, follow: false } };
+  }
   const titles: Record<string, string> = { '': t.title, shop: t.shop, resources: t.resources,
     business: t.business, about: t.about, support: t.support, contact: t.contact, locations: t.locations,
     search: t.search, cart: t.cart, checkout: t.checkout, quote: t.quote, [productDetailsPage]: t.productDetails };
@@ -93,6 +98,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const indexable = !preview && (Boolean(product || guide) || storefrontPaths.includes(slug));
   const metadata: Metadata = { title, description, robots: { index: indexable, follow: true } };
   if (keywords.length) metadata.keywords = keywords;
+  if (indexable && product?.recommendationTags) {
+    const { audiences, useCases } = product.recommendationTags;
+    metadata.other = {
+      ...(audiences.length && { 'signal-desk-recommendation-audiences': audiences }),
+      ...(useCases.length && { 'signal-desk-recommendation-use-cases': useCases }),
+    };
+  }
   if (!origin || !indexable) return metadata;
 
   const localizedUrl = (language: typeof locale, path = suffix) => new URL(`/${language}${path}`, origin).href;
@@ -141,7 +153,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function Page({ params, searchParams }: PageProps) {
   const { locale, slug, fields, preview, page, product, guide, commercePage } = await route(params);
   const t = copy[locale];
-  const [query, account, cartState] = await Promise.all([searchParams, getAccount(), getCart()]);
+  const isAccount = slug === accountPage;
+  if (isAccount && !preview && !auth) notFound();
+  const [query, account, cartState] = await Promise.all([
+    searchParams, isAccount && preview ? undefined : getAccount(), getCart(),
+  ]);
+  if (isAccount && !preview && !account) redirect(authLink(locale, false, accountPage));
   const audience = account?.audience ?? 'guest';
   const businessBuyer = audience === 'business_buyer';
   const { items: cart, revision } = cartState;
@@ -276,6 +293,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       isPreview={Boolean(preview)}>
       {renderPlaceholder('header')}
       {commercePage && slug !== 'quote' && primaryContent}
+      {isAccount && <AccountDetails locale={locale} account={account} fields={fields} editing={preview?.mode.isEditing} />}
       {slug === 'shop' && !preview && businessBuyer && query.quote === '1' && <p role="status">{t.quoteCartIntro}</p>}
       {slug === '' && <>
         {primaryContent ?? <StorefrontHero fields={heroFields} heroDefaults={heroDefaults} />}
@@ -441,7 +459,8 @@ export default async function Page({ params, searchParams }: PageProps) {
       </section>{primaryContent}</>}
       {slug !== '' && bottomContent}
       {!preview && <DemoAnalytics locale={locale} page={slug || 'home'} visitorId={account?.visitorId}
-        cmsPageView={cmsPageView} traits={account && analyticsProfile(account.profile)} signal={signal} sku={product?.sku} />}
+        cmsPageView={cmsPageView} traits={account && { ...analyticsProfile(account.profile),
+          ...(isAccount && { account_type: account.audience }) }} signal={signal} sku={product?.sku} />}
     </Storefront>
   );
   const hasForm = layoutRoute && Object.values(layoutRoute.placeholders).some((region) =>

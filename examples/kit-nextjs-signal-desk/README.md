@@ -75,6 +75,10 @@ For the DAM picker test, select the hero's Image field and choose an approved Co
 
 ### Page Builder demo component catalog
 
+Open **Home → My account** in Sitecore. Edit the page title and summary under **Page content**. Use **Main** above the profile details and **Footer** below them to add, move, or remove components. The signed-in storefront reads profile details from Auth0, and Page Builder shows the editable areas and page copy.
+
+**Recommended Products** starts in **Footer**. In its Content tab, select a datasource from **Data → Recommended Products** and paste the **Headless Personalize Friendly ID**. Pick a **Preview audience** and optionally one or more **Preview use cases** to try different matches in Page Builder. The signed-in storefront uses the experience's response. See the [setup and verification steps](demo/SETUP.md#configure-recommended-products).
+
 Use **Rich Text Block** for an editable heading or a mix of text, lists, and links. In the datasource dialog, select **Data → Rich Text Blocks**, then create a **Rich Text Block** item. Set the heading level in the **Text** field toolbar. For other live edits, use **Call to Action** to demonstrate changing the destination and **Promo Tile** to demonstrate replacing an image and updating copy.
 
 The reusable components below are available in the **Signal Desk** group. Select or create their datasources in **Data → Showcase Components**. The datasource location resolves from the current site, so a second site with the same folder can reuse the rendering definitions and supply its own content. The green icons are serialized in `SignalDesk.Media` with the other Page Builder icons.

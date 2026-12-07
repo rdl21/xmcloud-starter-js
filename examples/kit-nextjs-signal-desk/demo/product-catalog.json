@@ -8,6 +8,8 @@
     "products": [
       {
         "sku": "SD-RELAY-01",
+        "recommendationAudiences": ["consumer"],
+        "recommendationUseCases": ["personal_audio", "focus"],
         "image": "products/relay-wireless-headphones.png",
         "description": {
           "en-US": "Wireless over-ear headphones for focused work, calls, and listening between meetings. The padded headband and graphite finish suit a home or shared office.",
@@ -16,6 +18,8 @@
       },
       {
         "sku": "SD-TONE-01",
+        "recommendationAudiences": ["consumer"],
+        "recommendationUseCases": ["personal_audio", "desk_setup"],
         "image": "products/tone-desktop-speakers.png",
         "description": {
           "en-US": "A pair of compact desktop speakers for calls, music, and video at a personal workstation. Place one on each side of the display to keep the desk layout balanced.",
@@ -24,6 +28,8 @@
       },
       {
         "sku": "SD-QUIET-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["personal_audio", "remote_calls"],
         "image": "products/quiet-mic.png",
         "description": {
           "en-US": "A desktop USB microphone for clearer voice capture during remote presentations, training sessions, and recordings.",
@@ -32,6 +38,8 @@
       },
       {
         "sku": "SD-RELAY-STAND-01",
+        "recommendationAudiences": ["consumer"],
+        "recommendationUseCases": ["desk_setup", "personal_audio"],
         "image": "products/relay-headset-stand.png",
         "description": {
           "en-US": "A headset stand that keeps headphones within reach and clears space on the desk.",
@@ -40,6 +48,8 @@
       },
       {
         "sku": "SD-RELAY-CALL-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["personal_audio", "remote_calls"],
         "image": "products/relay-call-headset.png",
         "description": {
           "en-US": "A wired USB headset with a boom microphone for daily calls, training, and shared workstations.",
@@ -57,6 +67,8 @@
     "products": [
       {
         "sku": "SD-ATLAS-01",
+        "recommendationAudiences": ["business_buyer"],
+        "recommendationUseCases": ["meeting_rooms", "video_calls"],
         "image": "products/atlas-video-bar.png",
         "description": {
           "en-US": "A video bar for compact hybrid meeting rooms. Its single enclosure keeps the camera and room audio together beneath the display.",
@@ -65,6 +77,8 @@
       },
       {
         "sku": "SD-BEAM-01",
+        "recommendationAudiences": ["business_buyer"],
+        "recommendationUseCases": ["meeting_rooms", "room_audio"],
         "image": "products/beam-speakerphone.png",
         "description": {
           "en-US": "A tabletop speakerphone for small group calls. Place it near the center of the table so participants can speak and listen from their seats.",
@@ -73,6 +87,8 @@
       },
       {
         "sku": "SD-VISTA-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["video_calls", "remote_calls"],
         "image": "products/vista-webcam.png",
         "description": {
           "en-US": "A compact webcam for everyday video calls and remote onboarding. It sits above the display for a natural line of sight.",
@@ -81,6 +97,8 @@
       },
       {
         "sku": "SD-ROOM-READY-01",
+        "recommendationAudiences": ["business_buyer"],
+        "recommendationUseCases": ["meeting_rooms", "room_audio", "video_calls"],
         "image": "products/room-ready-kit.png",
         "description": {
           "en-US": "A coordinated equipment kit for outfitting a small hybrid meeting room.",
@@ -89,6 +107,8 @@
       },
       {
         "sku": "SD-CUE-01",
+        "recommendationAudiences": ["business_buyer"],
+        "recommendationUseCases": ["meeting_rooms", "presentations"],
         "image": "products/cue-meeting-remote.png",
         "description": {
           "en-US": "A compact handheld remote for advancing slides during presentations and training sessions.",
@@ -106,6 +126,8 @@
     "products": [
       {
         "sku": "SD-ANCHOR-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["connectivity", "desk_setup"],
         "image": "products/anchor-usb-c-dock.png",
         "description": {
           "en-US": "A desktop USB-C dock that brings frequently used peripherals together at a permanent workstation. Front-facing ports keep everyday connections within reach.",
@@ -114,6 +136,8 @@
       },
       {
         "sku": "SD-PORT-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["connectivity", "mobile_work"],
         "image": "products/port-travel-hub.png",
         "description": {
           "en-US": "A compact USB-C hub with a short attached cable for mobile work, shared desks, and presentations away from the office.",
@@ -122,6 +146,8 @@
       },
       {
         "sku": "SD-POWER-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["connectivity", "desk_setup"],
         "image": "products/power-pod.png",
         "description": {
           "en-US": "A desktop charging station that gives everyday devices a consistent place to charge at a home office or shared workstation.",
@@ -130,6 +156,8 @@
       },
       {
         "sku": "SD-LOOP-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["connectivity", "desk_setup"],
         "image": "products/loop-cable-kit.png",
         "description": {
           "en-US": "A cable management kit for keeping the connections at a desk organized and easy to trace.",
@@ -138,6 +166,8 @@
       },
       {
         "sku": "SD-VOLT-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["connectivity", "mobile_work"],
         "image": "products/volt-usb-c-charger.png",
         "description": {
           "en-US": "A compact wall charger with two USB-C ports for everyday charging at home or on the go.",
@@ -155,6 +185,8 @@
     "products": [
       {
         "sku": "SD-FOLIO-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["ergonomics", "desk_setup", "mobile_work"],
         "image": "products/folio-laptop-stand.png",
         "description": {
           "en-US": "A laptop stand that raises the display for a more comfortable desk setup. Pair it with a separate keyboard and mouse for daily work.",
@@ -163,6 +195,8 @@
       },
       {
         "sku": "SD-SPAN-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["ergonomics", "desk_setup"],
         "image": "products/span-monitor-arm.png",
         "description": {
           "en-US": "A monitor arm that frees up desk space and helps position the display for your seating height and viewing distance.",
@@ -171,6 +205,8 @@
       },
       {
         "sku": "SD-HAVEN-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["ergonomics", "desk_setup"],
         "image": "products/haven-footrest.png",
         "description": {
           "en-US": "A footrest for seated workstations that supports a stable position when chair and desk heights leave your feet above the floor.",
@@ -179,6 +215,8 @@
       },
       {
         "sku": "SD-DESK-READY-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["ergonomics", "connectivity", "desk_setup"],
         "image": "products/desk-ready-kit.png",
         "description": {
           "en-US": "A coordinated starter kit for setting up a comfortable workstation at home or in the office.",
@@ -187,6 +225,8 @@
       },
       {
         "sku": "SD-TILT-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["ergonomics", "desk_setup"],
         "image": "products/tilt-vertical-mouse.png",
         "description": {
           "en-US": "A right-handed vertical mouse designed to support a more upright grip during desk work.",
@@ -204,6 +244,8 @@
     "products": [
       {
         "sku": "SD-ARC-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["lighting", "desk_setup"],
         "image": "products/arc-monitor-light.png",
         "description": {
           "en-US": "A monitor-mounted light that illuminates the area in front of the screen while keeping the desktop clear.",
@@ -212,6 +254,8 @@
       },
       {
         "sku": "SD-LUMA-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["lighting", "desk_setup"],
         "image": "products/luma-desk-lamp.png",
         "description": {
           "en-US": "A desk lamp for reading, writing, and other tasks that benefit from a dedicated pool of light.",
@@ -220,6 +264,8 @@
       },
       {
         "sku": "SD-FRAME-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["ergonomics", "desk_setup"],
         "image": "products/frame-compact-keyboard.png",
         "description": {
           "en-US": "A compact keyboard that leaves more room for a mouse, notebook, or other desk essentials at smaller workstations.",
@@ -228,6 +274,8 @@
       },
       {
         "sku": "SD-DRIFT-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["desk_setup"],
         "image": "products/drift-desk-mat.png",
         "description": {
           "en-US": "A desk mat that defines the keyboard and mouse area and protects the work surface.",
@@ -236,6 +284,8 @@
       },
       {
         "sku": "SD-TRAY-01",
+        "recommendationAudiences": ["consumer", "business_buyer"],
+        "recommendationUseCases": ["desk_setup"],
         "image": "products/tray-desk-organizer.png",
         "description": {
           "en-US": "A walnut desk tray with a removable compartment for pens and small accessories.",
