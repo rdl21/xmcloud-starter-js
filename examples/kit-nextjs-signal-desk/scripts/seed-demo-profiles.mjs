@@ -49,7 +49,7 @@ async function main(args) {
   const ids = new Set();
   const avatars = [];
 
-  for (const { emailAlias, avatar } of accounts) {
+  for (const { emailAlias, displayName, avatar } of accounts) {
     const lookup = new URL('users-by-email', management);
     lookup.searchParams.set('email', `${emailAlias}@${emailDomain}`);
     const users = await requestJson(lookup, 'Auth0 user lookup', { headers: auth0Headers });
@@ -81,10 +81,15 @@ async function main(args) {
     if (!accountType || !workspace || !age_band) {
       throw new Error(`Missing a demo role, workspace, or valid birthday for ${emailAlias}.`);
     }
+    const firstName = typeof displayName === 'string' ? displayName.trim() : '';
+    if (!firstName || firstName.length > 500) {
+      throw new Error(`Missing or invalid demo display name for ${emailAlias}.`);
+    }
 
     rows.push({
       recordType: 'PROFILE',
       identifiers: [{ provider: 'SignalDeskAuth0', id }],
+      contact: { firstName },
       extensions: { account_type: accountType, workspace, age_band },
     });
   }

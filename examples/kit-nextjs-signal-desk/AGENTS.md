@@ -16,6 +16,8 @@ When a task establishes a repeatable convention for this storefront, update this
 
 For new Signal & Desk demo imagery, keep a reference copy and its marketing metadata under [demo/asset-copies](demo/asset-copies/README.md). Use Content Hub DAM or the SitecoreAI Media Library for assets selected by authors. Reuse the documented DAM importer for photo batches and verify the asset IDs and metadata after import.
 
+Use a warm-neutral thumbnail on the assigned Sitecore page design for each Page Builder template card. Keep the PNG under [page-template-icons](demo/asset-copies/page-template-icons), serialize the Media Library item and design mapping, and verify the card in **Select a page template**.
+
 Use the [product public link batch](demo/SETUP.md#create-public-product-previews) for approved catalog master images. Publish the existing Preview rendition and confirm it works without authentication before verifying Shop.
 
 Keep article photos and worksheets in the DAM seed manifest and reference copies. Use the [article public link batch](demo/SETUP.md#publish-article-covers-and-worksheets) for stable paths across sandboxes. Verify each PDF is publicly accessible and has selectable text in both languages.
@@ -25,6 +27,8 @@ Keep article photos and worksheets in the DAM seed manifest and reference copies
 Use [demo/SETUP.md](demo/SETUP.md) as the entry point for a new environment. Update it when adding a demo integration or changing the restore sequence. Record the seed data or script, tenant-specific configuration, and a verification step. For DAM imagery, seed English and Spanish descriptions and alt text, retain the localized titles in the manifest, and reuse the controlled tag vocabulary. Verify one image in both locales and check its linked tags before running a full seed against a new sandbox.
 
 Use the [Sitecore Connect handoff](demo/SITECORE-CONNECT-HANDOFF.md) to resume the Support and abandoned-cart recipes or the scheduled Auth0 profile refresh. Check which recipe steps passed before starting a new test.
+
+Export every custom Agentic Studio agent and workflow used in the demo as JSON when you create or change it. Keep the exports in [demo/agents](demo/agents/README.md) and update the inventory with the import target and a rehearsal check.
 
 Use the [page approval rehearsal](README.md#try-page-approval) to verify workflow changes. Keep the rehearsal page unpublished and use a page-owned field to exercise the workflow from Page Builder.
 

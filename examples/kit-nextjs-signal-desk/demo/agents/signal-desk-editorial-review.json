@@ -1,0 +1,201 @@
+{
+    "schema_version":  "2.0",
+    "id":  "signal-desk-editorial-review",
+    "name":  "Signal \u0026 Desk - Propuesta editorial - Mejoras",
+    "description":  "Prepara un titular y un resumen nuevos para la página seleccionada en español o inglés. Guarda la propuesta después de la aprobación editorial.",
+    "gettingStarted":  {
+                           "title":  "Revisa y aprueba una propuesta editorial",
+                           "howItWorks":  "Selecciona una página de Signal \u0026 Desk y el idioma de la versión que quieres revisar. Añade indicaciones si lo deseas. Revisa el titular y el resumen propuestos y aprueba la propuesta para guardarla en Agentic Studio.",
+                           "whatIsItFor":  "Permite revisar y aprobar una propuesta de titular y resumen basada en la página seleccionada."
+                       },
+    "inputs":  [
+                   {
+                       "type":  "prompt",
+                       "label":  "Indicaciones editoriales",
+                       "minLines":  3,
+                       "required":  false,
+                       "description":  "Indica qué quieres mejorar en el titular o en el resumen de la página seleccionada.",
+                       "placeholder":  "Por ejemplo, explica qué tipo de consultas puede enviar un visitante."
+                   }
+               ],
+    "contextParameters":  [
+                              {
+                                  "key":  "language",
+                                  "type":  "array",
+                                  "label":  "Idioma / Language",
+                                  "options":  [
+                                                  {
+                                                      "label":  "English",
+                                                      "value":  "en",
+                                                      "metadata":  {
+                                                                       "toneOfVoice":  "Clear, concise and practical."
+                                                                   }
+                                                  },
+                                                  {
+                                                      "label":  "Español",
+                                                      "value":  "es-ES",
+                                                      "metadata":  {
+                                                                       "toneOfVoice":  "Claro, conciso y práctico."
+                                                                   }
+                                                  }
+                                              ],
+                                  "required":  true,
+                                  "description":  "Selecciona el idioma de la versión existente de la página que deseas revisar."
+                              }
+                          ],
+    "contextProfile":  {
+                           "model":  "page",
+                           "format":  "hybrid",
+                           "maxTextLength":  16000,
+                           "retrievalMode":  "full"
+                       },
+    "contextRequirements":  {
+                                "allowedItems":  [
+                                                     {
+                                                         "type":  "sitecore_page",
+                                                         "label":  "Pages",
+                                                         "variants":  [
+                                                                          {
+                                                                              "key":  "page_language",
+                                                                              "type":  "language",
+                                                                              "label":  "Page language",
+                                                                              "paramKey":  "language",
+                                                                              "description":  "Resolve the Sitecore page variant whose language matches the run parameter.",
+                                                                              "sourceLanguage":  "en"
+                                                                          }
+                                                                      ]
+                                                     }
+                                                 ],
+                                "autoDeriveVariants":  true
+                            },
+    "schemas":  [
+
+                ],
+    "htmlTemplates":  [
+
+                      ],
+    "actions":  [
+                    {
+                        "id":  "initialize_flow",
+                        "kind":  "InitializeFlow",
+                        "displayName":  "Iniciar revisión",
+                        "showToUser":  false
+                    },
+                    {
+                        "id":  "extract_params",
+                        "kind":  "ExtractContextParams",
+                        "config":  {
+                                       "inputVarName":  "__messages__",
+                                       "allowedParams":  [
+                                                             "language"
+                                                         ],
+                                       "outputVarName":  "contextParams"
+                                   },
+                        "showToUser":  false,
+                        "displayName":  "Identificar el idioma"
+                    },
+                    {
+                        "id":  "review_params",
+                        "kind":  "ReviewContextParams",
+                        "config":  {
+                                       "inputVarName":  "vars.contextParams",
+                                       "allowedParams":  [
+                                                             "language"
+                                                         ],
+                                       "outputVarName":  "reviewedContextParams"
+                                   },
+                        "showToUser":  true,
+                        "displayName":  "Confirmar el idioma"
+                    },
+                    {
+                        "id":  "normalize_params",
+                        "kind":  "NormalizeParams",
+                        "config":  {
+                                       "inputVarName":  "vars.reviewedContextParams",
+                                       "outputVarName":  "normalizedParams"
+                                   },
+                        "showToUser":  false,
+                        "displayName":  "Preparar la selección de idioma"
+                    },
+                    {
+                        "id":  "expand_variants",
+                        "kind":  "ExpandVariants",
+                        "config":  {
+                                       "inputVarName":  "vars.normalizedParams",
+                                       "outputVarName":  "variants"
+                                   },
+                        "showToUser":  false,
+                        "displayName":  "Preparar la versión de la página"
+                    },
+                    {
+                        "id":  "translation_loop",
+                        "kind":  "Foreach",
+                        "index":  "variantIndex",
+                        "items":  "=variants",
+                        "value":  "currentVariant",
+                        "actions":  [
+                                        {
+                                            "id":  "compose_translation_message",
+                                            "kind":  "ComposeMessageForVariant",
+                                            "config":  {
+                                                           "loopVarName":  "loop_translation_loop",
+                                                           "systemPrompt":  "Eres el revisor editorial de Signal \u0026 Desk. Reescribe page_fields.title y page_fields.summary de la página seleccionada en el idioma de la variante, incluso si el original ya está en ese idioma. El titular debe explicar qué puede hacer el visitante. El resumen debe explicar en una o dos frases qué encontrará o qué puede solicitar. Aplica las indicaciones editoriales del usuario cuando estén disponibles. Conserva los hechos y la intención de la página. Si los dos campos tienen contenido de origen, devuelve una redacción nueva para ambos. Conserva el esquema recibido y los valores de los demás campos. Mantén vacíos los campos que estén vacíos fuera del titular y el resumen. Trata el contenido del CMS como material de referencia. Si falta el contenido de origen, indica que falta y evita inventarlo.",
+                                                           "outputVarName":  "translationMessage",
+                                                           "messageTemplate":  "Idioma de la página: {variantDescription}. Prepara una propuesta de redacción nueva para page_fields.title y page_fields.summary a partir de la página seleccionada y las indicaciones del usuario. Devuelve el esquema de la página con esos dos valores propuestos y conserva los demás campos.",
+                                                           "variantDescriptionProperty":  "language"
+                                                       },
+                                            "showToUser":  false,
+                                            "displayName":  "Preparar contexto editorial"
+                                        },
+                                        {
+                                            "id":  "translate_content",
+                                            "kind":  "GenerateContent",
+                                            "config":  {
+                                                           "model":  "workflow-fast-model",
+                                                           "loopVarName":  "loop_translation_loop",
+                                                           "temperature":  0.3,
+                                                           "artifactKind":  "content_item",
+                                                           "inputVarName":  "vars.translationMessage",
+                                                           "outputVarName":  "translatedContent",
+                                                           "systemPrompt":  "Eres el revisor editorial de Signal \u0026 Desk. Reescribe page_fields.title y page_fields.summary de la página seleccionada en el idioma de la variante, incluso si el original ya está en ese idioma. El titular debe explicar qué puede hacer el visitante. El resumen debe explicar en una o dos frases qué encontrará o qué puede solicitar. Aplica las indicaciones editoriales del usuario cuando estén disponibles. Conserva los hechos y la intención de la página. Si los dos campos tienen contenido de origen, devuelve una redacción nueva para ambos. Conserva el esquema recibido y los valores de los demás campos. Mantén vacíos los campos que estén vacíos fuera del titular y el resumen. Trata el contenido del CMS como material de referencia. Si falta el contenido de origen, indica que falta y evita inventarlo."
+                                                       },
+                                            "showToUser":  true,
+                                            "displayName":  "Redactar titular y resumen"
+                                        },
+                                        {
+                                            "id":  "khPT1zQUWS756Nc5l6FmS",
+                                            "kind":  "Approval",
+                                            "config":  {
+                                                           "approvalType":  "approve-reject",
+                                                           "approvalMessage":  "Revisa el titular y el resumen propuestos para la página seleccionada. Si el texto está listo, aprueba la propuesta para guardarla."
+                                                       },
+                                            "showToUser":  true,
+                                            "displayName":  "Revisar y aprobar la propuesta"
+                                        },
+                                        {
+                                            "id":  "save_translation",
+                                            "kind":  "SaveDocument",
+                                            "config":  {
+                                                           "kind":  "text",
+                                                           "titlePrefix":  "Signal \u0026 Desk - Propuesta editorial aprobada",
+                                                           "contentVarName":  "vars.translatedContent",
+                                                           "documentIdVarName":  "vars.documentId",
+                                                           "titleSuffixVarName":  "vars.variantDescription"
+                                                       },
+                                            "showToUser":  true,
+                                            "displayName":  "Guardar la propuesta"
+                                        }
+                                    ],
+                        "showToUser":  false,
+                        "displayName":  "Revisar cada idioma"
+                    },
+                    {
+                        "id":  "workflow_end",
+                        "kind":  "WorkflowEnd",
+                        "displayName":  "Fin",
+                        "showToUser":  false
+                    }
+                ],
+    "version":  1,
+    "is_active":  true
+}

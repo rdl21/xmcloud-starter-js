@@ -2,6 +2,8 @@
 
 Use this guide from a fresh checkout. Signal & Desk is one bilingual storefront with consumer and business journeys. The repo supplies the Next.js app, Sitecore serialized items, DAM imagery and metadata, and the import scripts. Each demo environment supplies its own service accounts, credentials, and delivery hostnames.
 
+Restore the Agentic Studio demos from the [agent and workflow exports](agents/README.md).
+
 ## Accounts and MCP servers
 
 Before provisioning, identify the user's demo accounts and target environments. If access is missing, tell the user which account or invitation they need and let them complete browser sign-in and consent. For Auth0, the person setting up the demo creates a [Free Auth0 account](https://auth0.com/signup) and development tenant or provides access to an existing demo tenant. This is the administrator account used to configure the app and seed the four storefront users later. The setup also uses an assigned SitecoreAI authoring environment, a Vercel team and project, and a Scrunch workspace for AEO reporting. Content Hub needs its own sandbox and connector credentials.
@@ -273,7 +275,7 @@ node scripts/seed-demo-profiles.mjs
 node scripts/seed-demo-profiles.mjs --push
 ```
 
-The first command prints the JSONL batch for review. It contains the opaque identifier, account type, workspace, and age band. The second command submits an upsert. Under **Profile import → Uploads**, find the batch ID and confirm that all four records completed successfully. Inspect a known profile and sign in with its demo account to verify identity matching. On later runs the script reads fresh Auth0 metadata and recalculates the band using the current UTC date. For a recurring refresh, supply a fresh Management API token each run, run one batch at a time, and check the final batch result. [Profile Import API](https://doc.sitecore.com/sai/en/developers/sitecoreai/profile-import/profile-import-api.html)
+The first command prints the JSONL batch for review. It contains the opaque identifier, the demo display name in `contact.firstName`, and the account type, workspace, and age band extensions. The second command submits an upsert. Under **Profile import → Uploads**, find the batch ID and confirm that all four records completed successfully. Verify that an existing profile shows its demo name and sign in with that account to check identity matching. On later runs the script reads fresh Auth0 metadata and recalculates the band using the current UTC date. For a recurring refresh, supply a fresh Management API token each run, run one batch at a time, and check the final batch result. [Profile Import API](https://doc.sitecore.com/sai/en/developers/sitecoreai/profile-import/profile-import-api.html)
 
 ## Rehearse forms and business quoting
 

@@ -12,6 +12,7 @@ This folder keeps a copy of the demo imagery and documents for review, recovery,
 | [branding](branding/) | The existing dashboard thumbnail, Content Hub logo, notification icon, and favicon |
 | [avatars](avatars/) | Original portraits for the four fictional Auth0 demo accounts |
 | [rendering-icons](rendering-icons/) | Green Page Builder tile icons for the Signal Desk rendering items. The `SignalDesk.Media` module restores these PNGs into SitecoreAI Media Library. |
+| [page-template-icons](page-template-icons/) | Warm-neutral thumbnails for Page, Storefront Page, Resource Category, and Buying Guide. The `SignalDesk.Media` module restores the PNGs, and `SignalDesk.DemoContent` restores the mapped page designs. |
 
 [asset-metadata.json](asset-metadata.json) contains English and Spanish titles, descriptions, and alt text for the seeded assets. The importer uses a shared English title when the target Title field is shared. `category` and `tags` supply descriptive search keywords. `damTags` contains a controlled set of terms such as `audio`, `desk setup`, and `hybrid work`. `articlePublicLink` provides the same public path in every sandbox for article assets. Use existing tags when they fit. [Content Hub asset metadata](https://doc.sitecore.com/ch/en/developers/cloud-dev/read-asset-metadata.html)
 

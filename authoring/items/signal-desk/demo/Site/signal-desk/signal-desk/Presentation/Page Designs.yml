@@ -5,10 +5,38 @@ Template: "4c648f49-ca1f-48a0-9862-94d10283522d"
 Path: "/sitecore/content/signal-desk/signal-desk/Presentation/Page Designs"
 BranchID: "45cf9f42-b3ac-4412-aab9-f8441c7e448e"
 SharedFields:
+- ID: "ba1f60d6-3deb-40cc-bb61-eec772279ee1"
+  Hint: TemplatesMapping
+  Value: "%7B58BAA2DD-5ACD-4255-9D60-B24179756EF0%7D=%7BF155CDC6-E62A-4F65-9E10-FFBC3390F556%7D&%7BBB51E036-D2F8-4D67-A4E8-C60A65F9858F%7D=%7BC4280920-DC14-4413-B1EB-A7F0106E8A73%7D&%7B29CAA682-0BFD-46ED-B1B5-1CEA03380FDE%7D=%7BC94E0B94-0C25-46D0-B12D-CE7843BF73BB%7D&%7BA0886284-50E2-4612-AA41-1048547D18EF%7D=%7BA890C435-6013-46B9-9B5E-31063DBF5CE7%7D&%7B6EC017C2-0EC7-4ADC-AAE9-55BD8B9CCBBD%7D=%7BC4280920-DC14-4413-B1EB-A7F0106E8A73%7D"
 - ID: "f6d8a61c-2f84-4401-bd24-52d2068172bc"
   Hint: __Originator
   Value: "{2EA756FA-AED6-4599-83B7-36FEFE229B31}"
 Languages:
+- Language: en
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261207T194800Z
+    - ID: "52807595-0f8f-4b20-8d2a-cb71d28c6103"
+      Hint: __Owner
+      Value: |
+        sitecore\admin
+    - ID: "5dd74568-4d4b-44c1-b513-0af5f4cda34f"
+      Hint: __Created by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "672c073f-5b91-478a-9e68-530e83ea5c7c"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T195845Z
 - Language: "es-ES"
   Versions:
   - Version: 1

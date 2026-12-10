@@ -1,4 +1,4 @@
----
+﻿---
 ID: "66935ea3-2c31-4f8d-986b-eb19f02f3682"
 Parent: "75ce4eb2-ceec-4675-89e7-18939bb29c73"
 Template: "57ef6acd-0e74-48a2-89a7-c45b6e3cc57d"
@@ -8,51 +8,71 @@ Languages:
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
-    Value: "Profile recommendations"
+    Value: Profile recommendations
   Versions:
   - Version: 1
     Fields:
+    - ID: "04e681cd-0cae-4ad7-8503-2ac5b307c1e3"
+      Hint: PreviewUseCases
+      Value: "{F6D9A371-58DF-40A7-8B64-058AB128A6AE}"
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261207T180000Z
     - ID: "344d99ea-b5ab-4cb6-ab2f-5d28ccd2386e"
       Hint: PersonalizeFriendlyId
-      Value: "signal_desk_recommended_products"
+      Value: signal_desk_recommended_products_business_buyers
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "76fa4e84-8aed-4064-80e2-695fc4f22ce4"
     - ID: "a0527296-a36b-4ab0-86e3-a44890ed3cb5"
       Hint: PreviewAudience
-      Value: "{81FFC8C6-190C-49CE-AD73-728E25A70680}"
-    - ID: "04e681cd-0cae-4ad7-8503-2ac5b307c1e3"
-      Hint: PreviewUseCases
-      Value: "{86566F2D-4CA5-4304-B179-711FE6394D94}"
+      Value: "{8CF5CCD2-DFA1-4E75-A6E3-56A15CD1285E}"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T181251Z
     - ID: "edbb47b5-658c-4e8d-8bd6-a58a74c478a1"
       Hint: Heading
-      Value: "Recommended products"
+      Value: Recommended products
     - ID: "ee72e5a0-811b-4459-a424-1523f44a9acd"
       Hint: Subheading
-      Value: "Explore products that fit how you work."
+      Value: Explore products that fit how you work.
 - Language: "es-ES"
   Fields:
   - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
     Hint: __Display name
-    Value: "Recomendaciones de perfil"
+    Value: Recomendaciones de perfil
   Versions:
   - Version: 1
     Fields:
+    - ID: "04e681cd-0cae-4ad7-8503-2ac5b307c1e3"
+      Hint: PreviewUseCases
+      Value: "{F6D9A371-58DF-40A7-8B64-058AB128A6AE}"
     - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
       Hint: __Created
       Value: 20261207T180000Z
     - ID: "344d99ea-b5ab-4cb6-ab2f-5d28ccd2386e"
       Hint: PersonalizeFriendlyId
-      Value: "signal_desk_recommended_products"
+      Value: signal_desk_recommended_products_business_buyers
+    - ID: "8cdc337e-a112-42fb-bbb4-4143751e123f"
+      Hint: __Revision
+      Value: "f744b548-a0e1-4870-b8ee-9663882cbd2d"
     - ID: "a0527296-a36b-4ab0-86e3-a44890ed3cb5"
       Hint: PreviewAudience
-      Value: "{81FFC8C6-190C-49CE-AD73-728E25A70680}"
-    - ID: "04e681cd-0cae-4ad7-8503-2ac5b307c1e3"
-      Hint: PreviewUseCases
-      Value: "{86566F2D-4CA5-4304-B179-711FE6394D94}"
+      Value: "{8CF5CCD2-DFA1-4E75-A6E3-56A15CD1285E}"
+    - ID: "badd9cf9-53e0-4d0c-bcc0-2d784c282f6a"
+      Hint: __Updated by
+      Value: |
+        sitecore\ruben.deleon@sitecore.com
+    - ID: "d9cf14b1-fa16-4ba6-9288-e8a174d4d522"
+      Hint: __Updated
+      Value: 20261207T181251Z
     - ID: "edbb47b5-658c-4e8d-8bd6-a58a74c478a1"
       Hint: Heading
-      Value: "Productos recomendados"
+      Value: Productos recomendados
     - ID: "ee72e5a0-811b-4459-a424-1523f44a9acd"
       Hint: Subheading
-      Value: "Explora productos que encajan con tu forma de trabajar."
+      Value: Explora productos que encajan con tu forma de trabajar.

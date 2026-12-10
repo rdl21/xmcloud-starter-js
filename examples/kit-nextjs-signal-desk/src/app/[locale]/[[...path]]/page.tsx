@@ -47,8 +47,8 @@ async function route(params: PageProps['params'], { metadata = false } = {}) {
   const sku = productSku(slug);
   const commercePage = sku ? productDetailsPage : commercePages.includes(slug) ? slug : undefined;
   const contentRoute = storefrontPaths.includes(slug) || guidePath || Boolean(commercePage);
-  if (!contentRoute && slug !== 'checkout') notFound();
-  const preview = contentRoute ? await getCmsPreview(locale) : undefined;
+  const preview = slug === 'checkout' ? undefined : await getCmsPreview(locale);
+  if (!contentRoute && slug !== 'checkout' && !preview) notFound();
   if (slug === accountPage && preview && preview.layout.sitecore.route?.name.toLowerCase() !== accountPage) notFound();
   if (slug === productDetailsPage && !preview) notFound();
   const product = sku || slug === productDetailsPage
@@ -59,7 +59,7 @@ async function route(params: PageProps['params'], { metadata = false } = {}) {
     ? await getCmsPage(locale, sku ? productDetailsPage : metadata ? slug : cmsPath) : undefined);
   const item = page?.layout.sitecore.route;
   const kind = guidePath ? resource?.kind ?? getGuideKind(item?.templateId) : undefined;
-  if (guidePath && (!kind || (kind === 'category' && path.length !== 2))) notFound();
+  if (guidePath && ((!kind && !preview) || (kind === 'category' && path.length !== 2))) notFound();
   const fields = resource?.fields ?? item?.fields;
   const guide = kind ? {
     kind,
@@ -283,6 +283,7 @@ export default async function Page({ params, searchParams }: PageProps) {
   };
   const primaryContent = renderPlaceholder('main');
   const bottomContent = renderPlaceholder('footer');
+  const genericPreview = preview && !storefrontPaths.includes(slug) && !commercePage && !guide;
   const articleBody = guide?.kind === 'article' ? readEditableText(fields, 'Body') : undefined;
   const footerRenderings = layoutRoute?.placeholders['signal-desk-footer'] ?? layoutRoute?.placeholders['headless-footer'];
   const legacyFeaturedTiles = footerRenderings?.length && footerRenderings.every((rendering) =>
@@ -292,6 +293,7 @@ export default async function Page({ params, searchParams }: PageProps) {
     <Storefront locale={locale} path={slug} audience={audience} avatar={account?.avatar} quantity={quantity} editorLinks={editorLinks}
       isPreview={Boolean(preview)}>
       {renderPlaceholder('header')}
+      {genericPreview && primaryContent}
       {commercePage && slug !== 'quote' && primaryContent}
       {isAccount && <AccountDetails locale={locale} account={account} fields={fields} editing={preview?.mode.isEditing} />}
       {slug === 'shop' && !preview && businessBuyer && query.quote === '1' && <p role="status">{t.quoteCartIntro}</p>}
