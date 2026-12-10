@@ -2,6 +2,8 @@
 
 Use this guide from a fresh checkout. Signal & Desk is one bilingual storefront with consumer and business journeys. The repo supplies the Next.js app, Sitecore serialized items, DAM imagery and metadata, and the import scripts. Each demo environment supplies its own service accounts, credentials, and delivery hostnames.
 
+Restore the Agentic Studio demos from the [agent and workflow exports](agents/README.md).
+
 ## Accounts and MCP servers
 
 Before provisioning, identify the user's demo accounts and target environments. If access is missing, tell the user which account or invitation they need and let them complete browser sign-in and consent. For Auth0, the person setting up the demo creates a [Free Auth0 account](https://auth0.com/signup) and development tenant or provides access to an existing demo tenant. This is the administrator account used to configure the app and seed the four storefront users later. The setup also uses an assigned SitecoreAI authoring environment, a Vercel team and project, and a Scrunch workspace for AEO reporting. Content Hub needs its own sandbox and connector credentials.

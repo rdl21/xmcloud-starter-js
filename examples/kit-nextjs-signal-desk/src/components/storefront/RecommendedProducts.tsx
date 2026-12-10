@@ -50,10 +50,9 @@ export async function RecommendedProducts({ page, fields }: DemoContentProps) {
       {editing && !isRecommendationExperience(experience) && <p className="panel">{spanish
         ? 'Selecciona un origen de datos e introduce el Friendly ID de la experiencia Headless.'
         : 'Select a datasource and enter the Headless experience Friendly ID.'}</p>}
-      {hasAudience && !matches.length && <p className="panel">
-        {spanish ? 'No hay productos para la selección de vista previa.' : 'No products match the preview selection.'}
-        {editing && (spanish ? ' Se muestran productos de ejemplo.' : ' Showing sample products.')}
-      </p>}
+      {cards.length === 0 && <p className="panel">{spanish
+        ? 'No hay productos para la selección de vista previa.'
+        : 'No products match the preview selection.'}</p>}
       {cards.length > 1 ? <CarouselTrack spanish={spanish} label={heading}>{cards}</CarouselTrack>
         : cards[0]}
     </section>;
