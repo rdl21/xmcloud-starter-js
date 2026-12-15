@@ -75,6 +75,8 @@ For the DAM picker test, select the hero's Image field and choose an approved Co
 
 ### Page Builder demo component catalog
 
+For **Search / Buscar**, select **Search Experience** in **Main** and open **Search Configuration**. Select a source and map **Title**, **Description**, **Images**, and **Link** on the **Storefront Search** datasource in each language. Keep the component type set to **Search**. Publish the datasource, then test the results on the public storefront. Follow the [Search Experience setup and rehearsal](demo/SETUP.md#configure-and-verify-search-experience).
+
 Open **Home → My account** in Sitecore. Edit the page title and summary under **Page content**. Use **Main** above the profile details and **Footer** below them to add, move, or remove components. The signed-in storefront reads profile details from Auth0, and Page Builder shows the editable areas and page copy.
 
 **Recommended Products** starts in **Footer**. In its Content tab, select a datasource from **Data → Recommended Products** and paste the **Headless Personalize Friendly ID**. Edit the **Heading** and optional **Subheading** on the canvas or in the Content tab. Pick a **Preview audience** and optionally one or more **Preview use cases** to try different matches in Page Builder. The signed-in storefront uses the experience's response. See the [setup and verification steps](demo/SETUP.md#configure-recommended-products).

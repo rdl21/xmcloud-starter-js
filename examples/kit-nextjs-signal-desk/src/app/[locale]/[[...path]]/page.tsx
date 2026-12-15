@@ -7,7 +7,7 @@ import { DemoAnalytics } from '../../../components/storefront/DemoAnalytics';
 import { AccountDetails } from '../../../components/storefront/AccountDetails';
 import { SitecorePageContext } from '../../../components/storefront/EditingPreview';
 import { LocationsMap } from '../../../components/storefront/LocationsMap';
-import { SearchResults } from '../../../components/storefront/SearchResults';
+import { SearchExperienceView } from '../../../components/storefront/SearchExperience';
 import { ShopCatalog } from '../../../components/storefront/ShopCatalog';
 import { SetupAssistant } from '../../../components/storefront/SetupAssistant';
 import { PendingButton } from '../../../components/storefront/PendingButton';
@@ -26,7 +26,6 @@ import { availableStock } from '../../../lib/demo-inventory';
 import { getShopPage, products, productSku, resolveProduct } from '../../../lib/products';
 import { analyticsProfile } from '../../../lib/profile';
 import { getCmsPage, getCmsPreview, getGuideKind, getGuideTree, getHeroFields, getPageBuilderNavigationLinks, getResourceEditingFields, getResourcePage, readEditableText, readImage, readText } from '../../../lib/sitecore';
-import { findMatches } from '../../../lib/search';
 import { storefrontComponents } from '../../../lib/storefront-renderings';
 import { editCart } from '../actions';
 import sitecoreConfig from '../../../../sitecore.config';
@@ -169,23 +168,7 @@ export default async function Page({ params, searchParams }: PageProps) {
   if (product && !preview && slug !== product.path) {
     permanentRedirect(link(product.path) + (query.stock === '1' ? '?stock=1' : ''));
   }
-  const search = typeof query.q === 'string' ? query.q.trim().slice(0, 100) : '';
-  const searchFilters = [
-    { label: t.all, type: 'all' },
-    { label: t.products, type: 'products', kind: 'product' },
-    { label: t.guides, type: 'guides', kind: 'guide' },
-    { label: locale === 'es' ? 'Documentos' : 'Documents', type: 'documents', kind: 'pdf' },
-  ] as const;
-  const searchFilter = searchFilters.find(({ type }) => type === query.type) ?? searchFilters[0];
-  const searchKind = 'kind' in searchFilter ? searchFilter.kind : undefined;
-  const requestedPage = typeof query.page === 'string' && /^\d+$/.test(query.page) ? Number(query.page) : 1;
-  const searchPage = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
-  const searchHref = (type: string, pageNumber = 1) => {
-    const params = new URLSearchParams({ q: search });
-    if (type !== 'all') params.set('type', type);
-    if (pageNumber > 1) params.set('page', String(pageNumber));
-    return link(`search?${params}`);
-  };
+  const searchRequest = { path: link(slug), query };
   const isCartPage = slug === 'cart' || slug === 'checkout' || (slug === 'quote' && businessBuyer);
   const quotePreview = slug === 'quote' && Boolean(preview);
   const cartEntries: [string, number][] = quotePreview
@@ -203,14 +186,12 @@ export default async function Page({ params, searchParams }: PageProps) {
       console.error('Unable to load a featured product', sku, error);
       return undefined;
     })))).flatMap((item) => item ? [{ ...item, fields: undefined }] : []) : [];
-  const [guideCards, matches, heroFields, shopPage, shopCategories, editorLinks] = await Promise.all([
+  const [guideCards, heroFields, shopPage, shopCategories, editorLinks] = await Promise.all([
     slug === 'resources' || guide?.kind === 'category'
       ? getGuideTree(locale, Boolean(preview)).then(({ categories, uncategorized }) =>
         slug === 'resources' ? [...categories, ...uncategorized]
           : categories.find(({ path }) => path === slug)?.articles ?? [])
       : [],
-    slug === 'search' && typeof query.q === 'string'
-      ? findMatches(locale, search, { page: searchPage, kind: searchKind }) : undefined,
     slug === '' ? getHeroFields(locale) : undefined,
     slug === 'shop' ? getShopPage(locale).catch(error => { console.error('Unable to load Shop products', error); }) : undefined,
     slug === 'shop' ? listShopCategories(locale).catch(error => {
@@ -278,7 +259,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       'componentName' in component && storefrontComponents.has(component.componentName));
     return configured || preview?.mode.isEditing
       ? <AppPlaceholder name={name} rendering={layoutRoute} page={page} componentMap={storefrontComponents}
-        passThroughComponentProps={{ heroDefaults, resourceListing }} />
+        passThroughComponentProps={{ heroDefaults, resourceListing, searchRequest }} />
       : null;
   };
   const primaryContent = renderPlaceholder('main');
@@ -294,7 +275,7 @@ export default async function Page({ params, searchParams }: PageProps) {
       isPreview={Boolean(preview)}>
       {renderPlaceholder('header')}
       {genericPreview && primaryContent}
-      {commercePage && slug !== 'quote' && primaryContent}
+      {commercePage && slug !== 'quote' && slug !== 'search' && primaryContent}
       {isAccount && <AccountDetails locale={locale} account={account} fields={fields} editing={preview?.mode.isEditing} />}
       {slug === 'shop' && !preview && businessBuyer && query.quote === '1' && <p role="status">{t.quoteCartIntro}</p>}
       {slug === '' && <>
@@ -365,37 +346,8 @@ export default async function Page({ params, searchParams }: PageProps) {
           <span aria-hidden="true">←</span> {t.resources}
         </NavigationLink>
       </article>}
-      {slug === 'search' && <section className="collection search-page" data-search-source={matches?.source}><h1>{t.search}</h1>
-        <form className="lookup" role="search" action={link('search')}>
-          <input type="search" name="q" aria-label={t.search} placeholder={t.searchPlaceholder}
-            defaultValue={search} maxLength={100} />
-          {searchKind && <input type="hidden" name="type" value={searchFilter.type} />}
-          <button className="button" type="submit">{t.search}</button>
-        </form>
-        <nav className="markets" aria-label={t.search}>
-          {searchFilters.map(({ label, type }) =>
-            <NavigationLink key={type} href={searchHref(type)}
-              aria-current={searchFilter.type === type ? 'true' : undefined}>{label}</NavigationLink>)}
-        </nav>
-        {matches && <SearchResults locale={locale} results={matches.results}
-          analytics={!preview && search && matches.indexMetrics ? {
-            ...matches.indexMetrics, keyword: search, surface: 'results', resultSet: `${searchFilter.type}:${matches.page}`,
-          } : undefined} />}
-        {!matches?.results.length && <p className="search-page-message">{matches ? t.noResults : t.searchStart}</p>}
-        {matches && matches.pageCount > 1 && <nav className="search-pagination"
-          aria-label={locale === 'es' ? 'Páginas de resultados' : 'Search results pages'}>
-          {matches.page > 1 && <NavigationLink className="button" prefetch={false}
-            href={searchHref(searchFilter.type, matches.page - 1)} rel="prev">
-            {locale === 'es' ? 'Anterior' : 'Previous'}
-          </NavigationLink>}
-          <span>{locale === 'es' ? `Página ${matches.page} de ${matches.pageCount}`
-            : `Page ${matches.page} of ${matches.pageCount}`}</span>
-          {matches.page < matches.pageCount && <NavigationLink className="button" prefetch={false}
-            href={searchHref(searchFilter.type, matches.page + 1)} rel="next">
-            {locale === 'es' ? 'Siguiente' : 'Next'}
-          </NavigationLink>}
-        </nav>}
-      </section>}
+      {slug === 'search' && (primaryContent ??
+        <SearchExperienceView locale={locale} request={searchRequest} editor={Boolean(preview)} />)}
       {slug === 'cart' && <CartDetails locale={locale} lines={cartLines} total={total}
         abandonmentStatus={query.abandonment} demoCartId={query.demoCartId}
         businessBuyer={businessBuyer} stockShortage={stockShortage} showStockMessage={query.stock === '1' || stockShortage} />}

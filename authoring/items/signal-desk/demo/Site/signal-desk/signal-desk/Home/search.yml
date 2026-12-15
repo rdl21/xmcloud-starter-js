@@ -24,6 +24,23 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1"
+          s:xsd="http://www.w3.org/2001/XMLSchema">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{D41DD6A8-8F1E-4106-9615-19B220DC1EB0}"
+              p:before="*"
+              s:id="{2D1F05C4-666B-4EEC-B5E5-8112AE45EB07}"
+              s:ds="{C787A1FA-0E32-416D-92B0-C8B39A7E9522}"
+              s:par=""
+              s:ph="signal-desk-main" />
+          </d>
+        </r>
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: "Find workspace equipment, buying guides, and setup checklists by product name, SKU, or topic."
@@ -60,6 +77,23 @@ Languages:
   Versions:
   - Version: 1
     Fields:
+    - ID: "04bf00db-f5fb-41f7-8ab7-22408372a981"
+      Hint: __Final Renderings
+      Value: |
+        <r xmlns:p="p" xmlns:s="s"
+          p:p="1"
+          s:xsd="http://www.w3.org/2001/XMLSchema">
+          <d
+            id="{FE5D7FDF-89C0-4D99-9AA3-B5FBD009C9F3}">
+            <r
+              uid="{D41DD6A8-8F1E-4106-9615-19B220DC1EB0}"
+              p:before="*"
+              s:id="{2D1F05C4-666B-4EEC-B5E5-8112AE45EB07}"
+              s:ds="{C787A1FA-0E32-416D-92B0-C8B39A7E9522}"
+              s:par=""
+              s:ph="signal-desk-main" />
+          </d>
+        </r>
     - ID: "11244a22-8e87-442d-937d-766399d8c102"
       Hint: SeoDescription
       Value: "Encuentra equipos de oficina, guías de compra y listas de instalación por nombre de producto, referencia o tema."

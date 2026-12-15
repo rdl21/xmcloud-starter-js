@@ -1,0 +1,36 @@
+---
+ID: "c787a1fa-0e32-416d-92b0-c8b39a7e9522"
+Parent: "f97b17da-6f39-4020-ae16-67fc1d0b4615"
+Template: "a89c09a8-8b43-4e81-8d89-6d3e2aafd76f"
+Path: "/sitecore/content/signal-desk/signal-desk/Data/Search Experiences/Storefront Search"
+Languages:
+- Language: en
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Storefront Search"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261215T180000Z
+    - ID: "ff4eef7e-d7de-41c9-ba17-90263b3fe6a3"
+      Hint: search
+      Value: |
+        {"searchIndex":"","fieldsMapping":{"tags":"","images":"","description":"","title":"","type":"","link":""}}
+- Language: "es-ES"
+  Fields:
+  - ID: "b5e02ad9-d56f-4c41-a065-a133db87bdeb"
+    Hint: __Display name
+    Value: "Búsqueda de la tienda"
+  Versions:
+  - Version: 1
+    Fields:
+    - ID: "25bed78c-4957-4165-998a-ca1b52f67497"
+      Hint: __Created
+      Value: 20261215T180000Z
+    - ID: "ff4eef7e-d7de-41c9-ba17-90263b3fe6a3"
+      Hint: search
+      Value: |
+        {"searchIndex":"","fieldsMapping":{"tags":"","images":"","description":"","title":"","type":"","link":""}}
