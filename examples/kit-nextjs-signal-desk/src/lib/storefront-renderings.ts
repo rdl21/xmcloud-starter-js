@@ -4,6 +4,7 @@ import { ArticleSection, CallToAction, PromoRow, PromoTile } from '../components
 import type { ContainerRenderingProps } from '../components/storefront/DemoContent.props';
 import { PromoCarousel, PromoGrid } from '../components/storefront/PromoLayouts';
 import { ResourcesListing } from '../components/storefront/ResourcesListing';
+import { SearchExperience } from '../components/storefront/SearchExperience';
 import { StorefrontHero } from '../components/storefront/StorefrontHero';
 import { StorefrontFaq, StorefrontFaqQuestion } from '../components/storefront/StorefrontFaq';
 import { FeaturedProduct } from '../components/storefront/FeaturedProduct';
@@ -29,6 +30,7 @@ export const storefrontComponents = new Map<string, NonNullable<ReturnType<Compo
   ['StorefrontFaq', StorefrontFaq],
   ['StorefrontFaqQuestion', StorefrontFaqQuestion],
   ['ResourcesListing', ResourcesListing],
+  ['SearchExperience', SearchExperience],
   ['PromoTile', PromoTile],
   ['PromoRow', PromoRow],
   ['CallToAction', CallToAction],
