@@ -5,7 +5,9 @@ type ResultSlot = typeof resultSlots[number];
 
 export type SearchConfiguration = {
   indexId: string;
-  fields: Partial<Record<ResultSlot, string>> & { title: string; link: string };
+  fields: Partial<Record<ResultSlot, string>> & { title: string };
+  showImages: boolean;
+  autocompleteEnabled: boolean;
 };
 
 export function readSearchConfiguration(value: unknown): SearchConfiguration | undefined {
@@ -27,8 +29,14 @@ export function readSearchConfiguration(value: unknown): SearchConfiguration | u
     const field: unknown = Object.hasOwn(mapping, slot) ? (mapping as Record<string, unknown>)[slot] : undefined;
     if (typeof field === 'string' && field.trim()) fields[slot] = field.trim();
   }
-  if (!fields.title || !fields.link) throw new Error('Map both Title and Link');
-  return { indexId: index.trim(), fields: { ...fields, title: fields.title, link: fields.link } };
+  if (!fields.title) throw new Error('Map the Title field');
+  return {
+    indexId: index.trim(),
+    fields: { ...fields, title: fields.title },
+    // Search Configuration Manager removes the mapping key when Display is unchecked.
+    showImages: Object.hasOwn(mapping, 'images'),
+    autocompleteEnabled: 'autocompleteEnabled' in config && config.autocompleteEnabled === true,
+  };
 }
 
 export function readMappedSearchField(document: SearchDocument, field?: string) {

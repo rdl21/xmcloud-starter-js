@@ -1,8 +1,9 @@
 import { copy, isLocale } from '../../lib/content';
-import { findMatches } from '../../lib/search';
+import { findMatches, findSearchSuggestions } from '../../lib/search';
 import { readSearchConfiguration } from '../../lib/search-configuration';
 import { NavigationLink } from './NavigationLink';
 import { SearchResults } from './SearchResults';
+import { SearchExperienceForm } from './SearchExperienceForm';
 import type { SearchExperienceProps, SearchExperienceViewProps } from './SearchExperience.props';
 
 export function SearchExperience({ page, fields, rendering, searchRequest }: SearchExperienceProps) {
@@ -51,6 +52,12 @@ export async function SearchExperienceView({ locale, request, editor, datasource
     console.error('Invalid Search Experience configuration', { locale, datasource: datasource?.id, error });
   }
 
+  const autocompleteIndex = !editor && configuration?.autocompleteEnabled ? configuration.indexId : undefined;
+  async function suggestAction(value: string) {
+    'use server';
+    return autocompleteIndex ? findSearchSuggestions(locale, autocompleteIndex, value) : [];
+  }
+
   let matches: Awaited<ReturnType<typeof findMatches>> | undefined;
   let unavailable = false;
   if (submitted && !editor && !configurationError) {
@@ -65,15 +72,11 @@ export async function SearchExperienceView({ locale, request, editor, datasource
   return <section className="collection search-page" data-search-source={matches?.source}
     data-search-index={matches?.indexMetrics?.indexId}>
     <h1>{t.search}</h1>
-    <form className="lookup" role="search" action={path}>
-      <input type="search" name="q" aria-label={t.search} placeholder={t.searchPlaceholder}
-        defaultValue={term} maxLength={100} disabled={editor} />
-      {kind && <input type="hidden" name="type" value={filter.type} />}
-      <button className="button" type="submit" disabled={editor}>{t.search}</button>
-    </form>
+    <SearchExperienceForm key={term} locale={locale} path={path} term={term} filter={kind ? filter.type : undefined}
+      editor={editor} suggestAction={autocompleteIndex ? suggestAction : undefined} />
     {editor ? <p className="search-page-message">
       {configurationError
-        ? spanish ? 'Revisa el origen de datos y las asignaciones de título y enlace.' : 'Check the datasource and the Title and Link mappings.'
+        ? spanish ? 'Revisa el origen de datos y la asignación del título.' : 'Check the datasource and the Title mapping.'
         : configuration
           ? spanish ? 'Prueba la búsqueda en la página publicada.' : 'Try search on the published page.'
           : spanish ? 'Selecciona un origen y asigna los campos en Configuración de búsqueda.'

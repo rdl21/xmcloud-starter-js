@@ -1,4 +1,4 @@
-import { SearchService, type SearchDocument } from '@sitecore-content-sdk/search';
+import { SearchService, type QuerySuggestionItem, type SearchDocument } from '@sitecore-content-sdk/search';
 import { cache } from 'react';
 import { sitecoreLanguages, type Locale } from './content';
 import { readCatalogProductImages } from './content-hub-catalog';
@@ -22,6 +22,24 @@ export const searchPageSize = 10;
 export const searchPreviewSize = 4;
 
 export type SearchIndexMetrics = { indexId: string; pageSize: number; totalResults: number };
+
+function suggestionTerms(items: QuerySuggestionItem[] | undefined, term: string, locale: Locale) {
+  return [...new Set(items?.map(({ queryPlusText }) => queryPlusText?.trim())
+    .filter((query) => query && query.toLocaleLowerCase(locale) !== term.toLocaleLowerCase(locale)))].slice(0, 4);
+}
+
+export async function findSearchSuggestions(locale: Locale, indexId: string, query: unknown) {
+  const contextId = process.env.SITECORE_EDGE_CONTEXT_ID;
+  const term = typeof query === 'string' ? query.trim().slice(0, 100) : '';
+  if (!contextId || term.length < 2) return [];
+
+  const service = new SearchService({ contextId });
+  const response = await service.suggest(
+    { searchIndexId: indexId, locale: sitecoreLanguages[locale], keyphrase: term },
+    { cache: 'no-store', signal: AbortSignal.timeout(4000) },
+  ).catch(() => undefined);
+  return suggestionTerms(response?.querySuggestions, term, locale);
+}
 
 // Signal & Desk Storefront (5ae38244-b65b-48e2-bb0f-e0a47e9235f3) crawls products, guides, and pages.
 // DAM Documents is the PDF push source. Recommendations use the crawl index's localized product URLs.
@@ -47,7 +65,7 @@ export async function findMatches(locale: Locale, term: string, {
       ? searchSitecore(locale, term, preview, documentsIndexId, true) : undefined,
   ]);
   if (configuration && (documentsOnly ? !documents : !primary)) {
-    throw new Error('Search source unavailable or its Title and Link mappings returned no usable results');
+    throw new Error('Search source unavailable or returned no results with usable titles and URLs');
   }
   const source = documentsOnly ? (documents ? 'sitecore' : 'none') : (primary ? 'sitecore' : 'storefront');
   const primaryMatches = documentsOnly ? [] : primary?.results ?? await searchStorefront(locale, term);
@@ -60,7 +78,10 @@ export async function findMatches(locale: Locale, term: string, {
   const pageCount = Math.ceil(filtered.length / pageSize);
   const currentPage = Math.min(page, Math.max(1, pageCount));
   const offset = (currentPage - 1) * pageSize;
-  const results = await addProductImages(filtered.slice(offset, offset + pageSize), locale);
+  const visible = filtered.slice(offset, offset + pageSize);
+  const results = configuration?.showImages === false
+    ? visible.map((match) => ({ ...match, imageSrc: undefined }))
+    : await addProductImages(visible, locale);
   const indexId = documentsOnly ? documentsIndexId : primaryIndexId;
   const missingDocuments = !kind && documentsIndexId && !documents;
   const indexMetrics: SearchIndexMetrics | undefined = source === 'sitecore' && indexId &&
@@ -107,8 +128,7 @@ async function searchSitecore(
   try {
     const suggest = preview && !documentsOnly
       ? await service.suggest({ ...index, keyphrase: term }, options).catch(() => undefined) : undefined;
-    suggestions = [...new Set(suggest?.querySuggestions.map(({ queryPlusText }) => queryPlusText?.trim())
-      .filter((query) => query && query.toLocaleLowerCase(locale) !== term.toLocaleLowerCase(locale)))].slice(0, 4);
+    suggestions = suggestionTerms(suggest?.querySuggestions, term, locale);
     if (suggest?.previewResults.length) {
       documents = suggest.previewResults;
     } else {
@@ -170,7 +190,7 @@ function readIndexedMatch(
   const title = mapping ? readMappedSearchField(document, mapping.title) : document.title;
   const description = mapping ? readMappedSearchField(document, mapping.description) : document.description;
   const image = mapping ? readMappedSearchField(document, mapping.images) : document.image_url;
-  const urlValue = mapping ? readMappedSearchField(document, mapping.link) : document.sc_url ?? document.url;
+  const urlValue = mapping?.link ? readMappedSearchField(document, mapping.link) : document.sc_url ?? document.url;
   if (typeof title !== 'string' || !title.trim() || typeof urlValue !== 'string' || !urlValue.trim()) return;
   const url = URL.parse(urlValue, origin);
   if (!url || (url.protocol !== 'https:' && url.protocol !== 'http:') || url.username || url.password) return;
