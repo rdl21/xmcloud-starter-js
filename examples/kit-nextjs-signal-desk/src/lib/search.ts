@@ -1,8 +1,9 @@
-import { SearchService, type SearchDocument } from '@sitecore-content-sdk/search';
+import { SearchService, type QuerySuggestionItem, type SearchDocument } from '@sitecore-content-sdk/search';
 import { cache } from 'react';
 import { sitecoreLanguages, type Locale } from './content';
 import { readCatalogProductImages } from './content-hub-catalog';
 import { listProducts, productPrice, productSku } from './products';
+import { readMappedSearchField, type SearchConfiguration } from './search-configuration';
 import { getGuides, readImage } from './sitecore';
 
 type SearchMatchFields = {
@@ -10,6 +11,7 @@ type SearchMatchFields = {
   title: string;
   description: string;
   imageSrc?: string;
+  href?: string;
 };
 
 export type SearchMatch = SearchMatchFields & (
@@ -21,6 +23,24 @@ export const searchPreviewSize = 4;
 
 export type SearchIndexMetrics = { indexId: string; pageSize: number; totalResults: number };
 
+function suggestionTerms(items: QuerySuggestionItem[] | undefined, term: string, locale: Locale) {
+  return [...new Set(items?.map(({ queryPlusText }) => queryPlusText?.trim())
+    .filter((query) => query && query.toLocaleLowerCase(locale) !== term.toLocaleLowerCase(locale)))].slice(0, 4);
+}
+
+export async function findSearchSuggestions(locale: Locale, indexId: string, query: unknown) {
+  const contextId = process.env.SITECORE_EDGE_CONTEXT_ID;
+  const term = typeof query === 'string' ? query.trim().slice(0, 100) : '';
+  if (!contextId || term.length < 2) return [];
+
+  const service = new SearchService({ contextId });
+  const response = await service.suggest(
+    { searchIndexId: indexId, locale: sitecoreLanguages[locale], keyphrase: term },
+    { cache: 'no-store', signal: AbortSignal.timeout(4000) },
+  ).catch(() => undefined);
+  return suggestionTerms(response?.querySuggestions, term, locale);
+}
+
 // Signal & Desk Storefront (5ae38244-b65b-48e2-bb0f-e0a47e9235f3) crawls products, guides, and pages.
 // DAM Documents is the PDF push source. Recommendations use the crawl index's localized product URLs.
 export const findIndexedProducts = cache(async (locale: Locale) => {
@@ -31,16 +51,22 @@ export const findIndexedProducts = cache(async (locale: Locale) => {
 });
 
 export async function findMatches(locale: Locale, term: string, {
-  preview = false, page = 1, kind,
-}: { preview?: boolean; page?: number; kind?: SearchMatch['kind'] } = {}) {
+  preview = false, page = 1, kind, configuration,
+}: { preview?: boolean; page?: number; kind?: SearchMatch['kind']; configuration?: SearchConfiguration } = {}) {
   if (preview && !term) return { results: [], suggestions: [], source: 'none' as const, page: 1, pageCount: 0 };
-  const { SITECORE_SEARCH_INDEX_ID: primaryIndexId, SITECORE_SEARCH_DOCUMENTS_INDEX_ID: documentsIndexId } = process.env;
-  const documentsOnly = kind === 'pdf';
+  const primaryIndexId = configuration?.indexId ?? process.env.SITECORE_SEARCH_INDEX_ID;
+  const pushIndexId = process.env.SITECORE_SEARCH_DOCUMENTS_INDEX_ID;
+  const documentsIndexId = configuration && primaryIndexId === pushIndexId ? undefined : pushIndexId;
+  const documentsOnly = kind === 'pdf' && (!configuration || Boolean(documentsIndexId));
   const [primary, documents] = await Promise.all([
-    !documentsOnly && primaryIndexId ? searchSitecore(locale, term, preview, primaryIndexId) : undefined,
+    !documentsOnly && primaryIndexId
+      ? searchSitecore(locale, term, preview, primaryIndexId, false, configuration?.fields) : undefined,
     (!kind || documentsOnly) && documentsIndexId
       ? searchSitecore(locale, term, preview, documentsIndexId, true) : undefined,
   ]);
+  if (configuration && (documentsOnly ? !documents : !primary)) {
+    throw new Error('Search source unavailable or returned no results with usable titles and URLs');
+  }
   const source = documentsOnly ? (documents ? 'sitecore' : 'none') : (primary ? 'sitecore' : 'storefront');
   const primaryMatches = documentsOnly ? [] : primary?.results ?? await searchStorefront(locale, term);
   const filtered = [
@@ -52,7 +78,10 @@ export async function findMatches(locale: Locale, term: string, {
   const pageCount = Math.ceil(filtered.length / pageSize);
   const currentPage = Math.min(page, Math.max(1, pageCount));
   const offset = (currentPage - 1) * pageSize;
-  const results = await addProductImages(filtered.slice(offset, offset + pageSize), locale);
+  const visible = filtered.slice(offset, offset + pageSize);
+  const results = configuration?.showImages === false
+    ? visible.map((match) => ({ ...match, imageSrc: undefined }))
+    : await addProductImages(visible, locale);
   const indexId = documentsOnly ? documentsIndexId : primaryIndexId;
   const missingDocuments = !kind && documentsIndexId && !documents;
   const indexMetrics: SearchIndexMetrics | undefined = source === 'sitecore' && indexId &&
@@ -83,7 +112,10 @@ async function searchStorefront(locale: Locale, term: string) {
   });
 }
 
-async function searchSitecore(locale: Locale, term: string, preview: boolean, searchIndexId: string, documentsOnly = false) {
+async function searchSitecore(
+  locale: Locale, term: string, preview: boolean, searchIndexId: string,
+  documentsOnly = false, fields?: SearchConfiguration['fields'],
+) {
   const { SITECORE_EDGE_CONTEXT_ID: contextId, NEXT_PUBLIC_SITE_URL: siteUrl } = process.env;
   const origin = siteUrl && URL.parse(siteUrl)?.origin;
   if (!contextId || !origin) return undefined;
@@ -96,8 +128,7 @@ async function searchSitecore(locale: Locale, term: string, preview: boolean, se
   try {
     const suggest = preview && !documentsOnly
       ? await service.suggest({ ...index, keyphrase: term }, options).catch(() => undefined) : undefined;
-    suggestions = [...new Set(suggest?.querySuggestions.map(({ queryPlusText }) => queryPlusText?.trim())
-      .filter((query) => query && query.toLocaleLowerCase(locale) !== term.toLocaleLowerCase(locale)))].slice(0, 4);
+    suggestions = suggestionTerms(suggest?.querySuggestions, term, locale);
     if (suggest?.previewResults.length) {
       documents = suggest.previewResults;
     } else {
@@ -111,7 +142,7 @@ async function searchSitecore(locale: Locale, term: string, preview: boolean, se
         documents.push(...batch.results);
       }
     }
-    if (!documentsOnly && !documents.length) {
+    if (!documentsOnly && !fields && !documents.length) {
       if (!term) return undefined;
       // An empty locale index can return HTTP 200 before its first successful crawl.
       const readinessOptions = { next: { revalidate: 60 }, signal: AbortSignal.timeout(2500) };
@@ -121,18 +152,22 @@ async function searchSitecore(locale: Locale, term: string, preview: boolean, se
   } catch (error) {
     const response = error && typeof error === 'object' && 'response' in error ? error.response : undefined;
     const status = response && typeof response === 'object' && 'status' in response ? response.status : undefined;
-    console.error('SitecoreAI Search is unavailable', { searchIndexId, locale: index.locale, status });
+    console.error('SitecoreAI Search is unavailable', {
+      searchIndexId, locale: index.locale, status, reason: error instanceof Error ? error.message : undefined,
+    });
     return undefined;
   }
 
   const matches = new Map<string, SearchMatch>();
   for (const document of documents) {
     if (documentsOnly && document.mime_type !== 'application/pdf') continue;
-    const match = readIndexedMatch(document, origin, locale);
-    if (match && (!documentsOnly || match.kind === 'pdf') && !matches.has(match.path)) {
-      matches.set(match.path, match);
+    const match = readIndexedMatch(document, origin, locale, fields);
+    if (match && (!documentsOnly || match.kind === 'pdf')) {
+      const key = match.href ?? match.path;
+      if (!matches.has(key)) matches.set(key, match);
     }
   }
+  if (fields && documents.length && !matches.size) return undefined;
   const results = [...matches.values()];
   return { results, suggestions };
 }
@@ -149,12 +184,16 @@ async function addProductImages(matches: SearchMatch[], locale: Locale) {
   }
 }
 
-function readIndexedMatch(document: SearchDocument, origin: string, locale: Locale): SearchMatch | undefined {
-  const { title, description, image_url: image, sc_url: sitecoreUrl, url: documentUrl } = document;
-  const urlValue = sitecoreUrl ?? documentUrl;
+function readIndexedMatch(
+  document: SearchDocument, origin: string, locale: Locale, mapping?: SearchConfiguration['fields'],
+): SearchMatch | undefined {
+  const title = mapping ? readMappedSearchField(document, mapping.title) : document.title;
+  const description = mapping ? readMappedSearchField(document, mapping.description) : document.description;
+  const image = mapping ? readMappedSearchField(document, mapping.images) : document.image_url;
+  const urlValue = mapping?.link ? readMappedSearchField(document, mapping.link) : document.sc_url ?? document.url;
   if (typeof title !== 'string' || !title.trim() || typeof urlValue !== 'string' || !urlValue.trim()) return;
   const url = URL.parse(urlValue, origin);
-  if (!url || url.username || url.password) return;
+  if (!url || (url.protocol !== 'https:' && url.protocol !== 'http:') || url.username || url.password) return;
   const imageUrl = typeof image === 'string' && image.trim() ? URL.parse(image, origin) : null;
   const fields = { title: title.trim(), description: typeof description === 'string' ? description : '',
     imageSrc: imageUrl?.protocol === 'https:' && !imageUrl.username && !imageUrl.password ? imageUrl.href : undefined };
@@ -162,11 +201,16 @@ function readIndexedMatch(document: SearchDocument, origin: string, locale: Loca
   if (url.protocol === 'https:' && url.origin === damOrigin && /^\/api\/public\/content\/[a-z\d.-]+$/i.test(url.pathname)) {
     return { ...fields, kind: 'pdf', path: url.href };
   }
-  if (url.origin !== origin) return;
+  if (mapping && (document.mime_type === 'application/pdf' || /\.pdf$/i.test(url.pathname))) {
+    return { ...fields, kind: 'pdf', path: url.href };
+  }
   const [, language, ...segments] = url.pathname.replace(/\/$/, '').split('/');
-  if (language !== locale) return;
+  if (url.origin !== origin || language !== locale) {
+    return mapping ? { ...fields, kind: 'page', path: url.href, href: url.href } : undefined;
+  }
+  const destination = mapping ? { ...fields, href: url.pathname + url.search + url.hash } : fields;
   const path = segments.join('/');
   const sku = productSku(path);
-  if (sku) return { ...fields, kind: 'product', path, sku, price: productPrice(sku) };
-  return { ...fields, kind: path.startsWith('resources/') && segments.length >= 3 ? 'guide' : 'page', path };
+  if (sku) return { ...destination, kind: 'product', path, sku, price: productPrice(sku) };
+  return { ...destination, kind: path.startsWith('resources/') && segments.length >= 3 ? 'guide' : 'page', path };
 }

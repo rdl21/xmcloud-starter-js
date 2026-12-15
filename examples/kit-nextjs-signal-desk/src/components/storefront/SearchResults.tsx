@@ -45,13 +45,14 @@ export function SearchResults({ locale, results, analytics, onSelectAction }: {
           {result.kind === 'product' && result.price !== undefined &&
             <span className="search-result-price">{formatPrice(locale, result.price)}</span>}
       </>;
-      return <li key={result.path}>
-        {result.kind === 'pdf'
-          ? <a className={className} href={result.path} onClick={() => {
+      const href = result.href ?? (result.kind === 'pdf' ? result.path : `/${locale}${result.path ? '/' + result.path : ''}`);
+      return <li key={result.href ?? result.path}>
+        {result.kind === 'pdf' || !href.startsWith('/')
+          ? <a className={className} href={href} onClick={() => {
             recordClick();
             onSelectAction?.();
           }}>{card}</a>
-          : <NavigationLink className={className} href={`/${locale}${result.path ? '/' + result.path : ''}`}
+          : <NavigationLink className={className} href={href}
             onClick={recordClick} onNavigate={onSelectAction}>{card}</NavigationLink>}
       </li>;
     })}

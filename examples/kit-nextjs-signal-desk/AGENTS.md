@@ -98,7 +98,11 @@ Use `getShopPage` to resolve up to 12 cards per request, with the same category 
 
 Use the shared server search in `src/lib/search.ts` for the modal and results page. The full results page uses 10 matches per page after applying the result type filter. An empty form submission browses the selected locale, and the modal shows up to four typeahead matches. Use `readCatalogProductImages` to fill missing product thumbnails by SKU for the visible results in a single batch. Verify a real index response using the API's `source` field and compare missing indexed thumbnails with the public DAM previews on Shop. Keep published DAM worksheet discovery in the sitemap and follow the [search setup guide](demo/SETUP.md#configure-the-storefront-search-source).
 
+Use the Search Experience rendering in Search's Main placeholder. Read the published `search` Plugin field from the rendering datasource in the current language. Apply its source and field mappings to the full results page. When Images Display is enabled, use mapped thumbnails with the existing DAM preview for products missing a mapped image. When the manager omits the `images` mapping key, hide thumbnails entirely. Keep the environment-backed results for migration when the datasource has no source selected. Verify source and mapping changes using the [published search rehearsal](demo/SETUP.md#configure-and-verify-search-experience).
+
 When the DAM Documents push source is configured, preserve the primary source's ranking in All results and append PDFs from the push source. Query the push source alone for the Documents filter. Seed it with `npm run search:seed-documents` using [the setup guide](demo/SETUP.md#seed-the-dam-documents-push-source).
+
+Use the selected Search Experience source for full-page autocomplete when the published datasource enables it. Test suggestions by typing a known keyword on the storefront and choose one to submit the search. The header modal uses its own configuration.
 
 Use `useSearchAnalytics` for indexed keyword results in the storefront. Follow the [search analytics rehearsal](demo/SETUP.md#verify-search-analytics) to check populated results, empty results, and result clicks with the existing analytics session.
 
